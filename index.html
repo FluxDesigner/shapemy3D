@@ -428,6 +428,11 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   outline: 3px solid var(--acc);
   outline-offset: 2px;
 }
+[hidden]{display:none!important}
+#dlmsg{margin:12px 0 0;font-size:13px}
+#dlmsg .dlrow{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
+#dlmsg a,#dlmsg button.lnk{color:var(--acc);font:600 13px "IBM Plex Sans",system-ui,sans-serif;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer;display:inline}
+#dlmsg .dlnote{margin-top:6px;color:#b45309}
 #dim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
 #vtools{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:2}
 #vtools button{padding:4px 10px;font-size:13px}
@@ -482,6 +487,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
     <button id="tjar"></button>
     <button id="tthm"></button>
     <button id="tvac"></button>
+    <button id="tfid"></button>
   </div>
 </div>
 
@@ -491,7 +497,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 </section>
 
 <main>
-  <div id="view"><canvas id="dim"></canvas><div id="vtools"><button id="bEdge" class="alt"></button><button id="bDim" class="alt"></button></div><span id="hint"></span></div>
+  <div id="view"><canvas id="dim"></canvas><div id="vtools"><button id="bEdge" class="alt"></button><button id="bDim" class="alt"></button><button id="bAni" class="alt" hidden></button></div><span id="hint"></span></div>
   <aside>
     <div class="section-title" id="secTitle"></div>
     <div id="ctl"></div>
@@ -501,6 +507,7 @@ button:focus-visible, input:focus-visible, select:focus-visible {
       <button id="bStl"></button>
       <button id="bPng" class="alt"></button>
     </div>
+    <div class="info" id="dlmsg" hidden role="status" aria-live="polite"></div>
   </aside>
 </main>
 
@@ -508,11 +515,11 @@ button:focus-visible, input:focus-visible, select:focus-visible {
 <script>
 (function(){
 var LG = {
-cs: "Krabička|Klíčenka|Šířka (mm)|Hloubka (mm)|Výška (mm)|Stěny (mm)|Dno (mm)|Víko (mm)|Zámek víka (mm)|Vůle (mm)|Print-in-place pant|Text|Písmo|Tvar|Velikost (mm)|Tloušťka (mm)|Výška textu (mm)|Velikost textu (%)|Očko|Průměr očka (mm)|Stáhnout STL|Stáhnout skicu (PNG)|Vnitřní prostor|Rozměry jsou příliš malé pro zámek a pant.|Srdce|Netopýr|Hvězda|Kolečko|Obdélník|Nastav rozměry, prohlédni si model a stáhni STL.|Táhni pro otáčení|Vložka s přihrádkami|Sloupce|Řady|Přepážky (mm)|Vůle vložky (mm)|Výška vložky (mm)|Přihrádka|Bez pantu (samostatné víko)|Jeden pant|Dva panty|Zaoblení rohů (mm)|Generátor krabiček|Generátor organizéru|Válec|Krychle|Kvádr|Průměr (mm)|Strana (mm)|Úkos horní hrany (mm)|Barvy|Tělo|Víko|Vložka|Jazyk|Jednotky|Počet přihrádek|Rozměry jsou příliš malé.|Malá krabička|Šperkovnice|Velká krabice|Plochá krabička|Kelímek na tužky|Stolní organizér|Krychlový stojánek|Kulatý s přihrádkami|Přednastavené modely|Upravit|Vroubkování|Žádné|Oblé|Čtvercové|Směr vroubků|Svisle|Vodorovně|Šířka vroubku (mm)|Rozteč vroubků (mm)|Výška vroubku (mm)|Krabička s vroubky|Pruhovaná krabice|Vroubkovaný kelímek|Žebrovaný organizér|Generátor váz|Generátor lamp|Průměr základny (mm)|Max. průměr (mm)|Tvar těla|Tloušťka stěny (mm)|Počet vln/žeber|Hloubka vlnění (mm)|Spirálové zkroucení (°)|Dekorativní povrch|Minimalistická váza|Vlnitá váza|Spirálová váza|Žebrovaná váza|Geometrická váza|Hladký|Vlnitý|Žebrovaný|Diamantový|Průměr stínidla (mm)|Velikost otvorů (mm)|Hustota vzoru|Typ geometrického vzoru|Vzor stínidla|Moderní geometrická lampa|Vlnitá lampa|Žebrovaná lampa|Organická lampa|Perforovaná lampa|Mřížka|Soustředný|Organické buňky|Upozornění: Tento model stínidla je určen výhradně pro nízkoteplotní LED světelné zdroje (LED žárovky nebo LED pásky). Nepoužívejte s klasickými žárovkami, které produkují vysoké teplo!|Rovný|Soudkovitý|Kuželový|Přesýpací hodiny|Kapka|S-křivka|Tři panty|Krabička na drobnosti|Krabička na paměťové karty|Vysoký stojánek na pera|Nízká zásuvková přihrádka|Organická S-váza|Široká spirálová mísa|Perforovaná válcová lampa|Spirálová ambientní lampa|Hladké stínování v náhledu|Spirálový|Perforace|Organický|Cik-cak|Stolní organizér|Šířka papírků (mm)|Hloubka papírků (mm)|Vůle papírků (mm)|Šířka pravé části (mm)|Fach na obálky (mm)|Šířka na nůžky (mm)|Počet kapes na tužky|Výška stěn na papírky (mm)|Výška přední stěny fachu (mm)|Výřez pro prsty (mm)|Na papírky 95 × 95|Kompaktní|Velký pracovní|Platby na očích|Vložka do šuplíku|Šířka šuplíku (mm)|Hloubka šuplíku (mm)|Poměr prvního sloupce|Výška přepážek (%)|Příborník 3 × 2|Dílenský šuplík 4 × 3|Kufřík se širokou přihrádkou|Plochá vložka na drobnosti|Rozdělit na díly (větší než podložka)|Šířka podložky (mm)|Tloušťka stěny u spoje (mm)|Počet kolíků na spoj|Průměr kolíku (mm)|Hloubka zadní části (mm)|Hrany|Kóty|Klikni = nová přepážka, táhni = posun, dvojklik = smazat|┃ Svislá|━ Vodorovná|Nepravidelné rozvržení|Simulace zavření|Přehrát|Úhel víka (°)|Víko se zavře bez kolize.|Kolize při úhlu |Typ spoje|Skryté kolíky|Rybina (zasunutí shora)|Základna pro zdroj světla|Bez základny|Světelný puck Ø63 × 27,6|LED lamp kit Ø61 × 8|Objímka E14|Objímka E27|Otvor pro kabel|Poloha otvoru (°)|Výšku a průměr stínidla jsem upravil pro zvolený zdroj. Rozměry objímky E14/E27 ověř podle svého kusu a použij jen LED žárovku.|Lampa na světelný puck|Lampa na LED lamp kit|Lampa s objímkou E14|Lampa s objímkou E27|Otvor pro objímku Ø (mm, 0 = auto)|Výška základny (mm, 0 = auto)|Návštěvy|Průměr otvoru pro kabel (mm)|Stohovatelné krabičky|Vůle stohování (mm)|Výška stohovací patky (mm)|Typ krabičky|Prázdná|S přihrádkami|Otevřená přední část|Šířka okna (mm, 0 = bez okna)|Výška okna (mm)|Odsazení okna od dna (mm)|Zaoblení okna (mm)|Text na přední straně|Automaticky vycentrovat text|Posun textu vodorovně (mm)|Posun textu svisle (mm)|Nízká zásobní krabička|Krabička s oknem a popiskem|Přihrádková krabička|Otevřený zásobník|Dózy se závitem|Průměr dózy (mm)|Výška dózy (mm)|Stoupání závitu (mm)|Hloubka závitu (mm)|Výška závitu (mm)|Tolerance závitu (mm)|Tloušťka stěny víčka (mm)|Zdobení|Bez zdobení|Vlny|Plástev|Obloučky|Zdobit|Dózu|Víčko|Dózu i víčko|Velikost vzoru (mm)|Výška vzoru (mm)|Text na boku dózy|Výška pásu textu (mm)|Úhel textu na dóze (°)|Kulatá dóza hladká|Dóza s vlnami|Plástvová dóza|Dóza s obloučky a popiskem|Malá dóza se závitem|Adaptér pro Dyson|Model Dysonu|Dyson V7 / V8 / V10 / V11 / V12 / V15 (rychloupínací)|Dyson V6 / DC (odpružený kolíček)|Trubka bez zámku / ruční vysavač|Vlastní rozměry|Vnější průměr Dyson konce (mm)|Vnitřní průměr Dyson konce (mm)|Délka Dyson konce (mm)|Zámek|Bez zámku (třecí uchycení)|Záchytné okno|Kolíkový otvor|Výstupek (západka)|Poloha zámku od okraje (mm)|Šířka zámku / průměr kolíku (mm)|Výška zámku (mm)|Úhel zámku (°)|Druhý zámek na opačné straně|Tolerance uchycení (mm)|Druhý konec|Zástrčka (vkládá se do hubice)|Objímka (nasazuje se na hubici)|Průměr druhého konce (mm)|Tloušťka stěny druhého konce (mm)|Délka druhého konce (mm)|Typ přechodu|Kónický přechod|Zkosení 45° (nejkratší bez podpor)|Zakřivený přechod|Délka přechodu (mm)|Počet zajišťovacích drážek|Hloubka drážek (mm)|Dyson na hubici Ø32|Dyson na hubici Ø35|Dyson na hadici Ø38 (objímka)|Dyson V6 na univerzální 32|Dyson trubka na objímku Ø40|Ověřený z veřejných zdrojů je jen průměr 35/31 mm kmenu Dyson V7+; ostatní rozměry jsou odhad. Změř svůj kus a uprav posuvníky.|Stojánek na teploměr|Otvor pro tělo teploměru (mm)|Průměr rámečku teploměru (mm)|Hloubka teploměru (mm)|Zapuštění rámečku (mm)|Tloušťka přední desky (mm)|Tolerance otvoru (mm)|Tvar stojánku|Oblouk|Kruh s plochým dnem|Zaoblený obdélník|Šestiúhelník|Hloubka stojánku (mm)|Drážky kolem otvoru (počet)|Kroužky|Oblouk hladký|Oblouk s plástvemi|Kruh s drážkami|Hranatý s vlnkami|Šestiúhelník s kroužky|Teploměr XF001: rámeček Ø45 mm, tělo Ø41,9 mm, hloubka 14 mm. Tiskne se přední stranou dolů bez podpor. Záda jsou otevřená (výměna baterie). Tloušťku přední desky a zapuštění rámečku uprav podle svého kusu.|Náklon stojánku dozadu (°)|Náklon je příliš velký pro tento tvar. Zmenši ho nebo zvětši stojánek.|Hubice pro vysavače|Kategorie připojení|Univerzální hubice|Dyson hubice|Univerzální průměr trubice|32 mm|35 mm|36 mm|38 mm|Vlastní rozměr|Způsob spojení|Zasunutí do trubice (zadej VNITŘNÍ průměr trubice)|Nasazení přes trubici (zadej VNĚJŠÍ průměr trubice)|Kuželové zasunutí (zadej VNITŘNÍ průměr trubice)|Rozměr trubice (mm)|Vůle spoje (mm)|Délka zasunutí (mm)|Tloušťka stěny (mm)|Zúžení kužele (mm)|Typ hubice|Štěrbinová|Podlahová|Čalounění|Zahnutá|Rohová (L)|Pod nábytek|Kruhová|Kartáčová|Šířka sacího otvoru (mm)|Výška sacího otvoru (mm)|Délka přechodu (mm)|Délka těla (mm)|Úhel zahnutí (°)|Poloměr ohybu (mm)|Délka za ohybem (mm)|Zaoblení hran (2 = ovál, 10 = hranatý)|Rovina ohybu|Přes úzký rozměr|Přes široký rozměr|Model Dysonu|V7 / V8 / V10 / V11 / V15 (rychloupínací kmen)|V6 / DC (starší typ)|V12 Detect Slim|Gen5detect|V16|Vlastní rozměry|Otvor štětin (mm)|Otvorů v kruhu|Počet kruhů|Sací otvor (poměr)|Nejtenčí stěna|Stěna je tenčí než 1,2 mm. Zvyš tloušťku stěny nebo výšku otvoru.|Sací kanál je příliš úzký (min. 3 mm).|Štěrbinová krátká|Štěrbinová extra úzká a dlouhá|Podlahová široká|Na čalounění|Zahnutá 45°|Rohová L 90°|Pod nábytek plochá|Kartáčová|Ověřeno z veřejných modelů (Thingiverse 5823463, Printables 376930): vnější Ø35 / vnitřní Ø31 mm kmene V7 a novějších. Zámek ověřen není, je nutný fyzický test.|NEOVĚŘENO: pro tento profil nemám spolehlivý podklad. Změř svůj kus a zadej rozměry ručně.|Přechod prodloužen na 45° (bez podpor): ",
-en: "Box|Keychain|Width (mm)|Depth (mm)|Height (mm)|Walls (mm)|Floor (mm)|Lid (mm)|Lid lip (mm)|Clearance (mm)|Print-in-place hinge|Text|Font|Shape|Size (mm)|Thickness (mm)|Text relief (mm)|Text size (%)|Eyelet|Eyelet diameter (mm)|Download STL|Download sketch (PNG)|Inner space|Dimensions too small for lip and hinge.|Heart|Bat|Star|Circle|Rectangle|Set dimensions, check 3D view and download STL.|Drag to rotate|Insert with compartments|Columns|Rows|Divider thickness (mm)|Insert clearance (mm)|Insert height (mm)|Compartment|No hinge (separate lid)|One hinge|Two hinges|Corner radius (mm)|Box Generator|Organizer Generator|Cylinder|Cube|Cuboid|Diameter (mm)|Side (mm)|Top chamfer (mm)|Colors|Body|Lid|Insert|Language|Units|Number of compartments|Dimensions too small.|Small box|Jewelry box|Large box|Flat case|Pencil cup|Desk organizer|Cube holder|Round caddy|Presets|Edit|Fluting|None|Rounded|Square|Flute direction|Vertical|Horizontal|Flute width (mm)|Flute spacing (mm)|Flute height (mm)|Fluted box|Ribbed case|Fluted cup|Ribbed organizer|Vase generator|Lamp generator|Base diameter (mm)|Max diameter (mm)|Body shape|Wall thickness (mm)|Waves/ribs count|Wave depth (mm)|Spiral twist (°)|Surface texture|Minimalist vase|Wavy vase|Spiral vase|Ribbed vase|Geometric vase|Smooth|Wavy|Ribbed|Diamond|Shade diameter (mm)|Hole size (mm)|Pattern density|Geometric pattern type|Shade pattern|Modern geometric lamp|Wavy lamp|Ribbed lamp|Organic lamp|Perforated lamp|Grid|Concentric|Organic cells|Notice: This lamp shade is designed exclusively for low-temperature LED light sources (LED bulbs or LED strips). Do not use with traditional incandescent bulbs producing high heat!|Straight|Bulging|Conical|Hourglass|Teardrop|S-Curve|Three hinges|Small parts box|Memory card box|Tall pen holder|Low drawer tray|Organic S-vase|Wide spiral bowl|Perforated cylinder lamp|Spiral ambient lamp|Smooth shading in preview|Spiral|Perforated|Organic|Zig-zag|Desk organizer|Note width (mm)|Note depth (mm)|Note clearance (mm)|Right section width (mm)|Envelope slot (mm)|Scissors slot (mm)|Number of pen cups|Notes tray wall height (mm)|Envelope slot front height (mm)|Finger notch (mm)|For 95 × 95 notes|Compact|Large workstation|Payments in sight|Drawer insert|Drawer width (mm)|Drawer depth (mm)|First column ratio|Divider height (%)|Cutlery tray 3 × 2|Workshop drawer 4 × 3|Case with wide section|Flat small-parts tray|Split into parts (larger than bed)|Print bed width (mm)|Seam wall thickness (mm)|Pins per seam|Pin diameter (mm)|Back section depth (mm)|Edges|Dimensions|Click = add divider, drag = move, double-click = delete|┃ Vertical|━ Horizontal|Irregular layout|Closing simulation|Play|Lid angle (°)|The lid closes without collision.|Collision at angle |Joint type|Hidden pins|Dovetail (slide in from above)|Light source base|No base|Puck light Ø63 × 27.6|LED lamp kit Ø61 × 8|E14 socket|E27 socket|Cable hole|Hole position (°)|Shade height and diameter were adjusted for the chosen source. Check the E14/E27 socket dimensions against your part and use LED bulbs only.|Puck light lamp|LED lamp kit lamp|E14 socket lamp|E27 socket lamp|Socket hole Ø (mm, 0 = auto)|Base height (mm, 0 = auto)|Visits|Cable hole diameter (mm)|Stackable boxes|Stacking clearance (mm)|Stacking foot height (mm)|Box type|Empty|With compartments|Open front|Window width (mm, 0 = no window)|Window height (mm)|Window offset from bottom (mm)|Window corner radius (mm)|Front text|Auto-center text|Text offset horizontal (mm)|Text offset vertical (mm)|Low storage box|Box with window and label|Compartment box|Open bin|Screw-top jars|Jar diameter (mm)|Jar height (mm)|Thread pitch (mm)|Thread depth (mm)|Thread height (mm)|Thread tolerance (mm)|Lid wall thickness (mm)|Decoration|No decoration|Waves|Honeycomb|Arches|Decorate|Jar|Lid|Jar and lid|Pattern size (mm)|Pattern height (mm)|Text on the jar side|Text band height (mm)|Text angle on jar (°)|Plain round jar|Jar with waves|Honeycomb jar|Jar with arches and label|Small screw-top jar|Dyson adapter|Dyson model|Dyson V7 / V8 / V10 / V11 / V12 / V15 (quick release)|Dyson V6 / DC (spring pin)|Plain tube / handheld vacuum|Custom dimensions|Dyson end outer diameter (mm)|Dyson end inner diameter (mm)|Dyson end length (mm)|Lock|No lock (friction fit)|Catch window|Pin hole|Bump (latch)|Lock position from edge (mm)|Lock width / pin diameter (mm)|Lock height (mm)|Lock angle (°)|Second lock on opposite side|Fit tolerance (mm)|Other end|Plug (inserts into the nozzle)|Socket (slides over the nozzle)|Other end diameter (mm)|Other end wall thickness (mm)|Other end length (mm)|Transition type|Conical transition|45° chamfer (shortest without supports)|Curved transition|Transition length (mm)|Number of locking grooves|Groove depth (mm)|Dyson to Ø32 nozzle|Dyson to Ø35 nozzle|Dyson to Ø38 hose (socket)|Dyson V6 to universal 32|Dyson tube to Ø40 socket|Only the 35/31 mm diameter of the Dyson V7+ stub is confirmed from public sources; other values are estimates. Measure your part and adjust the sliders.|Thermometer stand|Thermometer body hole (mm)|Thermometer frame diameter (mm)|Thermometer depth (mm)|Frame recess (mm)|Front plate thickness (mm)|Hole tolerance (mm)|Stand shape|Arch|Round with flat base|Rounded rectangle|Hexagon|Stand depth (mm)|Grooves around the hole (count)|Rings|Plain arch|Arch with honeycomb|Round with grooves|Square with waves|Hexagon with rings|Thermometer XF001: frame Ø45 mm, body Ø41.9 mm, depth 14 mm. Print front side down, no supports. The back is open (battery change). Adjust the front plate thickness and frame recess to your part.|Stand tilt backwards (°)|The tilt is too large for this shape. Reduce it or make the stand larger.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V15 (quick-release stub)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Verified from public models (Thingiverse 5823463, Printables 376930): outer Ø35 / inner Ø31 mm stub of V7 and newer. The lock is not verified and needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): ",
-de: "Box|Schlüsselanhänger|Breite (mm)|Tiefe (mm)|Höhe (mm)|Wände (mm)|Boden (mm)|Deckel (mm)|Deckelrand (mm)|Spiel (mm)|Print-in-Place-Scharnier|Text|Schriftart|Form|Größe (mm)|Dicke (mm)|Texthöhe (mm)|Textgröße (%)|Öse|Ösendurchmesser (mm)|STL herunterladen|Skizze herunterladen (PNG)|Innenraum|Maße zu klein für Rand und Scharnier.|Herz|Fledermaus|Stern|Kreis|Rechteck|Maße einstellen, 3D-Ansicht prüfen und STL herunterladen.|Zum Drehen ziehen|Einsatz mit Fächern|Spalten|Reihen|Trennwände (mm)|Spiel des Einsatzes (mm)|Einsatzhöhe (mm)|Fach|Kein Scharnier (loser Deckel)|Ein Scharnier|Zwei Scharniere|Eckenradius (mm)|Boxen-Generator|Organizer-Generator|Zylinder|Würfel|Quader|Durchmesser (mm)|Seite (mm)|Kantenfase oben (mm)|Farben|Körper|Deckel|Einsatz|Sprache|Einheiten|Anzahl der Fächer|Maße zu klein.|Kleine Box|Schmuckkästchen|Große Box|Flache Dose|Stiftebecher|Schreibtisch-Organizer|Würfelhalter|Runder Organizer|Vorlagen|Bearbeiten|Riffelung|Keine|Gerundet|Eckig|Riffelrichtung|Senkrecht|Waagerecht|Riffelbreite (mm)|Riffelabstand (mm)|Riffelhöhe (mm)|Gerillte Box|Geriffelte Dose|Gerillter Becher|Geriffelter Organizer|Vasen-Generator|Lampen-Generator|Basisdurchmesser (mm)|Max. Durchmesser (mm)|Körperform|Wandstärke (mm)|Wellen-/Rippenanzahl|Wellentiefe (mm)|Spiraldrehung (°)|Oberflächenstruktur|Minimalistische Vase|Wellen-Vase|Spiral-Vase|Gerippte Vase|Geometrische Vase|Glatt|Wellig|Gerippt|Diamant|Schirmdurchmesser (mm)|Lochgröße (mm)|Musterdichte|Geometrischer Mustertyp|Schirmmuster|Moderne Geometrie-Lampe|Wellen-Lampe|Gerippte Lampe|Organische Lampe|Perforierte Lampe|Gitter|Konzentrisch|Organische Zellen|Hinweis: Dieser Lampenschirm ist ausschließlich für Niedertemperatur-LED-Leuchtmittel entwickelt. Nicht mit klassischen Glühlampen verwenden!|Gerade|Bauchig|Konisch|Sanduhr|Tropfen|S-Kurve|Drei Scharniere|Kleinteile-Box|Speicherkarten-Box|Hoher Stiftehalter|Flache Schubladenschale|Organische S-Vase|Breite Spiralschale|Zylinderlampe mit Lochmuster|Spiral-Stimmungsleuchte|Weiche Schattierung in der Vorschau|Spirale|Perforiert|Organisch|Zickzack|Schreibtisch-Organizer|Zettelbreite (mm)|Zetteltiefe (mm)|Spiel Zettel (mm)|Breite rechter Bereich (mm)|Briefumschlagfach (mm)|Scherenfach (mm)|Anzahl Stiftebecher|Wandhöhe Zettelfach (mm)|Vorderwandhöhe Briefumschlagfach (mm)|Fingeraussparung (mm)|Für Zettel 95 × 95|Kompakt|Großer Arbeitsplatz|Zahlungen im Blick|Schubladeneinsatz|Schubladenbreite (mm)|Schubladentiefe (mm)|Verhältnis erste Spalte|Trennwandhöhe (%)|Besteckkasten 3 × 2|Werkstattschublade 4 × 3|Koffer mit breitem Fach|Flache Kleinteileschale|In Teile teilen (größer als Druckbett)|Druckbettbreite (mm)|Wandstärke an der Naht (mm)|Stifte pro Naht|Stiftdurchmesser (mm)|Tiefe hinterer Bereich (mm)|Kanten|Maße|Klick = Trennwand hinzufügen, Ziehen = verschieben, Doppelklick = löschen|┃ Senkrecht|━ Waagerecht|Unregelmäßige Aufteilung|Schließsimulation|Abspielen|Deckelwinkel (°)|Der Deckel schließt ohne Kollision.|Kollision bei Winkel |Verbindungsart|Versteckte Stifte|Schwalbenschwanz (von oben einschieben)|Sockel für Lichtquelle|Kein Sockel|Puck-Licht Ø63 × 27,6|LED-Lampenset Ø61 × 8|E14-Fassung|E27-Fassung|Kabelöffnung|Position der Öffnung (°)|Höhe und Durchmesser des Schirms wurden an die Lichtquelle angepasst. Maße der E14/E27-Fassung am eigenen Teil prüfen und nur LED-Lampen verwenden.|Lampe für Puck-Licht|Lampe für LED-Lampenset|Lampe mit E14-Fassung|Lampe mit E27-Fassung|Fassungsloch Ø (mm, 0 = auto)|Sockelhöhe (mm, 0 = auto)|Besuche|Kabelloch-Durchmesser (mm)|Stapelbare Boxen|Stapelspiel (mm)|Höhe des Stapelfußes (mm)|Boxtyp|Leer|Mit Fächern|Offene Front|Fensterbreite (mm, 0 = kein Fenster)|Fensterhöhe (mm)|Fensterabstand vom Boden (mm)|Fensterradius (mm)|Text auf der Front|Text automatisch zentrieren|Textversatz horizontal (mm)|Textversatz vertikal (mm)|Flache Vorratsbox|Box mit Fenster und Beschriftung|Fächerbox|Offener Behälter|Schraubdosen|Dosendurchmesser (mm)|Dosenhöhe (mm)|Gewindesteigung (mm)|Gewindetiefe (mm)|Gewindehöhe (mm)|Gewindetoleranz (mm)|Wandstärke des Deckels (mm)|Verzierung|Keine Verzierung|Wellen|Waben|Bögen|Verzieren|Dose|Deckel|Dose und Deckel|Mustergröße (mm)|Musterhöhe (mm)|Text an der Dosenseite|Höhe des Textbands (mm)|Textwinkel an der Dose (°)|Glatte runde Dose|Dose mit Wellen|Wabendose|Dose mit Bögen und Etikett|Kleine Schraubdose|Dyson-Adapter|Dyson-Modell|Dyson V7 / V8 / V10 / V11 / V12 / V15 (Schnellverschluss)|Dyson V6 / DC (Federstift)|Glattes Rohr / Handstaubsauger|Eigene Maße|Außendurchmesser Dyson-Ende (mm)|Innendurchmesser Dyson-Ende (mm)|Länge Dyson-Ende (mm)|Verriegelung|Ohne Verriegelung (Reibschluss)|Rastfenster|Stiftloch|Nase (Rast)|Position der Verriegelung vom Rand (mm)|Breite der Verriegelung / Stiftdurchmesser (mm)|Höhe der Verriegelung (mm)|Winkel der Verriegelung (°)|Zweite Verriegelung gegenüber|Passungstoleranz (mm)|Anderes Ende|Stecker (in die Düse)|Muffe (über die Düse)|Durchmesser anderes Ende (mm)|Wandstärke anderes Ende (mm)|Länge anderes Ende (mm)|Übergangsart|Konischer Übergang|45°-Fase (kürzester Weg ohne Stützen)|Geschwungener Übergang|Länge des Übergangs (mm)|Anzahl der Rillen|Rillentiefe (mm)|Dyson auf Ø32-Düse|Dyson auf Ø35-Düse|Dyson auf Ø38-Schlauch (Muffe)|Dyson V6 auf Universal 32|Dyson-Rohr auf Ø40-Muffe|Nur der Durchmesser 35/31 mm des Dyson-V7+-Stutzens ist aus öffentlichen Quellen belegt; die übrigen Werte sind Schätzungen. Eigenes Teil nachmessen und Regler anpassen.|Thermometer-Ständer|Loch für den Thermometerkörper (mm)|Durchmesser des Thermometerrahmens (mm)|Tiefe des Thermometers (mm)|Rahmenvertiefung (mm)|Dicke der Frontplatte (mm)|Lochtoleranz (mm)|Ständerform|Bogen|Rund mit flachem Boden|Abgerundetes Rechteck|Sechseck|Ständertiefe (mm)|Rillen um das Loch (Anzahl)|Ringe|Bogen glatt|Bogen mit Waben|Rund mit Rillen|Eckig mit Wellen|Sechseck mit Ringen|Thermometer XF001: Rahmen Ø45 mm, Körper Ø41,9 mm, Tiefe 14 mm. Mit der Vorderseite nach unten ohne Stützen drucken. Die Rückseite ist offen (Batteriewechsel). Frontplattendicke und Rahmenvertiefung an das eigene Teil anpassen.|Neigung des Ständers nach hinten (°)|Die Neigung ist für diese Form zu groß. Verkleinern oder den Ständer vergrößern.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V15 (quick-release stub)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Verified from public models (Thingiverse 5823463, Printables 376930): outer Ø35 / inner Ø31 mm stub of V7 and newer. The lock is not verified and needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): ",
-es: "Caja|Llavero|Ancho (mm)|Fondo (mm)|Alto (mm)|Paredes (mm)|Base (mm)|Tapa (mm)|Labio de la tapa (mm)|Holgura (mm)|Bisagra print-in-place|Texto|Fuente|Forma|Tamaño (mm)|Grosor (mm)|Relieve del texto (mm)|Tamaño del texto (%)|Anilla|Diámetro de la anilla (mm)|Descargar STL|Descargar boceto (PNG)|Espacio interior|Medidas demasiado pequeñas para el labio y la bisagra.|Corazón|Murciélago|Estrella|Círculo|Rectángulo|Ajusta medidas, revisa 3D y descarga STL.|Arrastra para girar|Inserto con compartimentos|Columnas|Filas|Divisiones (mm)|Holgura del inserto (mm)|Altura del inserto (mm)|Compartimento|Sin bisagra (tapa suelta)|Una bisagra|Dos bisagras|Radio de esquinas (mm)|Generador de Cajas|Generador de Organizadores|Cilindro|Cubo|Prisma|Diámetro (mm)|Lado (mm)|Chaflán superior (mm)|Colores|Cuerpo|Tapa|Inserto|Idioma|Unidades|Número de compartimentos|Medidas demasiado pequeñas.|Caja pequeña|Joyero|Caja grande|Caja plana|Vaso para lápices|Organizador de escritorio|Soporte cúbico|Organizador redondo|Modelos predefinidos|Editar|Estriado|Ninguno|Redondeado|Cuadrado|Dirección del estriado|Vertical|Horizontal|Ancho del estriado (mm)|Separación (mm)|Altura del estriado (mm)|Caja estriada|Caja acanalada|Vaso estriado|Organizador acanalado|Generador de jarrones|Generador de lámparas|Diámetro de la base (mm)|Diámetro máx (mm)|Forma del cuerpo|Grosor de pared (mm)|Nº de ondas/nervios|Profundidad de onda (mm)|Torsión espiral (°)|Textura superficial|Jarrón minimalista|Jarrón ondulado|Jarrón en espiral|Jarrón acanalado|Jarrón geométrico|Liso|Ondulado|Acanalado|Diamante|Diámetro pantalla (mm)|Tamaño de orificios (mm)|Densidad de patrón|Tipo patrón geométrico|Patrón pantalla|Lámpara geométrica|Lámpara ondulada|Lámpara acanalada|Lámpara orgánica|Lámpara perforada|Rejilla|Concéntrico|Células orgánicas|Aviso: Esta pantalla está diseñada exclusivamente para fuentes LED de baja temperatura. ¡No usar con bombillas incandescentes!|Recto|Abombado|Cónico|Reloj de arena|Gota|Curva S|Tres bisagras|Caja para piezas pequeñas|Caja para tarjetas de memoria|Portalápices alto|Bandeja baja para cajón|Jarrón orgánico en S|Cuenco espiral ancho|Lámpara cilíndrica perforada|Lámpara ambiental en espiral|Sombreado suave en la vista previa|Espiral|Perforado|Orgánico|Zigzag|Organizador de escritorio|Ancho de las notas (mm)|Fondo de las notas (mm)|Holgura de notas (mm)|Ancho de la parte derecha (mm)|Compartimento para sobres (mm)|Ranura para tijeras (mm)|Número de vasos para lápices|Altura de paredes de notas (mm)|Altura frontal de sobres (mm)|Muesca para dedos (mm)|Para notas de 95 × 95|Compacto|Escritorio grande|Pagos a la vista|Inserto para cajón|Ancho del cajón (mm)|Fondo del cajón (mm)|Proporción de la primera columna|Altura de divisiones (%)|Cubertero 3 × 2|Cajón de taller 4 × 3|Maletín con sección ancha|Bandeja plana para piezas pequeñas|Dividir en piezas (mayor que la cama)|Ancho de la cama (mm)|Grosor de pared en la unión (mm)|Pasadores por unión|Diámetro del pasador (mm)|Fondo de la parte trasera (mm)|Bordes|Cotas|Clic = añadir división, arrastrar = mover, doble clic = borrar|┃ Vertical|━ Horizontal|Distribución irregular|Simulación de cierre|Reproducir|Ángulo de la tapa (°)|La tapa cierra sin colisión.|Colisión en el ángulo |Tipo de unión|Pasadores ocultos|Cola de milano (insertar desde arriba)|Base para fuente de luz|Sin base|Luz puck Ø63 × 27,6|Kit de lámpara LED Ø61 × 8|Portalámparas E14|Portalámparas E27|Orificio para cable|Posición del orificio (°)|Se ajustaron la altura y el diámetro de la pantalla a la fuente elegida. Comprueba las medidas del portalámparas E14/E27 y usa solo bombillas LED.|Lámpara para luz puck|Lámpara para kit LED|Lámpara con portalámparas E14|Lámpara con portalámparas E27|Orificio del portalámparas Ø (mm, 0 = auto)|Altura de la base (mm, 0 = auto)|Visitas|Diámetro del orificio para cable (mm)|Cajas apilables|Holgura de apilado (mm)|Altura del pie de apilado (mm)|Tipo de caja|Vacía|Con compartimentos|Frente abierto|Ancho de la ventana (mm, 0 = sin ventana)|Alto de la ventana (mm)|Distancia de la ventana al fondo (mm)|Radio de la ventana (mm)|Texto frontal|Centrar texto automáticamente|Desplazamiento horizontal del texto (mm)|Desplazamiento vertical del texto (mm)|Caja baja de almacenaje|Caja con ventana y etiqueta|Caja con compartimentos|Contenedor abierto|Botes con rosca|Diámetro del bote (mm)|Altura del bote (mm)|Paso de rosca (mm)|Profundidad de rosca (mm)|Altura de rosca (mm)|Tolerancia de rosca (mm)|Grosor de pared de la tapa (mm)|Decoración|Sin decoración|Ondas|Panal|Arcos|Decorar|Bote|Tapa|Bote y tapa|Tamaño del patrón (mm)|Altura del patrón (mm)|Texto en el lateral del bote|Altura de la banda de texto (mm)|Ángulo del texto en el bote (°)|Bote redondo liso|Bote con ondas|Bote de panal|Bote con arcos y etiqueta|Bote pequeño con rosca|Adaptador Dyson|Modelo Dyson|Dyson V7 / V8 / V10 / V11 / V12 / V15 (liberación rápida)|Dyson V6 / DC (pasador con resorte)|Tubo liso / aspirador de mano|Medidas propias|Diámetro exterior del extremo Dyson (mm)|Diámetro interior del extremo Dyson (mm)|Longitud del extremo Dyson (mm)|Bloqueo|Sin bloqueo (ajuste por fricción)|Ventana de enganche|Orificio para pasador|Saliente (pestillo)|Posición del bloqueo desde el borde (mm)|Ancho del bloqueo / diámetro del pasador (mm)|Altura del bloqueo (mm)|Ángulo del bloqueo (°)|Segundo bloqueo en el lado opuesto|Tolerancia de ajuste (mm)|Otro extremo|Macho (entra en la boquilla)|Hembra (cubre la boquilla)|Diámetro del otro extremo (mm)|Grosor de pared del otro extremo (mm)|Longitud del otro extremo (mm)|Tipo de transición|Transición cónica|Chaflán de 45° (el más corto sin soportes)|Transición curva|Longitud de la transición (mm)|Número de ranuras de sujeción|Profundidad de las ranuras (mm)|Dyson a boquilla Ø32|Dyson a boquilla Ø35|Dyson a manguera Ø38 (hembra)|Dyson V6 a universal 32|Tubo Dyson a hembra Ø40|Solo el diámetro 35/31 mm del acople Dyson V7+ está confirmado en fuentes públicas; el resto son estimaciones. Mide tu pieza y ajusta los controles.|Soporte para termómetro|Orificio para el cuerpo del termómetro (mm)|Diámetro del marco del termómetro (mm)|Profundidad del termómetro (mm)|Rebaje del marco (mm)|Grosor de la placa frontal (mm)|Tolerancia del orificio (mm)|Forma del soporte|Arco|Redondo con base plana|Rectángulo redondeado|Hexágono|Profundidad del soporte (mm)|Ranuras alrededor del orificio (cantidad)|Anillos|Arco liso|Arco con panal|Redondo con ranuras|Cuadrado con ondas|Hexágono con anillos|Termómetro XF001: marco Ø45 mm, cuerpo Ø41,9 mm, profundidad 14 mm. Se imprime con la cara frontal hacia abajo, sin soportes. La parte trasera está abierta (cambio de pila). Ajusta el grosor de la placa frontal y el rebaje del marco a tu pieza.|Inclinación del soporte hacia atrás (°)|La inclinación es demasiado grande para esta forma. Redúcela o agranda el soporte.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V15 (quick-release stub)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Verified from public models (Thingiverse 5823463, Printables 376930): outer Ø35 / inner Ø31 mm stub of V7 and newer. The lock is not verified and needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): ",
-fr: "Boîte|Porte-clés|Largeur (mm)|Profondeur (mm)|Hauteur (mm)|Parois (mm)|Fond (mm)|Couvercle (mm)|Rebord du couvercle (mm)|Jeu (mm)|Charnière print-in-place|Texte|Police|Forme|Taille (mm)|Épaisseur (mm)|Relief du texte (mm)|Taille du texte (%)|Anneau|Diamètre de l’anneau (mm)|Télécharger le STL|Télécharger l’esquisse (PNG)|Espace intérieur|Dimensions trop petites pour le rebord et la charnière.|Cœur|Chauve-souris|Étoile|Cercle|Rectangle|Réglez les dimensions, vérifiez la 3D et téléchargez le STL.|Glisser pour tourner|Insert à compartiments|Colonnes|Rangées|Cloisons (mm)|Jeu de l’insert (mm)|Hauteur de l’insert (mm)|Compartiment|Sans charnière (couvercle séparé)|Une charnière|Deux charnières|Rayon des coins (mm)|Générateur de Boîtes|Générateur d’organiseurs|Cylindre|Cube|Pavé|Diamètre (mm)|Côté (mm)|Chanfrein supérieur (mm)|Couleurs|Corps|Couvercle|Insert|Langue|Unités|Nombre de compartiments|Dimensions trop petites.|Petite boîte|Boîte à bijoux|Grande boîte|Boîte plate|Pot à crayons|Organiseur de bureau|Support cubique|Organiseur rond|Modèles prêts|Modifier|Cannelures|Aucune|Arrondies|Carrées|Direction des cannelures|Verticale|Horizontale|Largeur des cannelures (mm)|Espacement (mm)|Hauteur des cannelures (mm)|Boîte cannelée|Boîte nervurée|Pot cannelé|Organiseur nervuré|Générateur de vases|Générateur de lampes|Diamètre de la base (mm)|Diamètre max (mm)|Forme du corps|Épaisseur de paroi (mm)|Nombre d’ondes/nervures|Profondeur d'onde (mm)|Torsion spirale (°)|Texture de surface|Vase minimaliste|Vase ondulé|Vase spiralé|Vase nervuré|Vase géométrique|Lisse|Ondulé|Nervuré|Diamant|Diamètre de l’abat-jour (mm)|Taille des trous (mm)|Densité du motif|Type de motif géométrique|Motif abat-jour|Lampe géométrique|Lampe ondulée|Lampe nervurée|Lampe organique|Lampe perforée|Grille|Concentrique|Cellules organiques|Avertissement : Cet abat-jour est conçu exclusivement pour des sources lumineuses LED basse température. Ne pas utiliser avec des ampoules à incandescence !|Droit|Bombé|Conique|Sablier|Goutte|Courbe S|Trois charnières|Boîte pour petites pièces|Boîte pour cartes mémoire|Grand pot à crayons|Plateau bas de tiroir|Vase organique en S|Grand bol spiralé|Lampe cylindrique perforée|Lampe d’ambiance en spirale|Ombrage doux dans l’aperçu|Spirale|Perforé|Organique|Zigzag|Organiseur de bureau|Largeur des notes (mm)|Profondeur des notes (mm)|Jeu des notes (mm)|Largeur de la partie droite (mm)|Compartiment enveloppes (mm)|Fente ciseaux (mm)|Nombre de pots à crayons|Hauteur des parois des notes (mm)|Hauteur avant du compartiment enveloppes (mm)|Encoche pour les doigts (mm)|Pour notes de 95 × 95|Compact|Grand poste de travail|Paiements bien visibles|Insert de tiroir|Largeur du tiroir (mm)|Profondeur du tiroir (mm)|Rapport de la première colonne|Hauteur des cloisons (%)|Range-couverts 3 × 2|Tiroir d’atelier 4 × 3|Mallette à grande section|Plateau plat pour petites pièces|Diviser en pièces (plus grand que le plateau)|Largeur du plateau (mm)|Épaisseur de paroi au joint (mm)|Goujons par joint|Diamètre du goujon (mm)|Profondeur de la partie arrière (mm)|Arêtes|Cotes|Clic = ajouter une cloison, glisser = déplacer, double-clic = supprimer|┃ Verticale|━ Horizontale|Disposition irrégulière|Simulation de fermeture|Lecture|Angle du couvercle (°)|Le couvercle se ferme sans collision.|Collision à l’angle |Type d’assemblage|Goujons cachés|Queue d’aronde (insertion par le haut)|Socle pour source lumineuse|Sans socle|Spot puck Ø63 × 27,6|Kit lampe LED Ø61 × 8|Douille E14|Douille E27|Trou pour câble|Position du trou (°)|La hauteur et le diamètre de l’abat-jour ont été ajustés à la source choisie. Vérifiez les dimensions de la douille E14/E27 et n’utilisez que des ampoules LED.|Lampe pour spot puck|Lampe pour kit LED|Lampe avec douille E14|Lampe avec douille E27|Trou de la douille Ø (mm, 0 = auto)|Hauteur du socle (mm, 0 = auto)|Visites|Diamètre du trou pour câble (mm)|Boîtes empilables|Jeu d’empilage (mm)|Hauteur du pied d’empilage (mm)|Type de boîte|Vide|Avec compartiments|Face avant ouverte|Largeur de la fenêtre (mm, 0 = sans fenêtre)|Hauteur de la fenêtre (mm)|Décalage de la fenêtre du fond (mm)|Rayon de la fenêtre (mm)|Texte en façade|Centrer le texte automatiquement|Décalage horizontal du texte (mm)|Décalage vertical du texte (mm)|Bac de rangement bas|Boîte avec fenêtre et étiquette|Boîte à compartiments|Bac ouvert|Pots à vis|Diamètre du pot (mm)|Hauteur du pot (mm)|Pas du filetage (mm)|Profondeur du filetage (mm)|Hauteur du filetage (mm)|Tolérance du filetage (mm)|Épaisseur de paroi du couvercle (mm)|Décoration|Sans décoration|Vagues|Nid d’abeille|Arcs|Décorer|Pot|Couvercle|Pot et couvercle|Taille du motif (mm)|Hauteur du motif (mm)|Texte sur le côté du pot|Hauteur de la bande de texte (mm)|Angle du texte sur le pot (°)|Pot rond lisse|Pot à vagues|Pot en nid d’abeille|Pot à arcs avec étiquette|Petit pot à vis|Adaptateur Dyson|Modèle Dyson|Dyson V7 / V8 / V10 / V11 / V12 / V15 (déverrouillage rapide)|Dyson V6 / DC (goupille à ressort)|Tube lisse / aspirateur à main|Dimensions personnalisées|Diamètre extérieur de l’embout Dyson (mm)|Diamètre intérieur de l’embout Dyson (mm)|Longueur de l’embout Dyson (mm)|Verrou|Sans verrou (ajustement par friction)|Fenêtre d’accrochage|Trou de goupille|Ergot (loquet)|Position du verrou depuis le bord (mm)|Largeur du verrou / diamètre de la goupille (mm)|Hauteur du verrou (mm)|Angle du verrou (°)|Deuxième verrou côté opposé|Tolérance d’ajustement (mm)|Autre extrémité|Mâle (entre dans la buse)|Femelle (se glisse sur la buse)|Diamètre de l’autre extrémité (mm)|Épaisseur de paroi de l’autre extrémité (mm)|Longueur de l’autre extrémité (mm)|Type de transition|Transition conique|Chanfrein 45° (le plus court sans supports)|Transition courbe|Longueur de la transition (mm)|Nombre de rainures de blocage|Profondeur des rainures (mm)|Dyson vers buse Ø32|Dyson vers buse Ø35|Dyson vers tuyau Ø38 (femelle)|Dyson V6 vers universel 32|Tube Dyson vers femelle Ø40|Seul le diamètre 35/31 mm de l’embout Dyson V7+ est confirmé par des sources publiques ; les autres valeurs sont des estimations. Mesurez votre pièce et ajustez les curseurs.|Support pour thermomètre|Trou pour le corps du thermomètre (mm)|Diamètre du cadre du thermomètre (mm)|Profondeur du thermomètre (mm)|Fraisure du cadre (mm)|Épaisseur de la plaque avant (mm)|Tolérance du trou (mm)|Forme du support|Arche|Rond à base plate|Rectangle arrondi|Hexagone|Profondeur du support (mm)|Rainures autour du trou (nombre)|Anneaux|Arche lisse|Arche en nid d’abeille|Rond à rainures|Carré à vagues|Hexagone à anneaux|Thermomètre XF001 : cadre Ø45 mm, corps Ø41,9 mm, profondeur 14 mm. S’imprime face avant vers le bas, sans supports. L’arrière est ouvert (changement de pile). Ajustez l’épaisseur de la plaque avant et la fraisure du cadre selon votre pièce.|Inclinaison du support vers l’arrière (°)|L’inclinaison est trop grande pour cette forme. Réduisez-la ou agrandissez le support.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V15 (quick-release stub)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Verified from public models (Thingiverse 5823463, Printables 376930): outer Ø35 / inner Ø31 mm stub of V7 and newer. The lock is not verified and needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): "
+cs: "Krabička|Klíčenka|Šířka (mm)|Hloubka (mm)|Výška (mm)|Stěny (mm)|Dno (mm)|Víko (mm)|Zámek víka (mm)|Vůle (mm)|Print-in-place pant|Text|Písmo|Tvar|Velikost (mm)|Tloušťka (mm)|Výška textu (mm)|Velikost textu (%)|Očko|Průměr očka (mm)|Stáhnout STL|Stáhnout skicu (PNG)|Vnitřní prostor|Rozměry jsou příliš malé pro zámek a pant.|Srdce|Netopýr|Hvězda|Kolečko|Obdélník|Nastav rozměry, prohlédni si model a stáhni STL.|Táhni pro otáčení|Vložka s přihrádkami|Sloupce|Řady|Přepážky (mm)|Vůle vložky (mm)|Výška vložky (mm)|Přihrádka|Bez pantu (samostatné víko)|Jeden pant|Dva panty|Zaoblení rohů (mm)|Generátor krabiček|Generátor organizéru|Válec|Krychle|Kvádr|Průměr (mm)|Strana (mm)|Úkos horní hrany (mm)|Barvy|Tělo|Víko|Vložka|Jazyk|Jednotky|Počet přihrádek|Rozměry jsou příliš malé.|Malá krabička|Šperkovnice|Velká krabice|Plochá krabička|Kelímek na tužky|Stolní organizér|Krychlový stojánek|Kulatý s přihrádkami|Přednastavené modely|Upravit|Vroubkování|Žádné|Oblé|Čtvercové|Směr vroubků|Svisle|Vodorovně|Šířka vroubku (mm)|Rozteč vroubků (mm)|Výška vroubku (mm)|Krabička s vroubky|Pruhovaná krabice|Vroubkovaný kelímek|Žebrovaný organizér|Generátor váz|Generátor lamp|Průměr základny (mm)|Max. průměr (mm)|Tvar těla|Tloušťka stěny (mm)|Počet vln/žeber|Hloubka vlnění (mm)|Spirálové zkroucení (°)|Dekorativní povrch|Minimalistická váza|Vlnitá váza|Spirálová váza|Žebrovaná váza|Geometrická váza|Hladký|Vlnitý|Žebrovaný|Diamantový|Průměr stínidla (mm)|Velikost otvorů (mm)|Hustota vzoru|Typ geometrického vzoru|Vzor stínidla|Moderní geometrická lampa|Vlnitá lampa|Žebrovaná lampa|Organická lampa|Perforovaná lampa|Mřížka|Soustředný|Organické buňky|Upozornění: Tento model stínidla je určen výhradně pro nízkoteplotní LED světelné zdroje (LED žárovky nebo LED pásky). Nepoužívejte s klasickými žárovkami, které produkují vysoké teplo!|Rovný|Soudkovitý|Kuželový|Přesýpací hodiny|Kapka|S-křivka|Tři panty|Krabička na drobnosti|Krabička na paměťové karty|Vysoký stojánek na pera|Nízká zásuvková přihrádka|Organická S-váza|Široká spirálová mísa|Perforovaná válcová lampa|Spirálová ambientní lampa|Hladké stínování v náhledu|Spirálový|Perforace|Organický|Cik-cak|Stolní organizér|Šířka papírků (mm)|Hloubka papírků (mm)|Vůle papírků (mm)|Šířka pravé části (mm)|Fach na obálky (mm)|Šířka na nůžky (mm)|Počet kapes na tužky|Výška stěn na papírky (mm)|Výška přední stěny fachu (mm)|Výřez pro prsty (mm)|Na papírky 95 × 95|Kompaktní|Velký pracovní|Platby na očích|Vložka do šuplíku|Šířka šuplíku (mm)|Hloubka šuplíku (mm)|Poměr prvního sloupce|Výška přepážek (%)|Příborník 3 × 2|Dílenský šuplík 4 × 3|Kufřík se širokou přihrádkou|Plochá vložka na drobnosti|Rozdělit na díly (větší než podložka)|Šířka podložky (mm)|Tloušťka stěny u spoje (mm)|Počet kolíků na spoj|Průměr kolíku (mm)|Hloubka zadní části (mm)|Hrany|Kóty|Klikni = nová přepážka, táhni = posun, dvojklik = smazat|┃ Svislá|━ Vodorovná|Nepravidelné rozvržení|Simulace zavření|Přehrát|Úhel víka (°)|Víko se zavře bez kolize.|Kolize při úhlu |Typ spoje|Skryté kolíky|Rybina (zasunutí shora)|Základna pro zdroj světla|Bez základny|Světelný puck Ø63 × 27,6|LED lamp kit Ø61 × 8|Objímka E14|Objímka E27|Otvor pro kabel|Poloha otvoru (°)|Výšku a průměr stínidla jsem upravil pro zvolený zdroj. Rozměry objímky E14/E27 ověř podle svého kusu a použij jen LED žárovku.|Lampa na světelný puck|Lampa na LED lamp kit|Lampa s objímkou E14|Lampa s objímkou E27|Otvor pro objímku Ø (mm, 0 = auto)|Výška základny (mm, 0 = auto)|Návštěvy|Průměr otvoru pro kabel (mm)|Stohovatelné krabičky|Vůle stohování (mm)|Výška stohovací patky (mm)|Typ krabičky|Prázdná|S přihrádkami|Otevřená přední část|Šířka okna (mm, 0 = bez okna)|Výška okna (mm)|Odsazení okna od dna (mm)|Zaoblení okna (mm)|Text na přední straně|Automaticky vycentrovat text|Posun textu vodorovně (mm)|Posun textu svisle (mm)|Nízká zásobní krabička|Krabička s oknem a popiskem|Přihrádková krabička|Otevřený zásobník|Dózy se závitem|Průměr dózy (mm)|Výška dózy (mm)|Stoupání závitu (mm)|Hloubka závitu (mm)|Výška závitu (mm)|Tolerance závitu (mm)|Tloušťka stěny víčka (mm)|Zdobení|Bez zdobení|Vlny|Plástev|Obloučky|Zdobit|Dózu|Víčko|Dózu i víčko|Velikost vzoru (mm)|Výška vzoru (mm)|Text na boku dózy|Výška pásu textu (mm)|Úhel textu na dóze (°)|Kulatá dóza hladká|Dóza s vlnami|Plástvová dóza|Dóza s obloučky a popiskem|Malá dóza se závitem|Adaptér pro Dyson|Model Dysonu|Dyson V7 / V8 / V10 / V11 / V12 / V15 (rychloupínací)|Dyson V6 / DC (odpružený kolíček)|Trubka bez zámku / ruční vysavač|Vlastní rozměry|Vnější průměr Dyson konce (mm)|Vnitřní průměr Dyson konce (mm)|Délka Dyson konce (mm)|Zámek|Bez zámku (třecí uchycení)|Záchytné okno|Kolíkový otvor|Výstupek (západka)|Poloha zámku od okraje (mm)|Šířka zámku / průměr kolíku (mm)|Výška zámku (mm)|Úhel zámku (°)|Druhý zámek na opačné straně|Tolerance uchycení (mm)|Druhý konec|Zástrčka (vkládá se do hubice)|Objímka (nasazuje se na hubici)|Průměr druhého konce (mm)|Tloušťka stěny druhého konce (mm)|Délka druhého konce (mm)|Typ přechodu|Kónický přechod|Zkosení 45° (nejkratší bez podpor)|Zakřivený přechod|Délka přechodu (mm)|Počet zajišťovacích drážek|Hloubka drážek (mm)|Dyson na hubici Ø32|Dyson na hubici Ø35|Dyson na hadici Ø38 (objímka)|Dyson V6 na univerzální 32|Dyson trubka na objímku Ø40|Ověřený z veřejných zdrojů je jen průměr 35/31 mm kmenu Dyson V7+; ostatní rozměry jsou odhad. Změř svůj kus a uprav posuvníky.|Stojánek na teploměr|Otvor pro tělo teploměru (mm)|Průměr rámečku teploměru (mm)|Hloubka teploměru (mm)|Zapuštění rámečku (mm)|Tloušťka přední desky (mm)|Tolerance otvoru (mm)|Tvar stojánku|Oblouk|Kruh s plochým dnem|Zaoblený obdélník|Šestiúhelník|Hloubka stojánku (mm)|Drážky kolem otvoru (počet)|Kroužky|Oblouk hladký|Oblouk s plástvemi|Kruh s drážkami|Hranatý s vlnkami|Šestiúhelník s kroužky|Teploměr XF001: rámeček Ø45 mm, tělo Ø41,9 mm, hloubka 14 mm. Tiskne se přední stranou dolů bez podpor. Záda jsou otevřená (výměna baterie). Tloušťku přední desky a zapuštění rámečku uprav podle svého kusu.|Náklon stojánku dozadu (°)|Náklon je příliš velký pro tento tvar. Zmenši ho nebo zvětši stojánek.|Hubice pro vysavače|Kategorie připojení|Univerzální hubice|Dyson hubice|Univerzální průměr trubice|32 mm|35 mm|36 mm|38 mm|Vlastní rozměr|Způsob spojení|Zasunutí do trubice (zadej VNITŘNÍ průměr trubice)|Nasazení přes trubici (zadej VNĚJŠÍ průměr trubice)|Kuželové zasunutí (zadej VNITŘNÍ průměr trubice)|Rozměr trubice (mm)|Vůle spoje (mm)|Délka zasunutí (mm)|Tloušťka stěny (mm)|Zúžení kužele (mm)|Typ hubice|Štěrbinová|Podlahová|Čalounění|Zahnutá|Rohová (L)|Pod nábytek|Kruhová|Kartáčová|Šířka sacího otvoru (mm)|Výška sacího otvoru (mm)|Délka přechodu (mm)|Délka těla (mm)|Úhel zahnutí (°)|Poloměr ohybu (mm)|Délka za ohybem (mm)|Zaoblení hran (2 = ovál, 10 = hranatý)|Rovina ohybu|Přes úzký rozměr|Přes široký rozměr|Model Dysonu|V7 / V8 / V10 / V11 / V12 (adaptér podle S. Mackieho)|V6 / DC (starší typ)|V12 Detect Slim|Gen5detect|V16|Vlastní rozměry|Otvor štětin (mm)|Otvorů v kruhu|Počet kruhů|Sací otvor (poměr)|Nejtenčí stěna|Stěna je tenčí než 1,2 mm. Zvyš tloušťku stěny nebo výšku otvoru.|Sací kanál je příliš úzký (min. 3 mm).|Štěrbinová krátká|Štěrbinová extra úzká a dlouhá|Podlahová široká|Na čalounění|Zahnutá 45°|Rohová L 90°|Pod nábytek plochá|Kartáčová|Rychloupínací rozhraní nástrojů Dyson s promáčknutelným tlačítkem a ohebným jazýčkem. Podle seznamů kompatibility Dysonu je stejné u V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect a Outsize. Nehodí se pro V6/DC ani V16 Piston (jiný systém). Geometrie podle návrhu Stuarta Mackieho (Thingiverse, V7–V12) z jeho OpenSCAD souboru, nevytištěno ani neověřeno na vysavači. Nutný fyzický test.|NEOVĚŘENO: pro tento profil nemám spolehlivý podklad. Změř svůj kus a zadej rozměry ručně.|Přechod prodloužen na 45° (bez podpor): |Tloušťka stěny adaptéru (mm)|Průměr prodloužení (mm)|Délka prodloužení (mm)|Zúžení konce prodloužení (mm)|Licence předlohy: CC BY-NC-SA 4.0 (nekomerční, se stejnou licencí). Pro komerční využití si ověř souhlas autora, Stuarta Mackieho.|Dyson štěrbinová hubice|Dyson podlahová hubice|Dyson hubice na čalounění|Univerzální kónický (28–36 mm)|Nejmenší průměr trubice (mm)|Největší průměr trubice (mm)|Délka kužele (mm)|Typ nástavce|Kužel do trubice (měří se VNITŘNÍ průměr)|Kuželová objímka přes trubici (měří se VNĚJŠÍ průměr)|Náběh na špičce (mm)|Vůle krajních průměrů (mm)|Zaklínění od špičky: |Zaklínění od ústí: |Univerzální 28–36 štěrbinová|Univerzální 28–36 podlahová|Největší průměr musí být větší než nejmenší.|Úhel kužele (na stranu): |Fidgety|Typ fidgetu|Planetový převod|Ozubený pás (smyčka)|Soustředné prstence|Ozubený váleček|Kapesní kaskáda kol|Velikost ruky|Dětská ruka|Dospělá ruka|Vlastní|Vlastní měřítko (%)|Počet satelitů|Počet koleček (smyčka)|Počet prstenců|Počet koleček|Počet zubů kolečka|Zuby slunečního kola (min.)|Typ ozubení|Šípové (zámek v ose Z)|Přímé s V-zámkem|Šípové + rýhovaný grip|Hloubka V-drážky (mm)|Výška modelu (mm)|Zkosení vnějších hran (mm)|Tisková vůle (mm)|Styl obrysu|Hladký kruh|Šestiúhelník|Ergonomické vybrání pro prsty|Tloušťka vnější stěny (mm)|Madlo (krytka) uprostřed|Vnější průměr (mm)|Uspořádání|Řada|V 120°|V 90°|Vyčnívání koleček (mm)|Průhledný model|Řez modelem|Výška řezu (%)|Otestovat mechanismus|Zastavit test|Rám|Kolečka|Střed|Zuby (slunce / satelity / prstenec): |Zuby: |Rozměr: |Stěna je příliš tenká pro vybrání, vybrání jsou vynechána.|Střed je příliš malý, zvyš počet zubů nebo modul.|Modul zubu byl zvětšen, aby zuby měly aspoň 1,2 mm.|Prstence byly upraveny, aby měly stěnu aspoň 1,2 mm.|Počet zubů slunečního kola byl upraven, aby satelity přesně zapadly a nekolidovaly.|Výška je příliš malá pro V-zámek, zvyš výšku.|Prstenců: |Přímé zuby drží v ose Z V-zámek na bocích zubů.|Modul zubu (mm)|Hladký povrch|Rýhovaný grip|Planetový spinner|Dětský planetový spinner|Planetový, přímé zuby|Ozubený pás 12 koleček|Gyro prstence 4|Váleček 8 koleček|Kapesní kaskáda V 120°|Kapesní kaskáda řada 4|Počet zubů byl zvýšen, aby se do středu vešel náboj.|Zkosení, rýhy nebo vybrání byly omezeny, aby stěna měla aspoň 1,2 mm.",
+en: "Box|Keychain|Width (mm)|Depth (mm)|Height (mm)|Walls (mm)|Floor (mm)|Lid (mm)|Lid lip (mm)|Clearance (mm)|Print-in-place hinge|Text|Font|Shape|Size (mm)|Thickness (mm)|Text relief (mm)|Text size (%)|Eyelet|Eyelet diameter (mm)|Download STL|Download sketch (PNG)|Inner space|Dimensions too small for lip and hinge.|Heart|Bat|Star|Circle|Rectangle|Set dimensions, check 3D view and download STL.|Drag to rotate|Insert with compartments|Columns|Rows|Divider thickness (mm)|Insert clearance (mm)|Insert height (mm)|Compartment|No hinge (separate lid)|One hinge|Two hinges|Corner radius (mm)|Box Generator|Organizer Generator|Cylinder|Cube|Cuboid|Diameter (mm)|Side (mm)|Top chamfer (mm)|Colors|Body|Lid|Insert|Language|Units|Number of compartments|Dimensions too small.|Small box|Jewelry box|Large box|Flat case|Pencil cup|Desk organizer|Cube holder|Round caddy|Presets|Edit|Fluting|None|Rounded|Square|Flute direction|Vertical|Horizontal|Flute width (mm)|Flute spacing (mm)|Flute height (mm)|Fluted box|Ribbed case|Fluted cup|Ribbed organizer|Vase generator|Lamp generator|Base diameter (mm)|Max diameter (mm)|Body shape|Wall thickness (mm)|Waves/ribs count|Wave depth (mm)|Spiral twist (°)|Surface texture|Minimalist vase|Wavy vase|Spiral vase|Ribbed vase|Geometric vase|Smooth|Wavy|Ribbed|Diamond|Shade diameter (mm)|Hole size (mm)|Pattern density|Geometric pattern type|Shade pattern|Modern geometric lamp|Wavy lamp|Ribbed lamp|Organic lamp|Perforated lamp|Grid|Concentric|Organic cells|Notice: This lamp shade is designed exclusively for low-temperature LED light sources (LED bulbs or LED strips). Do not use with traditional incandescent bulbs producing high heat!|Straight|Bulging|Conical|Hourglass|Teardrop|S-Curve|Three hinges|Small parts box|Memory card box|Tall pen holder|Low drawer tray|Organic S-vase|Wide spiral bowl|Perforated cylinder lamp|Spiral ambient lamp|Smooth shading in preview|Spiral|Perforated|Organic|Zig-zag|Desk organizer|Note width (mm)|Note depth (mm)|Note clearance (mm)|Right section width (mm)|Envelope slot (mm)|Scissors slot (mm)|Number of pen cups|Notes tray wall height (mm)|Envelope slot front height (mm)|Finger notch (mm)|For 95 × 95 notes|Compact|Large workstation|Payments in sight|Drawer insert|Drawer width (mm)|Drawer depth (mm)|First column ratio|Divider height (%)|Cutlery tray 3 × 2|Workshop drawer 4 × 3|Case with wide section|Flat small-parts tray|Split into parts (larger than bed)|Print bed width (mm)|Seam wall thickness (mm)|Pins per seam|Pin diameter (mm)|Back section depth (mm)|Edges|Dimensions|Click = add divider, drag = move, double-click = delete|┃ Vertical|━ Horizontal|Irregular layout|Closing simulation|Play|Lid angle (°)|The lid closes without collision.|Collision at angle |Joint type|Hidden pins|Dovetail (slide in from above)|Light source base|No base|Puck light Ø63 × 27.6|LED lamp kit Ø61 × 8|E14 socket|E27 socket|Cable hole|Hole position (°)|Shade height and diameter were adjusted for the chosen source. Check the E14/E27 socket dimensions against your part and use LED bulbs only.|Puck light lamp|LED lamp kit lamp|E14 socket lamp|E27 socket lamp|Socket hole Ø (mm, 0 = auto)|Base height (mm, 0 = auto)|Visits|Cable hole diameter (mm)|Stackable boxes|Stacking clearance (mm)|Stacking foot height (mm)|Box type|Empty|With compartments|Open front|Window width (mm, 0 = no window)|Window height (mm)|Window offset from bottom (mm)|Window corner radius (mm)|Front text|Auto-center text|Text offset horizontal (mm)|Text offset vertical (mm)|Low storage box|Box with window and label|Compartment box|Open bin|Screw-top jars|Jar diameter (mm)|Jar height (mm)|Thread pitch (mm)|Thread depth (mm)|Thread height (mm)|Thread tolerance (mm)|Lid wall thickness (mm)|Decoration|No decoration|Waves|Honeycomb|Arches|Decorate|Jar|Lid|Jar and lid|Pattern size (mm)|Pattern height (mm)|Text on the jar side|Text band height (mm)|Text angle on jar (°)|Plain round jar|Jar with waves|Honeycomb jar|Jar with arches and label|Small screw-top jar|Dyson adapter|Dyson model|Dyson V7 / V8 / V10 / V11 / V12 / V15 (quick release)|Dyson V6 / DC (spring pin)|Plain tube / handheld vacuum|Custom dimensions|Dyson end outer diameter (mm)|Dyson end inner diameter (mm)|Dyson end length (mm)|Lock|No lock (friction fit)|Catch window|Pin hole|Bump (latch)|Lock position from edge (mm)|Lock width / pin diameter (mm)|Lock height (mm)|Lock angle (°)|Second lock on opposite side|Fit tolerance (mm)|Other end|Plug (inserts into the nozzle)|Socket (slides over the nozzle)|Other end diameter (mm)|Other end wall thickness (mm)|Other end length (mm)|Transition type|Conical transition|45° chamfer (shortest without supports)|Curved transition|Transition length (mm)|Number of locking grooves|Groove depth (mm)|Dyson to Ø32 nozzle|Dyson to Ø35 nozzle|Dyson to Ø38 hose (socket)|Dyson V6 to universal 32|Dyson tube to Ø40 socket|Only the 35/31 mm diameter of the Dyson V7+ stub is confirmed from public sources; other values are estimates. Measure your part and adjust the sliders.|Thermometer stand|Thermometer body hole (mm)|Thermometer frame diameter (mm)|Thermometer depth (mm)|Frame recess (mm)|Front plate thickness (mm)|Hole tolerance (mm)|Stand shape|Arch|Round with flat base|Rounded rectangle|Hexagon|Stand depth (mm)|Grooves around the hole (count)|Rings|Plain arch|Arch with honeycomb|Round with grooves|Square with waves|Hexagon with rings|Thermometer XF001: frame Ø45 mm, body Ø41.9 mm, depth 14 mm. Print front side down, no supports. The back is open (battery change). Adjust the front plate thickness and frame recess to your part.|Stand tilt backwards (°)|The tilt is too large for this shape. Reduce it or make the stand larger.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Dyson crevice nozzle|Dyson floor nozzle|Dyson upholstery nozzle|Universal tapered (28–36 mm)|Smallest tube diameter (mm)|Largest tube diameter (mm)|Cone length (mm)|Adapter type|Cone into the tube (INNER diameter is measured)|Tapered sleeve over the tube (OUTER diameter is measured)|Lead-in at the tip (mm)|Clearance at the range limits (mm)|Wedges in, from the tip: |Wedges in, from the opening: |Universal 28–36 crevice|Universal 28–36 floor|The largest diameter must be greater than the smallest.|Cone angle (per side): |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm.",
+de: "Box|Schlüsselanhänger|Breite (mm)|Tiefe (mm)|Höhe (mm)|Wände (mm)|Boden (mm)|Deckel (mm)|Deckelrand (mm)|Spiel (mm)|Print-in-Place-Scharnier|Text|Schriftart|Form|Größe (mm)|Dicke (mm)|Texthöhe (mm)|Textgröße (%)|Öse|Ösendurchmesser (mm)|STL herunterladen|Skizze herunterladen (PNG)|Innenraum|Maße zu klein für Rand und Scharnier.|Herz|Fledermaus|Stern|Kreis|Rechteck|Maße einstellen, 3D-Ansicht prüfen und STL herunterladen.|Zum Drehen ziehen|Einsatz mit Fächern|Spalten|Reihen|Trennwände (mm)|Spiel des Einsatzes (mm)|Einsatzhöhe (mm)|Fach|Kein Scharnier (loser Deckel)|Ein Scharnier|Zwei Scharniere|Eckenradius (mm)|Boxen-Generator|Organizer-Generator|Zylinder|Würfel|Quader|Durchmesser (mm)|Seite (mm)|Kantenfase oben (mm)|Farben|Körper|Deckel|Einsatz|Sprache|Einheiten|Anzahl der Fächer|Maße zu klein.|Kleine Box|Schmuckkästchen|Große Box|Flache Dose|Stiftebecher|Schreibtisch-Organizer|Würfelhalter|Runder Organizer|Vorlagen|Bearbeiten|Riffelung|Keine|Gerundet|Eckig|Riffelrichtung|Senkrecht|Waagerecht|Riffelbreite (mm)|Riffelabstand (mm)|Riffelhöhe (mm)|Gerillte Box|Geriffelte Dose|Gerillter Becher|Geriffelter Organizer|Vasen-Generator|Lampen-Generator|Basisdurchmesser (mm)|Max. Durchmesser (mm)|Körperform|Wandstärke (mm)|Wellen-/Rippenanzahl|Wellentiefe (mm)|Spiraldrehung (°)|Oberflächenstruktur|Minimalistische Vase|Wellen-Vase|Spiral-Vase|Gerippte Vase|Geometrische Vase|Glatt|Wellig|Gerippt|Diamant|Schirmdurchmesser (mm)|Lochgröße (mm)|Musterdichte|Geometrischer Mustertyp|Schirmmuster|Moderne Geometrie-Lampe|Wellen-Lampe|Gerippte Lampe|Organische Lampe|Perforierte Lampe|Gitter|Konzentrisch|Organische Zellen|Hinweis: Dieser Lampenschirm ist ausschließlich für Niedertemperatur-LED-Leuchtmittel entwickelt. Nicht mit klassischen Glühlampen verwenden!|Gerade|Bauchig|Konisch|Sanduhr|Tropfen|S-Kurve|Drei Scharniere|Kleinteile-Box|Speicherkarten-Box|Hoher Stiftehalter|Flache Schubladenschale|Organische S-Vase|Breite Spiralschale|Zylinderlampe mit Lochmuster|Spiral-Stimmungsleuchte|Weiche Schattierung in der Vorschau|Spirale|Perforiert|Organisch|Zickzack|Schreibtisch-Organizer|Zettelbreite (mm)|Zetteltiefe (mm)|Spiel Zettel (mm)|Breite rechter Bereich (mm)|Briefumschlagfach (mm)|Scherenfach (mm)|Anzahl Stiftebecher|Wandhöhe Zettelfach (mm)|Vorderwandhöhe Briefumschlagfach (mm)|Fingeraussparung (mm)|Für Zettel 95 × 95|Kompakt|Großer Arbeitsplatz|Zahlungen im Blick|Schubladeneinsatz|Schubladenbreite (mm)|Schubladentiefe (mm)|Verhältnis erste Spalte|Trennwandhöhe (%)|Besteckkasten 3 × 2|Werkstattschublade 4 × 3|Koffer mit breitem Fach|Flache Kleinteileschale|In Teile teilen (größer als Druckbett)|Druckbettbreite (mm)|Wandstärke an der Naht (mm)|Stifte pro Naht|Stiftdurchmesser (mm)|Tiefe hinterer Bereich (mm)|Kanten|Maße|Klick = Trennwand hinzufügen, Ziehen = verschieben, Doppelklick = löschen|┃ Senkrecht|━ Waagerecht|Unregelmäßige Aufteilung|Schließsimulation|Abspielen|Deckelwinkel (°)|Der Deckel schließt ohne Kollision.|Kollision bei Winkel |Verbindungsart|Versteckte Stifte|Schwalbenschwanz (von oben einschieben)|Sockel für Lichtquelle|Kein Sockel|Puck-Licht Ø63 × 27,6|LED-Lampenset Ø61 × 8|E14-Fassung|E27-Fassung|Kabelöffnung|Position der Öffnung (°)|Höhe und Durchmesser des Schirms wurden an die Lichtquelle angepasst. Maße der E14/E27-Fassung am eigenen Teil prüfen und nur LED-Lampen verwenden.|Lampe für Puck-Licht|Lampe für LED-Lampenset|Lampe mit E14-Fassung|Lampe mit E27-Fassung|Fassungsloch Ø (mm, 0 = auto)|Sockelhöhe (mm, 0 = auto)|Besuche|Kabelloch-Durchmesser (mm)|Stapelbare Boxen|Stapelspiel (mm)|Höhe des Stapelfußes (mm)|Boxtyp|Leer|Mit Fächern|Offene Front|Fensterbreite (mm, 0 = kein Fenster)|Fensterhöhe (mm)|Fensterabstand vom Boden (mm)|Fensterradius (mm)|Text auf der Front|Text automatisch zentrieren|Textversatz horizontal (mm)|Textversatz vertikal (mm)|Flache Vorratsbox|Box mit Fenster und Beschriftung|Fächerbox|Offener Behälter|Schraubdosen|Dosendurchmesser (mm)|Dosenhöhe (mm)|Gewindesteigung (mm)|Gewindetiefe (mm)|Gewindehöhe (mm)|Gewindetoleranz (mm)|Wandstärke des Deckels (mm)|Verzierung|Keine Verzierung|Wellen|Waben|Bögen|Verzieren|Dose|Deckel|Dose und Deckel|Mustergröße (mm)|Musterhöhe (mm)|Text an der Dosenseite|Höhe des Textbands (mm)|Textwinkel an der Dose (°)|Glatte runde Dose|Dose mit Wellen|Wabendose|Dose mit Bögen und Etikett|Kleine Schraubdose|Dyson-Adapter|Dyson-Modell|Dyson V7 / V8 / V10 / V11 / V12 / V15 (Schnellverschluss)|Dyson V6 / DC (Federstift)|Glattes Rohr / Handstaubsauger|Eigene Maße|Außendurchmesser Dyson-Ende (mm)|Innendurchmesser Dyson-Ende (mm)|Länge Dyson-Ende (mm)|Verriegelung|Ohne Verriegelung (Reibschluss)|Rastfenster|Stiftloch|Nase (Rast)|Position der Verriegelung vom Rand (mm)|Breite der Verriegelung / Stiftdurchmesser (mm)|Höhe der Verriegelung (mm)|Winkel der Verriegelung (°)|Zweite Verriegelung gegenüber|Passungstoleranz (mm)|Anderes Ende|Stecker (in die Düse)|Muffe (über die Düse)|Durchmesser anderes Ende (mm)|Wandstärke anderes Ende (mm)|Länge anderes Ende (mm)|Übergangsart|Konischer Übergang|45°-Fase (kürzester Weg ohne Stützen)|Geschwungener Übergang|Länge des Übergangs (mm)|Anzahl der Rillen|Rillentiefe (mm)|Dyson auf Ø32-Düse|Dyson auf Ø35-Düse|Dyson auf Ø38-Schlauch (Muffe)|Dyson V6 auf Universal 32|Dyson-Rohr auf Ø40-Muffe|Nur der Durchmesser 35/31 mm des Dyson-V7+-Stutzens ist aus öffentlichen Quellen belegt; die übrigen Werte sind Schätzungen. Eigenes Teil nachmessen und Regler anpassen.|Thermometer-Ständer|Loch für den Thermometerkörper (mm)|Durchmesser des Thermometerrahmens (mm)|Tiefe des Thermometers (mm)|Rahmenvertiefung (mm)|Dicke der Frontplatte (mm)|Lochtoleranz (mm)|Ständerform|Bogen|Rund mit flachem Boden|Abgerundetes Rechteck|Sechseck|Ständertiefe (mm)|Rillen um das Loch (Anzahl)|Ringe|Bogen glatt|Bogen mit Waben|Rund mit Rillen|Eckig mit Wellen|Sechseck mit Ringen|Thermometer XF001: Rahmen Ø45 mm, Körper Ø41,9 mm, Tiefe 14 mm. Mit der Vorderseite nach unten ohne Stützen drucken. Die Rückseite ist offen (Batteriewechsel). Frontplattendicke und Rahmenvertiefung an das eigene Teil anpassen.|Neigung des Ständers nach hinten (°)|Die Neigung ist für diese Form zu groß. Verkleinern oder den Ständer vergrößern.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Dyson-Fugendüse|Dyson-Bodendüse|Dyson-Polsterdüse|Universell konisch (28–36 mm)|Kleinster Rohrdurchmesser (mm)|Größter Rohrdurchmesser (mm)|Länge des Kegels (mm)|Adaptertyp|Kegel ins Rohr (INNENdurchmesser wird gemessen)|Konische Muffe über das Rohr (AUSSENdurchmesser wird gemessen)|Einführschräge an der Spitze (mm)|Spiel an den Bereichsgrenzen (mm)|Klemmt sich fest, ab der Spitze: |Klemmt sich fest, ab der Öffnung: |Universal 28–36 Fugendüse|Universal 28–36 Bodendüse|Der größte Durchmesser muss größer als der kleinste sein.|Kegelwinkel (pro Seite): |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm.",
+es: "Caja|Llavero|Ancho (mm)|Fondo (mm)|Alto (mm)|Paredes (mm)|Base (mm)|Tapa (mm)|Labio de la tapa (mm)|Holgura (mm)|Bisagra print-in-place|Texto|Fuente|Forma|Tamaño (mm)|Grosor (mm)|Relieve del texto (mm)|Tamaño del texto (%)|Anilla|Diámetro de la anilla (mm)|Descargar STL|Descargar boceto (PNG)|Espacio interior|Medidas demasiado pequeñas para el labio y la bisagra.|Corazón|Murciélago|Estrella|Círculo|Rectángulo|Ajusta medidas, revisa 3D y descarga STL.|Arrastra para girar|Inserto con compartimentos|Columnas|Filas|Divisiones (mm)|Holgura del inserto (mm)|Altura del inserto (mm)|Compartimento|Sin bisagra (tapa suelta)|Una bisagra|Dos bisagras|Radio de esquinas (mm)|Generador de Cajas|Generador de Organizadores|Cilindro|Cubo|Prisma|Diámetro (mm)|Lado (mm)|Chaflán superior (mm)|Colores|Cuerpo|Tapa|Inserto|Idioma|Unidades|Número de compartimentos|Medidas demasiado pequeñas.|Caja pequeña|Joyero|Caja grande|Caja plana|Vaso para lápices|Organizador de escritorio|Soporte cúbico|Organizador redondo|Modelos predefinidos|Editar|Estriado|Ninguno|Redondeado|Cuadrado|Dirección del estriado|Vertical|Horizontal|Ancho del estriado (mm)|Separación (mm)|Altura del estriado (mm)|Caja estriada|Caja acanalada|Vaso estriado|Organizador acanalado|Generador de jarrones|Generador de lámparas|Diámetro de la base (mm)|Diámetro máx (mm)|Forma del cuerpo|Grosor de pared (mm)|Nº de ondas/nervios|Profundidad de onda (mm)|Torsión espiral (°)|Textura superficial|Jarrón minimalista|Jarrón ondulado|Jarrón en espiral|Jarrón acanalado|Jarrón geométrico|Liso|Ondulado|Acanalado|Diamante|Diámetro pantalla (mm)|Tamaño de orificios (mm)|Densidad de patrón|Tipo patrón geométrico|Patrón pantalla|Lámpara geométrica|Lámpara ondulada|Lámpara acanalada|Lámpara orgánica|Lámpara perforada|Rejilla|Concéntrico|Células orgánicas|Aviso: Esta pantalla está diseñada exclusivamente para fuentes LED de baja temperatura. ¡No usar con bombillas incandescentes!|Recto|Abombado|Cónico|Reloj de arena|Gota|Curva S|Tres bisagras|Caja para piezas pequeñas|Caja para tarjetas de memoria|Portalápices alto|Bandeja baja para cajón|Jarrón orgánico en S|Cuenco espiral ancho|Lámpara cilíndrica perforada|Lámpara ambiental en espiral|Sombreado suave en la vista previa|Espiral|Perforado|Orgánico|Zigzag|Organizador de escritorio|Ancho de las notas (mm)|Fondo de las notas (mm)|Holgura de notas (mm)|Ancho de la parte derecha (mm)|Compartimento para sobres (mm)|Ranura para tijeras (mm)|Número de vasos para lápices|Altura de paredes de notas (mm)|Altura frontal de sobres (mm)|Muesca para dedos (mm)|Para notas de 95 × 95|Compacto|Escritorio grande|Pagos a la vista|Inserto para cajón|Ancho del cajón (mm)|Fondo del cajón (mm)|Proporción de la primera columna|Altura de divisiones (%)|Cubertero 3 × 2|Cajón de taller 4 × 3|Maletín con sección ancha|Bandeja plana para piezas pequeñas|Dividir en piezas (mayor que la cama)|Ancho de la cama (mm)|Grosor de pared en la unión (mm)|Pasadores por unión|Diámetro del pasador (mm)|Fondo de la parte trasera (mm)|Bordes|Cotas|Clic = añadir división, arrastrar = mover, doble clic = borrar|┃ Vertical|━ Horizontal|Distribución irregular|Simulación de cierre|Reproducir|Ángulo de la tapa (°)|La tapa cierra sin colisión.|Colisión en el ángulo |Tipo de unión|Pasadores ocultos|Cola de milano (insertar desde arriba)|Base para fuente de luz|Sin base|Luz puck Ø63 × 27,6|Kit de lámpara LED Ø61 × 8|Portalámparas E14|Portalámparas E27|Orificio para cable|Posición del orificio (°)|Se ajustaron la altura y el diámetro de la pantalla a la fuente elegida. Comprueba las medidas del portalámparas E14/E27 y usa solo bombillas LED.|Lámpara para luz puck|Lámpara para kit LED|Lámpara con portalámparas E14|Lámpara con portalámparas E27|Orificio del portalámparas Ø (mm, 0 = auto)|Altura de la base (mm, 0 = auto)|Visitas|Diámetro del orificio para cable (mm)|Cajas apilables|Holgura de apilado (mm)|Altura del pie de apilado (mm)|Tipo de caja|Vacía|Con compartimentos|Frente abierto|Ancho de la ventana (mm, 0 = sin ventana)|Alto de la ventana (mm)|Distancia de la ventana al fondo (mm)|Radio de la ventana (mm)|Texto frontal|Centrar texto automáticamente|Desplazamiento horizontal del texto (mm)|Desplazamiento vertical del texto (mm)|Caja baja de almacenaje|Caja con ventana y etiqueta|Caja con compartimentos|Contenedor abierto|Botes con rosca|Diámetro del bote (mm)|Altura del bote (mm)|Paso de rosca (mm)|Profundidad de rosca (mm)|Altura de rosca (mm)|Tolerancia de rosca (mm)|Grosor de pared de la tapa (mm)|Decoración|Sin decoración|Ondas|Panal|Arcos|Decorar|Bote|Tapa|Bote y tapa|Tamaño del patrón (mm)|Altura del patrón (mm)|Texto en el lateral del bote|Altura de la banda de texto (mm)|Ángulo del texto en el bote (°)|Bote redondo liso|Bote con ondas|Bote de panal|Bote con arcos y etiqueta|Bote pequeño con rosca|Adaptador Dyson|Modelo Dyson|Dyson V7 / V8 / V10 / V11 / V12 / V15 (liberación rápida)|Dyson V6 / DC (pasador con resorte)|Tubo liso / aspirador de mano|Medidas propias|Diámetro exterior del extremo Dyson (mm)|Diámetro interior del extremo Dyson (mm)|Longitud del extremo Dyson (mm)|Bloqueo|Sin bloqueo (ajuste por fricción)|Ventana de enganche|Orificio para pasador|Saliente (pestillo)|Posición del bloqueo desde el borde (mm)|Ancho del bloqueo / diámetro del pasador (mm)|Altura del bloqueo (mm)|Ángulo del bloqueo (°)|Segundo bloqueo en el lado opuesto|Tolerancia de ajuste (mm)|Otro extremo|Macho (entra en la boquilla)|Hembra (cubre la boquilla)|Diámetro del otro extremo (mm)|Grosor de pared del otro extremo (mm)|Longitud del otro extremo (mm)|Tipo de transición|Transición cónica|Chaflán de 45° (el más corto sin soportes)|Transición curva|Longitud de la transición (mm)|Número de ranuras de sujeción|Profundidad de las ranuras (mm)|Dyson a boquilla Ø32|Dyson a boquilla Ø35|Dyson a manguera Ø38 (hembra)|Dyson V6 a universal 32|Tubo Dyson a hembra Ø40|Solo el diámetro 35/31 mm del acople Dyson V7+ está confirmado en fuentes públicas; el resto son estimaciones. Mide tu pieza y ajusta los controles.|Soporte para termómetro|Orificio para el cuerpo del termómetro (mm)|Diámetro del marco del termómetro (mm)|Profundidad del termómetro (mm)|Rebaje del marco (mm)|Grosor de la placa frontal (mm)|Tolerancia del orificio (mm)|Forma del soporte|Arco|Redondo con base plana|Rectángulo redondeado|Hexágono|Profundidad del soporte (mm)|Ranuras alrededor del orificio (cantidad)|Anillos|Arco liso|Arco con panal|Redondo con ranuras|Cuadrado con ondas|Hexágono con anillos|Termómetro XF001: marco Ø45 mm, cuerpo Ø41,9 mm, profundidad 14 mm. Se imprime con la cara frontal hacia abajo, sin soportes. La parte trasera está abierta (cambio de pila). Ajusta el grosor de la placa frontal y el rebaje del marco a tu pieza.|Inclinación del soporte hacia atrás (°)|La inclinación es demasiado grande para esta forma. Redúcela o agranda el soporte.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Boquilla de rendijas Dyson|Boquilla de suelo Dyson|Boquilla de tapicería Dyson|Universal cónico (28–36 mm)|Diámetro mínimo del tubo (mm)|Diámetro máximo del tubo (mm)|Longitud del cono (mm)|Tipo de adaptador|Cono dentro del tubo (se mide el diámetro INTERIOR)|Manguito cónico sobre el tubo (se mide el diámetro EXTERIOR)|Entrada en la punta (mm)|Holgura en los límites del rango (mm)|Se encaja desde la punta: |Se encaja desde la boca: |Universal 28–36 de rendijas|Universal 28–36 de suelo|El diámetro máximo debe ser mayor que el mínimo.|Ángulo del cono (por lado): |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm.",
+fr: "Boîte|Porte-clés|Largeur (mm)|Profondeur (mm)|Hauteur (mm)|Parois (mm)|Fond (mm)|Couvercle (mm)|Rebord du couvercle (mm)|Jeu (mm)|Charnière print-in-place|Texte|Police|Forme|Taille (mm)|Épaisseur (mm)|Relief du texte (mm)|Taille du texte (%)|Anneau|Diamètre de l’anneau (mm)|Télécharger le STL|Télécharger l’esquisse (PNG)|Espace intérieur|Dimensions trop petites pour le rebord et la charnière.|Cœur|Chauve-souris|Étoile|Cercle|Rectangle|Réglez les dimensions, vérifiez la 3D et téléchargez le STL.|Glisser pour tourner|Insert à compartiments|Colonnes|Rangées|Cloisons (mm)|Jeu de l’insert (mm)|Hauteur de l’insert (mm)|Compartiment|Sans charnière (couvercle séparé)|Une charnière|Deux charnières|Rayon des coins (mm)|Générateur de Boîtes|Générateur d’organiseurs|Cylindre|Cube|Pavé|Diamètre (mm)|Côté (mm)|Chanfrein supérieur (mm)|Couleurs|Corps|Couvercle|Insert|Langue|Unités|Nombre de compartiments|Dimensions trop petites.|Petite boîte|Boîte à bijoux|Grande boîte|Boîte plate|Pot à crayons|Organiseur de bureau|Support cubique|Organiseur rond|Modèles prêts|Modifier|Cannelures|Aucune|Arrondies|Carrées|Direction des cannelures|Verticale|Horizontale|Largeur des cannelures (mm)|Espacement (mm)|Hauteur des cannelures (mm)|Boîte cannelée|Boîte nervurée|Pot cannelé|Organiseur nervuré|Générateur de vases|Générateur de lampes|Diamètre de la base (mm)|Diamètre max (mm)|Forme du corps|Épaisseur de paroi (mm)|Nombre d’ondes/nervures|Profondeur d'onde (mm)|Torsion spirale (°)|Texture de surface|Vase minimaliste|Vase ondulé|Vase spiralé|Vase nervuré|Vase géométrique|Lisse|Ondulé|Nervuré|Diamant|Diamètre de l’abat-jour (mm)|Taille des trous (mm)|Densité du motif|Type de motif géométrique|Motif abat-jour|Lampe géométrique|Lampe ondulée|Lampe nervurée|Lampe organique|Lampe perforée|Grille|Concentrique|Cellules organiques|Avertissement : Cet abat-jour est conçu exclusivement pour des sources lumineuses LED basse température. Ne pas utiliser avec des ampoules à incandescence !|Droit|Bombé|Conique|Sablier|Goutte|Courbe S|Trois charnières|Boîte pour petites pièces|Boîte pour cartes mémoire|Grand pot à crayons|Plateau bas de tiroir|Vase organique en S|Grand bol spiralé|Lampe cylindrique perforée|Lampe d’ambiance en spirale|Ombrage doux dans l’aperçu|Spirale|Perforé|Organique|Zigzag|Organiseur de bureau|Largeur des notes (mm)|Profondeur des notes (mm)|Jeu des notes (mm)|Largeur de la partie droite (mm)|Compartiment enveloppes (mm)|Fente ciseaux (mm)|Nombre de pots à crayons|Hauteur des parois des notes (mm)|Hauteur avant du compartiment enveloppes (mm)|Encoche pour les doigts (mm)|Pour notes de 95 × 95|Compact|Grand poste de travail|Paiements bien visibles|Insert de tiroir|Largeur du tiroir (mm)|Profondeur du tiroir (mm)|Rapport de la première colonne|Hauteur des cloisons (%)|Range-couverts 3 × 2|Tiroir d’atelier 4 × 3|Mallette à grande section|Plateau plat pour petites pièces|Diviser en pièces (plus grand que le plateau)|Largeur du plateau (mm)|Épaisseur de paroi au joint (mm)|Goujons par joint|Diamètre du goujon (mm)|Profondeur de la partie arrière (mm)|Arêtes|Cotes|Clic = ajouter une cloison, glisser = déplacer, double-clic = supprimer|┃ Verticale|━ Horizontale|Disposition irrégulière|Simulation de fermeture|Lecture|Angle du couvercle (°)|Le couvercle se ferme sans collision.|Collision à l’angle |Type d’assemblage|Goujons cachés|Queue d’aronde (insertion par le haut)|Socle pour source lumineuse|Sans socle|Spot puck Ø63 × 27,6|Kit lampe LED Ø61 × 8|Douille E14|Douille E27|Trou pour câble|Position du trou (°)|La hauteur et le diamètre de l’abat-jour ont été ajustés à la source choisie. Vérifiez les dimensions de la douille E14/E27 et n’utilisez que des ampoules LED.|Lampe pour spot puck|Lampe pour kit LED|Lampe avec douille E14|Lampe avec douille E27|Trou de la douille Ø (mm, 0 = auto)|Hauteur du socle (mm, 0 = auto)|Visites|Diamètre du trou pour câble (mm)|Boîtes empilables|Jeu d’empilage (mm)|Hauteur du pied d’empilage (mm)|Type de boîte|Vide|Avec compartiments|Face avant ouverte|Largeur de la fenêtre (mm, 0 = sans fenêtre)|Hauteur de la fenêtre (mm)|Décalage de la fenêtre du fond (mm)|Rayon de la fenêtre (mm)|Texte en façade|Centrer le texte automatiquement|Décalage horizontal du texte (mm)|Décalage vertical du texte (mm)|Bac de rangement bas|Boîte avec fenêtre et étiquette|Boîte à compartiments|Bac ouvert|Pots à vis|Diamètre du pot (mm)|Hauteur du pot (mm)|Pas du filetage (mm)|Profondeur du filetage (mm)|Hauteur du filetage (mm)|Tolérance du filetage (mm)|Épaisseur de paroi du couvercle (mm)|Décoration|Sans décoration|Vagues|Nid d’abeille|Arcs|Décorer|Pot|Couvercle|Pot et couvercle|Taille du motif (mm)|Hauteur du motif (mm)|Texte sur le côté du pot|Hauteur de la bande de texte (mm)|Angle du texte sur le pot (°)|Pot rond lisse|Pot à vagues|Pot en nid d’abeille|Pot à arcs avec étiquette|Petit pot à vis|Adaptateur Dyson|Modèle Dyson|Dyson V7 / V8 / V10 / V11 / V12 / V15 (déverrouillage rapide)|Dyson V6 / DC (goupille à ressort)|Tube lisse / aspirateur à main|Dimensions personnalisées|Diamètre extérieur de l’embout Dyson (mm)|Diamètre intérieur de l’embout Dyson (mm)|Longueur de l’embout Dyson (mm)|Verrou|Sans verrou (ajustement par friction)|Fenêtre d’accrochage|Trou de goupille|Ergot (loquet)|Position du verrou depuis le bord (mm)|Largeur du verrou / diamètre de la goupille (mm)|Hauteur du verrou (mm)|Angle du verrou (°)|Deuxième verrou côté opposé|Tolérance d’ajustement (mm)|Autre extrémité|Mâle (entre dans la buse)|Femelle (se glisse sur la buse)|Diamètre de l’autre extrémité (mm)|Épaisseur de paroi de l’autre extrémité (mm)|Longueur de l’autre extrémité (mm)|Type de transition|Transition conique|Chanfrein 45° (le plus court sans supports)|Transition courbe|Longueur de la transition (mm)|Nombre de rainures de blocage|Profondeur des rainures (mm)|Dyson vers buse Ø32|Dyson vers buse Ø35|Dyson vers tuyau Ø38 (femelle)|Dyson V6 vers universel 32|Tube Dyson vers femelle Ø40|Seul le diamètre 35/31 mm de l’embout Dyson V7+ est confirmé par des sources publiques ; les autres valeurs sont des estimations. Mesurez votre pièce et ajustez les curseurs.|Support pour thermomètre|Trou pour le corps du thermomètre (mm)|Diamètre du cadre du thermomètre (mm)|Profondeur du thermomètre (mm)|Fraisure du cadre (mm)|Épaisseur de la plaque avant (mm)|Tolérance du trou (mm)|Forme du support|Arche|Rond à base plate|Rectangle arrondi|Hexagone|Profondeur du support (mm)|Rainures autour du trou (nombre)|Anneaux|Arche lisse|Arche en nid d’abeille|Rond à rainures|Carré à vagues|Hexagone à anneaux|Thermomètre XF001 : cadre Ø45 mm, corps Ø41,9 mm, profondeur 14 mm. S’imprime face avant vers le bas, sans supports. L’arrière est ouvert (changement de pile). Ajustez l’épaisseur de la plaque avant et la fraisure du cadre selon votre pièce.|Inclinaison du support vers l’arrière (°)|L’inclinaison est trop grande pour cette forme. Réduisez-la ou agrandissez le support.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Suceur plat Dyson|Brosse sol Dyson|Brosse meubles Dyson|Universel conique (28–36 mm)|Diamètre minimal du tube (mm)|Diamètre maximal du tube (mm)|Longueur du cône (mm)|Type d’adaptateur|Cône dans le tube (le diamètre INTÉRIEUR est mesuré)|Manchon conique sur le tube (le diamètre EXTÉRIEUR est mesuré)|Chanfrein d’entrée à la pointe (mm)|Jeu aux limites de la plage (mm)|Se coince à partir de la pointe : |Se coince à partir de l’ouverture : |Universel 28–36 suceur plat|Universel 28–36 sol|Le diamètre maximal doit être supérieur au minimal.|Angle du cône (par côté) : |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm."
 };
 
 var lang = (navigator.language || "cs").slice(0, 2);
@@ -533,7 +540,8 @@ var v = {
   jd: 70, jh: 80, jt: 2.4, jf: 2.4, jp: 4.5, jdp: 1.2, jth: 14, jtol: .35, jtl: 2.4, jdc: 0, jdt: 2, jda: 7, jdh: .8, jtx: "", jfo: 0, jts: 70, jrl: .8, jtb: 18, jang: 270, jac: 1, jdx: 0, jdz: 0,
   sdk: 0, sda: 7, sdh: .8,
   hyh: 41.9, hyf: 45, hyd: 14, hyr: 1.5, hyp: 3.5, hyt: 0, hys: 0, hyw: 70, hyv: 80, hyz: 30, hyl: 2.4, hyc: 10, hyg: 0, hya: 20,
-  vcat: 0, vtd: 1, vcm: 0, vtm: 35, vcc: .25, vci: 30, vct: 1.5, vdm: 0, vdo: 35, vdi: 31, vdl: 30, vlk: 0, vlz: 12, vlw: 9, vlh: 5, vla: 90, vlb2: 0, vdt: .25,
+  vcat: 0, vtd: 1, vcm: 0, vtm: 35, vum: 0, vud: 28, vux: 36, vul: 50, vuc: .4, vun: 1.2, vdw: 1.6, vde: 35, vdx: 10, vdr: .5, vcc: .25, vci: 30, vct: 1.5, 
+  fxt: 0, fxh: 1, fxs: 100, fxn: 3, fxz: 16, fxy: 14, fxg: 0, fxm: 1.6, fxe: 10, fxc: .8, fxk: .25, fxo: 0, fxw: 3, fxb: 0, fxd: 70, fxa: 0, fxp: 2, fxx: 0, fxq: 50, fxr: 0,
   nzty: 0, nzw: 70, nzh: 8, nzlt: 45, nzlb: 60, nzba: 0, nzbr: 40, nzlc: 30, nzwl: 2, nzsn: 4, nzbp: 0, nzbh: 3, nzbn: 8, nzbk: 2, nzbs: .5,
   // Desk
   dnw: 95, dnd: 95, dtol: .6, dwr: 80, des: 14, dsc: 22, dnp: 2, dhh: 110, dhn: 25, dhf: 55, dgn: 30, dwl: 2.4, dfl: 3, dbd: 80,
@@ -1502,12 +1510,11 @@ var NZT = [
   { nzw: 60, nzh: 60, nzlt: 40, nzlb: 20, nzba: 0, nzbr: 40, nzlc: 30, nzsn: 2 },
   { nzw: 70, nzh: 70, nzlt: 40, nzlb: 15, nzba: 0, nzbr: 40, nzlc: 30, nzsn: 2 }];
 function vacItems() {
-  var A = [["vcat", 305, "sel", [306, 307]]];
+  var A = [["vcat", 305, "sel", [306, 307, 376]]];
   if (v.vcat == 0) A.push(["vtd", 308, "sel", [309, 310, 311, 312, 313]], ["vcm", 314, "sel", [315, 316, 317]], ["vtm", 318, 20, 70, .5], ["vcc", 319, 0, .8, .05], ["vci", 320, 10, 80, 1]);
+  else if (v.vcat == 2) A.push(["vum", 380, "sel", [381, 382]], ["vud", 377, 20, 60, .5], ["vux", 378, 24, 70, .5], ["vul", 379, 25, 120, 1], ["vuc", 384, 0, 1.5, .1], ["vun", 383, 0, 3, .2]);
   else {
-    A.push(["vdm", 343, "sel", [344, 345, 346, 347, 348, 349]], ["vdo", 248, 20, 60, .5], ["vdi", 249, 14, 56, .5], ["vdl", 250, 12, 60, 1], ["vlk", 251, "sel", [252, 253, 254, 255]]);
-    if (v.vlk > 0) A.push(["vlz", 256, 2, 55, .5], ["vlw", 257, 2, 20, .5], ["vlh", 258, 2, 20, .5], ["vla", 259, 0, 360, 5], ["vlb2", 260, "chk"]);
-    A.push(["vdt", 261, 0, .6, .05]);
+    A.push(["vdw", 368, 1.2, 2.4, .1], ["vde", 369, 30, 40, .5], ["vdx", 370, 0, 80, 1], ["vdr", 371, 0, 1.5, .1]);
   }
   A.push(["nzwl", 321, 1.6, 5, .2], ["nzty", 323, "sel", [324, 325, 326, 327, 328, 329, 330, 331]], ["nzw", 332, 10, 250, 1], ["nzh", 333, 4, 120, 1], ["nzlt", 334, 10, 120, 1], ["nzlb", 335, 0, 200, 1],
          ["nzba", 336, 0, 120, 5]);
@@ -1542,35 +1549,88 @@ function ringPolys(Ro, Ri, gaps) {
   }
   return out;
 }
-/* Dyson kmen: trubka Ø(vdo) / Ø(vdi) se záchytným okénkem, kolíkovým otvorem nebo výstupkem; zámek je jen parametrický, NEOVĚŘENÝ */
-function dyStub(P, Ro, Ri, Ls) {
-  var lt = Math.round(v.vlk), c0 = cir(0, 0, Ro, 72), c1 = cir(0, 0, Ri, 72), i, k;
-  for (i = 0; i < 4; i++) P.push({ a: tz(ex(cir(0, 0, Ro - 1 + (i + .5) / 4, 72), .25, c1), i * .25), k: 0 });
-  if (lt == 1 || lt == 2) {
-    var lh = v.vlh, lw = v.vlw, lz = Math.max(1.5, Math.min(v.vlz, Ls - lh - 1.5)), dz = .6, N = Math.max(2, Math.ceil(lh / dz)), a0 = v.vla * Math.PI / 180, gp = v.vlb2 ? [a0, a0 + Math.PI] : [a0];
-    if (lz > 1.01) P.push({ a: tz(ex(c0, lz - 1, c1), 1), k: 0 });
-    for (i = 0; i < N; i++) {
-      var zc = (i + .5) * lh / N, w;
-      if (lt == 2) { var r = Math.min(lw, lh) / 2, cc = lh / 2; w = 2 * Math.sqrt(Math.max(0, r * r - (zc - cc) * (zc - cc))); }
-      else w = zc > lh - lw / 2 ? 2 * Math.sqrt(Math.max(0, lw * lw / 4 - (zc - (lh - lw / 2)) * (zc - (lh - lw / 2)))) : lw;
-      if (w < .6) P.push({ a: tz(ex(c0, lh / N, c1), lz + i * lh / N), k: 0 });
-      else ringPolys(Ro, Ri, gp.map(function(g) { return [g, w]; })).forEach(function(pg) { P.push({ a: tz(ex(pg, lh / N), lz + i * lh / N), k: 0 }); });
-    }
-    if (Ls - lz - lh > .01) P.push({ a: tz(ex(c0, Ls - lz - lh, c1), lz + lh), k: 0 });
-  } else {
-    P.push({ a: tz(ex(c0, Ls - 1, c1), 1), k: 0 });
-    if (lt == 3) {
-      var bl = v.vlw, bh = Math.min(v.vlh, 3), bz = Math.max(1.5, Math.min(v.vlz, Ls - bl - 1.5)), nb = Math.max(3, Math.ceil(bl / .5)), aa = v.vla * Math.PI / 180, ang = v.vlb2 ? [aa, aa + Math.PI] : [aa];
-      for (k = 0; k < ang.length; k++) for (i = 0; i < nb; i++) {
-        var zb = (i + .5) / nb * bl, hb = Math.min(bh, zb, bl - zb), de = Math.asin(Math.min(.99, bl / 2 / Ro));
-        if (hb > .05) P.push({ a: tz(ex(carc(0, 0, Ro + hb, ang[k] - de, ang[k] + de, 8).concat(carc(0, 0, Ro - .4, ang[k] + de, ang[k] - de, 8)), bl / nb), bz + i * bl / nb), k: 0 });
-      }
-    }
+/* ADAPTÉR DYSON V7–V12 podle návrhu Stuarta Mackieho (Thingiverse, CC BY-NC-SA 4.0): trubka Ø35, tlačítko s ohebným jazýčkem (U-výřez),
+   malé tlačítko (náběh), vodicí lišty a vzduchová těsnicí komora. Převedeno z jeho OpenSCAD souboru na vrstvové sestavení (bez booleovských operací). */
+function clipHP(Pp, nx, ny, c) {
+  var out = [], n = Pp.length, i;
+  for (i = 0; i < n; i++) {
+    var a = Pp[i], b = Pp[(i + 1) % n], da = nx * a[0] + ny * a[1] - c, db = nx * b[0] + ny * b[1] - c;
+    if (da >= 0) out.push(a);
+    if ((da >= 0) != (db >= 0)) { var t = da / (da - db); out.push([a[0] + t * (b[0] - a[0]), a[1] + t * (b[1] - a[1])]); }
   }
+  return out.filter(function(pt, q) { var w = out[(q + 1) % out.length]; return Math.hypot(pt[0] - w[0], pt[1] - w[1]) > 1e-6; });
+}
+function ringCuts(Ro, Ri, ivs) {
+  var g = ivs.map(function(q) { return { oa: Math.PI - Math.asin(q[1] / Ro), ob: Math.PI - Math.asin(q[0] / Ro), ia: Math.PI - Math.asin(q[1] / Ri), ib: Math.PI - Math.asin(q[0] / Ri) }; }).sort(function(a, b) { return a.oa - b.oa; }),
+      out = [], i, n = g.length;
+  for (i = 0; i < n; i++) {
+    var a = g[i], b = g[(i + 1) % n], w = i == n - 1 ? 2 * Math.PI : 0, so = a.ob, eo = b.oa + w, si = a.ib, ei = b.ia + w;
+    if (eo - so > .01 && ei - si > .01) out.push(carc(0, 0, Ro, so, eo, 20).concat(carc(0, 0, Ri, ei, si, 20)));
+  }
+  return out;
+}
+function dysM(P, w, De, Hx, red) {
+  var Ro = 17.5, Ri = Ro - w, zc = 36.1, A = [], i, k, z0, oc = cir(0, 0, Ro, 72), ic = cir(0, 0, Ri, 72), nT = 84, dz = (45.8 - 4) / nT, Pi = Math.PI;
+  function add(a) { A.push(a); }
+  function cutIvs(z) {
+    if (z < 4 || z >= zc + 9.7) return [];
+    if (z <= zc) return [[8.9, 9.7], [-9.7, -8.9]];
+    var d = z - zc, ob = d <= .8 ? 9.7 : Math.sqrt(Math.max(0, 94.09 - d * d)), ib = d < 8.9 ? Math.sqrt(79.21 - d * d) : 0;
+    return ib > .05 ? [[ib, ob], [-ob, -ib]] : [[-ob, ob]];
+  }
+  /* trubka s U-výřezem kolem tlačítka (ohebný jazýček) */
+  add(ex(oc, 4, ic));
+  for (i = 0; i < nT; i++) {
+    z0 = 4 + i * dz; var ivs = cutIvs(z0 + dz / 2);
+    if (!ivs.length) add(tz(ex(oc, dz, ic), z0));
+    else ringCuts(Ro, Ri, ivs).forEach(function(pg) { add(tz(ex(pg, dz), z0)); });
+  }
+  add(tz(ex(oc, 52 - 45.8, ic), 45.8));
+  /* velké tlačítko (Ø17,8, výška 4 mm) */
+  for (z0 = 27.2; z0 < 44.99; z0 += .5) {
+    var dd = z0 + .25 - zc, ww = Math.sqrt(Math.max(0, 79.21 - dd * dd));
+    if (ww < .3) continue;
+    add(tz(ex(carc(0, 0, 21.5, Pi - Math.asin(ww / 21.5), Pi + Math.asin(ww / 21.5), 10).concat(carc(0, 0, 17.3, Pi + Math.asin(ww / 17.3), Pi - Math.asin(ww / 17.3), 10)), .5), z0));
+  }
+  /* malé tlačítko: Ø14, náběh 8° */
+  var c8 = Math.cos(8 * Pi / 180), t8 = Math.tan(8 * Pi / 180);
+  for (k = 0; k < 28; k++) {
+    var zl = (k + .5) * .5, wz = Math.sqrt(Math.max(0, 49 - (zl - 7) * (zl - 7)));
+    if (wz < .3) continue;
+    var s = zl * t8, ro = 17.5 + s, ri = Math.min(15.5 + s, 17.2);
+    add(tz(ex(carc(0, 0, ro, Pi - Math.asin(wz / ro), Pi + Math.asin(wz / ro), 8).concat(carc(0, 0, ri, Pi + Math.asin(wz / ri), Pi - Math.asin(wz / ri), 8)), .5 * c8), 9.3 + k * .5 * c8));
+  }
+  /* vodicí lišty (2×), spodní zkosení 45° */
+  var st = carc(0, -19, 1, Pi, 2 * Pi, 8).concat([[1, -17.5], [-1, -17.5]]);
+  for (k = 0; k < 5; k++) {
+    var zm = k * .5 + .25, pg = clipHP(st, 0, 1, -17.5 - zm);
+    if (pg.length < 3) continue;
+    add(tz(ex(pg, .5), 5 + k * .5)); add(tz(ex(pg.map(function(q) { return [-q[0], -q[1]]; }), .5), 5 + k * .5));
+  }
+  add(tz(ex(st, 31.1 - 2.5), 7.5)); add(tz(ex(st.map(function(q) { return [-q[0], -q[1]]; }), 31.1 - 2.5), 7.5));
+  /* vzduchová těsnicí komora (tenká stěna na straně tlačítka, strop zkosený 45°) */
+  var bc = cir(0, 0, Ri, 72), x0b = -11.3 + w, x1b = -10.1 + w, xr = 34.5 - w;
+  for (i = 0; i < 104; i++) {
+    z0 = i * .5; var zm2 = z0 + .25, xa, xb;
+    if (zm2 < 1.2) { xa = -Ri; xb = x1b; } else if (zm2 <= 45) { xa = x0b; xb = x1b; } else { xa = x0b - (zm2 - 45); xb = Math.min(x1b, xr - zm2); }
+    if (xb - xa < .05) continue;
+    var pc = clipHP(clipHP(bc, 1, 0, xa), -1, 0, -xb);
+    if (pc.length >= 3) add(tz(ex(pc, .5), z0));
+  }
+  /* přechodový kužel (5 mm) a prodloužení */
+  var Re = De / 2, nj = 10;
+  for (i = 0; i < nj; i++) { var t = (i + .5) / nj, r1 = Ro + (Re - Ro) * t; add(tz(ex(cir(0, 0, r1, 72), 5 / nj, cir(0, 0, r1 - w, 72)), 52 + i * 5 / nj)); }
+  var ne = Math.max(0, Math.ceil(Hx));
+  for (i = 0; i < ne; i++) { var t2 = (i + .5) / ne, r2 = Re - red / 2 * t2; add(tz(ex(cir(0, 0, r2, 72), Hx / ne, cir(0, 0, r2 - w, 72)), 57 + i * Hx / ne)); }
+  var tot = 0, o = 0; A.forEach(function(a) { tot += a.length; });
+  var buf = new Float32Array(tot); A.forEach(function(a) { buf.set(a, o); o += a.length; });
+  P.push({ a: buf, k: 0 });
+  var rt = Re - (Hx > 0 ? red / 2 : 0);
+  return { z: 57 + Hx, ro: rt, ri: rt - w };
 }
 function vacParts() {
   var P = [], bad = function(t) { return { P: [{ a: bx([[0, 0, 0, 30, 30, 2]]), k: 0 }], info: '<span class="warn">' + t + "</span>" }; },
-      w = v.nzwl, ty = Math.round(v.nzty), K = 56, i, k, ro0, ri0, ro1, ri1, z0 = 0, info = "", status = "";
+      w = v.nzwl, ty = Math.round(v.nzty), K = 56, i, k, ro0, ri0, ro1, ri1, z0 = 0, info = "", status = "", dys0 = false;
   if (v.nzh < 2 * w + 3 || v.nzw < 2 * w + 3) return bad(T(355));
   /* 1) spojení */
   if (v.vcat == 0) {
@@ -1579,11 +1639,22 @@ function vacParts() {
     else { ro1 = tube / 2 - clr; ri1 = ro1 - w; ro0 = mode == 2 ? ro1 - Math.min(v.vct, La) : ro1; ri0 = ro0 - w; }
     if (ri1 < 4) return bad(T(356));
     z0 = La;
+  } else if (v.vcat == 2) {
+    var um = Math.round(v.vum), UL = v.vul, tipR = v.vud / 2 - v.vuc, topR = v.vux / 2 + v.vuc, cin = Math.max(0, Math.min(v.vun, UL / 3)), led = 1.5, uo0, uo1, ui0, ui1, uz, ut = [];
+    if (v.vux <= v.vud + .5) return bad(T(389));
+    if (um == 0) { uo0 = tipR; uo1 = topR; ui0 = uo0 - w; ui1 = uo1 - w; }
+    else { ui0 = topR; ui1 = tipR; uo0 = ui0 + w; uo1 = ui1 + w; }
+    if (Math.min(ui0, ui1) < 4) return bad(T(356));
+    [v.vud, (v.vud + v.vux) / 2, v.vux].forEach(function(D) {
+      uz = um == 0 ? (D / 2 - uo0) / (uo1 - uo0) * UL : (ui0 - D / 2) / (ui0 - ui1) * UL;
+      ut.push("Ø" + F(D) + " → " + F(Math.max(0, Math.min(UL, uz))) + " " + unit);
+    });
+    z0 = UL + (um == 1 ? led : 0);
+    ro1 = uo1; ri1 = ui1 - (um == 1 ? led : 0); ro0 = ro1; ri0 = ri1;
+    status = T(390) + (Math.atan(Math.abs(uo1 - uo0) / UL) * 180 / Math.PI).toFixed(1) + "°<br>" + T(um == 0 ? 385 : 386) + ut.join("; ");
   } else {
-    var tol = v.vdt, Ls = v.vdl; ro1 = v.vdo / 2 - tol; ri1 = v.vdi / 2; ro0 = ro1; ri0 = ri1;
-    if (ro1 - ri1 < 1.2) return bad(T(355));
-    dyStub(P, ro1, ri1, Ls); z0 = Ls;
-    status = (Math.round(v.vdm) == 0 ? T(365) : T(366));
+    var dm = dysM(P, v.vdw, v.vde, v.vdx, v.vdr); z0 = dm.z; ro1 = dm.ro; ri1 = dm.ri; ro0 = ro1; ri0 = ri1; dys0 = true;
+    status = T(365) + "<br>" + T(372);
   }
   /* 2) sekce podél osy */
   var secs = [], pos = [0, 0, 0], phi = 0, TT;
@@ -1592,7 +1663,17 @@ function vacParts() {
   if (ty >= 6) { aO = bO = Math.min(aO, bO); aI = bI = aO - w; sn = 2; }
   var dGrow = Math.max(0, aO - ro1, bO - ro1, ri1 - aI, ri1 - bI), Lt = Math.max(v.nzlt, dGrow), ext = Lt > v.nzlt + .01;
   if (v.vcat == 0) { pos = [0, 0, 0]; add(ro0, ro0, ri0, ri0, 2); pos = [0, 0, z0]; add(ro1, ro1, ri1, ri1, 2); }
-  else { pos = [0, 0, z0]; add(ro1, ro1, ri1, ri1, 2); }
+  else if (v.vcat == 2) {
+    var uq = function(z) { var t = z / UL; return [uo0 + (uo1 - uo0) * t, ui0 + (ui1 - ui0) * t]; }, q0 = uq(0), q1;
+    pos = [0, 0, 0];
+    if (cin > .05) {
+      var sg = um == 0 ? -cin : cin; add(q0[0] + sg, q0[0] + sg, q0[1] + sg, q0[1] + sg, 2);
+      q1 = uq(cin); pos = [0, 0, cin]; add(q1[0], q1[0], q1[1], q1[1], 2);
+    } else add(q0[0], q0[0], q0[1], q0[1], 2);
+    pos = [0, 0, UL]; add(uo1, uo1, ui1, ui1, 2);
+    if (um == 1) { pos = [0, 0, UL + led]; add(uo1, uo1, ui1 - led, ui1 - led, 2); }
+  }
+  else { if (dys0) { pos = [0, 0, z0 - .2]; add(ro1, ro1, ri1, ri1, 2); } pos = [0, 0, z0]; add(ro1, ro1, ri1, ri1, 2); }
   var NS = 26;
   for (k = 1; k <= NS; k++) {
     var s = k / NS, e = s * s * (3 - 2 * s);
@@ -1647,11 +1728,502 @@ function vacParts() {
   info = "↕ " + F(secs[m - 1].p[2]) + " " + unit + " · " + T(354) + ": " + minW.toFixed(1) + " mm" + (ext ? "<br>" + T(367) + F(Lt) + " " + unit : "");
   if (minW < 1.2) info += '<br><span class="warn">' + T(355) + "</span>";
   if (minC < 1.5) info += '<br><span class="warn">' + T(356) + "</span>";
-  if (status) info += '<br><span class="' + (Math.round(v.vdm) == 0 ? "" : "warn") + '">' + status + "</span>";
+  if (status) info += "<br><span>" + status + "</span>";
   return { P: P, info: info };
 }
 
+/* ===== FIDGETY: print-in-place mechanismy ===== */
+var FAL = 25 * Math.PI / 180, FTB = Math.tan(25 * Math.PI / 180), FSL = 1.2, VM = v, PI2 = 2 * Math.PI;
+function finv(a) { return Math.tan(a) - a; }
+var FGT = 1 / Math.cos(FAL);
+function fphi(r, rb, hs) { return hs + finv(FAL) - finv(Math.acos(Math.min(1, rb / Math.max(r, rb)))) + (r < rb ? .003 * (rb - r) : 0); }
+function t3(T, p, q, r) { T.push(p[0], p[1], p[2], q[0], q[1], q[2], r[0], r[1], r[2]); }
+function unw(a) {
+  var r = [a[0]], k, x;
+  var d;
+  for (k = 1; k < a.length; k++) { x = a[k]; d = x - r[k - 1]; while (d < -Math.PI) { x += PI2; d += PI2; } if (d < 0) x = r[k - 1]; r.push(x); }
+  return r;
+}
+function fcap(T, O, I, z, up) {
+  var nO = O.length, k, a, b, c;
+  function P(p) { return [p[0], p[1], z]; }
+  if (!I) {
+    for (k = 0; k < nO; k++) { a = P(O[k]); b = P(O[(k + 1) % nO]); if (up) t3(T, [0, 0, z], a, b); else t3(T, [0, 0, z], b, a); }
+    return;
+  }
+  var nI = I.length, aO = unw(O.map(function(p) { return Math.atan2(p[1], p[0]); })), j0 = 0, best = 1e9, off, j, Ir, bI, dl, i;
+  for (j = 0; j < nI; j++) {
+    off = Math.atan2(I[j][1], I[j][0]) - aO[0];
+    off = ((off % PI2) + PI2) % PI2;
+    if (off < best) { best = off; j0 = j; }
+  }
+  Ir = I.slice(j0).concat(I.slice(0, j0));
+  bI = unw(Ir.map(function(p) { return Math.atan2(p[1], p[0]); }));
+  dl = aO[0] + best - bI[0];
+  bI = bI.map(function(x) { return x + dl; });
+  aO.push(aO[0] + PI2); bI.push(bI[0] + PI2);
+  i = 0; j = 0;
+  while (i < nO || j < nI) {
+    if (i < nO && (j >= nI || aO[i + 1] <= bI[j + 1])) {
+      a = P(O[i]); b = P(O[(i + 1) % nO]); c = P(Ir[j % nI]);
+      if (up) t3(T, a, b, c); else t3(T, a, c, b);
+      i++;
+    } else {
+      a = P(Ir[j]); b = P(Ir[(j + 1) % nI]); c = P(O[i % nO]);
+      if (up) t3(T, a, c, b); else t3(T, a, b, c);
+      j++;
+    }
+  }
+}
+function psolid(L) {
+  var T = [], n = L.length, j, k;
+  function wall(A, B, zA, zB, rev) {
+    var m = A.length, k1, a, b, c, d;
+    for (k = 0; k < m; k++) {
+      k1 = (k + 1) % m;
+      a = [A[k][0], A[k][1], zA]; b = [A[k1][0], A[k1][1], zA]; c = [B[k1][0], B[k1][1], zB]; d = [B[k][0], B[k][1], zB];
+      if (!rev) { t3(T, a, b, c); t3(T, a, c, d); } else { t3(T, a, c, b); t3(T, a, d, c); }
+    }
+  }
+  for (j = 0; j < n - 1; j++) {
+    wall(L[j].o, L[j + 1].o, L[j].z, L[j + 1].z, false);
+    if (L[j].i) wall(L[j].i, L[j + 1].i, L[j].z, L[j + 1].z, true);
+  }
+  fcap(T, L[0].o, L[0].i, L[0].z, false);
+  fcap(T, L[n - 1].o, L[n - 1].i, L[n - 1].z, true);
+  return fixOr(new Float32Array(T));
+}
+function ftr(a, x, y) { return mv(a, function(px, py, pz) { return [px + x, py + y, pz]; }); }
+
+/* evolventní ozubení; úhly kolem středu, body CCW */
+function extPts(zt, m, s, ra, rf, off, rc) {
+  var rp = m * zt / 2, rb = rp * Math.cos(FAL), hs = s / (2 * rp), P = PI2 / zt, nf = 5, base = [], out = [], rt = ra, lo = rp, hi = ra, k, j, r, mid, pf, i, b, rr, th;
+  if (fphi(rt, rb, hs) * 2 * rt < .5) {
+    for (k = 0; k < 24; k++) { mid = (lo + hi) / 2; if (fphi(mid, rb, hs) * 2 * mid >= .5) lo = mid; else hi = mid; }
+    rt = lo;
+  }
+  pf = fphi(rf, rb, hs);
+  base.push([rf, -P / 2], [rf, -(P / 2 + pf) / 2], [rf, -pf]);
+  for (j = 1; j <= nf; j++) { r = rf + (rt - rf) * j / nf; base.push([r, -fphi(r, rb, hs)]); }
+  base.push([rt, 0]);
+  for (j = nf; j >= 0; j--) { r = rf + (rt - rf) * j / nf; base.push([r, fphi(r, rb, hs)]); }
+  base.push([rf, (P / 2 + pf) / 2]);
+  for (i = 0; i < zt; i++) {
+    for (k = 0; k < base.length; k++) {
+      b = base[k]; rr = Math.min(b[0], rc); th = off + i * P + b[1];
+      out.push([rr * Math.cos(th), rr * Math.sin(th)]);
+    }
+  }
+  return out;
+}
+function intPts(zr, m, sT, ra, rf, off, rc) {
+  var rp = m * zr / 2, rb = rp * Math.cos(FAL), hsp = (Math.PI * m - sT) / (2 * rp), P = PI2 / zr, nf = 5, base = [], out = [], rt = ra, lo = ra, hi = rp, k, j, r, mid, pt, i, b, rr, th;
+  function phs(q) { return Math.max(fphi(q, rb, hsp), .25 / q); }
+  if ((P - 2 * phs(rt)) * rt < .5) {
+    for (k = 0; k < 24; k++) { mid = (lo + hi) / 2; if ((P - 2 * phs(mid)) * mid >= .5) hi = mid; else lo = mid; }
+    rt = hi;
+  }
+  pt = phs(rt);
+  base.push([rt, -P / 2], [rt, -(P / 2 + pt) / 2]);
+  for (j = 0; j <= nf; j++) { r = rt + (rf - rt) * j / nf; base.push([r, -phs(r)]); }
+  base.push([rf, 0]);
+  for (j = nf; j >= 0; j--) { r = rt + (rf - rt) * j / nf; base.push([r, phs(r)]); }
+  base.push([rt, (P / 2 + pt) / 2]);
+  for (i = 0; i < zr; i++) {
+    for (k = 0; k < base.length; k++) {
+      b = base[k]; rr = Math.max(b[0], rc); th = off + i * P + b[1];
+      out.push([rr * Math.cos(th), rr * Math.sin(th)]);
+    }
+  }
+  return out;
+}
+
+/* pomocné tvary */
+function fsh(z, H, ch) { if (ch <= 0) return 0; var zc = ch * FSL; return ch * Math.max(0, 1 - z / zc, 1 - (H - z) / zc); }
+function frd(z, zg, wr) { return Math.max(0, wr - Math.abs(z - zg) / FSL); }
+function capR(th, L, R) {
+  var s = Math.abs(Math.sin(th)), c = Math.cos(th), tl = s < 1e-9 ? 1e9 : R / s, sl;
+  if (tl * Math.abs(c) <= L) return tl;
+  sl = c >= 0 ? L : -L;
+  return sl * c + Math.sqrt(Math.max(0, R * R - sl * sl * s * s));
+}
+function armR(th, L, R) {
+  var s = Math.abs(Math.sin(th)), c = Math.cos(th), tl;
+  if (c < 0) return R;
+  tl = s < 1e-9 ? 1e9 : R / s;
+  if (tl * c <= L) return tl;
+  return L * c + Math.sqrt(Math.max(0, R * R - L * L * s * s));
+}
+function polyR(th, P) {
+  var dx = Math.cos(th), dy = Math.sin(th), best = 0, k, a, b, ex, ey, den, t, u;
+  for (k = 0; k < P.length; k++) {
+    a = P[k]; b = P[(k + 1) % P.length]; ex = b[0] - a[0]; ey = b[1] - a[1];
+    den = dx * ey - dy * ex;
+    if (Math.abs(den) < 1e-12) continue;
+    t = (a[0] * ey - a[1] * ex) / den; u = (a[0] * dy - a[1] * dx) / den;
+    if (t > 0 && u >= -1e-9 && u <= 1 + 1e-9 && t > best) best = t;
+  }
+  return best;
+}
+function dpoly(px, py, P) {
+  var best = 1e9, k, a, b, dx, dy, l, t, d;
+  for (k = 0; k < P.length; k++) {
+    a = P[k]; b = P[(k + 1) % P.length]; dx = b[0] - a[0]; dy = b[1] - a[1]; l = dx * dx + dy * dy;
+    t = l ? ((px - a[0]) * dx + (py - a[1]) * dy) / l : 0; t = Math.max(0, Math.min(1, t));
+    d = Math.hypot(px - a[0] - t * dx, py - a[1] - t * dy);
+    if (d < best) best = d;
+  }
+  return best;
+}
+function polyRR(th, P, rc) {
+  var t0 = polyR(th, P), lo = t0, hi = t0 + rc, k, mid, c = Math.cos(th), sn = Math.sin(th);
+  if (rc <= 0) return t0;
+  for (k = 0; k < 40 && dpoly(hi * c, hi * sn, P) < rc; k++) hi = t0 + 2 * (hi - t0);
+  for (k = 0; k < 28; k++) { mid = (lo + hi) / 2; if (dpoly(mid * c, mid * sn, P) < rc) lo = mid; else hi = mid; }
+  return (lo + hi) / 2;
+}
+function hexArm(L, A) { var Rc = A / Math.cos(Math.PI / 6); return [[-Rc / 2, -A], [-Rc, 0], [-Rc / 2, A], [L + Rc / 2, A], [L + Rc, 0], [L + Rc / 2, -A]]; }
+/* sh: {k:"c",R} | {k:"s",L,R} | {k:"a",arms:[[ux,uy,L]],R}; sty 1 = fazetovaný (šestiúhelník)
+   základní obrys + normály, posuny se dělají po normále (bez zkosení trojúhelníků) */
+function fbaseAng(rad, ang) {
+  var P = ang.map(function(t) { var r = rad(t); return [r * Math.cos(t), r * Math.sin(t)]; }), M = P.length, nr = [], j, a, b, tx, ty, l;
+  for (j = 0; j < M; j++) {
+    a = P[(j + M - 1) % M]; b = P[(j + 1) % M]; tx = b[0] - a[0]; ty = b[1] - a[1]; l = Math.hypot(tx, ty) || 1;
+    nr.push([ty / l, -tx / l]);
+  }
+  return { P: P, N: nr };
+}
+function fbase(sh, sty, M, wantRad) {
+  var D = 2880, raw = [], out = [], nr = [], cum = [0], j, k, th, r, hx, polys, tot, seg = 0, s, a, b, f, rad;
+  var rc = sty == 1 ? Math.min(4.5, .3 * sh.R) : 0, A2 = sh.R - rc;
+  if (sh.k == "c" && sty == 1) { var Rc = A2 / Math.cos(Math.PI / 6); hx = []; for (j = 0; j < 6; j++) hx.push([Rc * Math.cos(j * Math.PI / 3), Rc * Math.sin(j * Math.PI / 3)]); }
+  if (sh.k == "s" && sty == 1) { var Rc2 = A2 / Math.cos(Math.PI / 6), L = sh.L; hx = [[-L - Rc2 / 2, -A2], [-L - Rc2, 0], [-L - Rc2 / 2, A2], [L + Rc2 / 2, A2], [L + Rc2, 0], [L + Rc2 / 2, -A2]]; }
+  if (sh.k == "a") polys = sh.arms.map(function(q) {
+    var al = Math.atan2(q[1], q[0]), h = hexArm(q[2], A2), co = Math.cos(al), si = Math.sin(al);
+    return h.map(function(p) { return [p[0] * co - p[1] * si, p[0] * si + p[1] * co]; });
+  });
+  rad = function(t) {
+    if (sh.k == "c") return sty == 1 ? polyRR(t, hx, rc) : sh.R;
+    if (sh.k == "s") return sty == 1 ? polyRR(t, hx, rc) : capR(t, sh.L, sh.R);
+    var m = 0;
+    sh.arms.forEach(function(q, qi) { var q2 = sty == 1 ? polyRR(t, polys[qi], rc) : armR(t - Math.atan2(q[1], q[0]), q[2], sh.R); if (q2 > m) m = q2; });
+    return m;
+  };
+  if (wantRad) return rad;
+  for (j = 0; j < D; j++) { th = PI2 * j / D; r = rad(th); raw.push([r * Math.cos(th), r * Math.sin(th)]); }
+  for (k = 1; k <= D; k++) { a = raw[k - 1]; b = raw[k % D]; cum.push(cum[k - 1] + Math.hypot(b[0] - a[0], b[1] - a[1])); }
+  tot = cum[D];
+  for (j = 0; j < M; j++) {
+    s = tot * j / M;
+    while (cum[seg + 1] < s) seg++;
+    a = raw[seg]; b = raw[(seg + 1) % D]; f = (s - cum[seg]) / ((cum[seg + 1] - cum[seg]) || 1);
+    out.push([a[0] + (b[0] - a[0]) * f, a[1] + (b[1] - a[1]) * f]);
+  }
+  for (j = 0; j < M; j++) {
+    a = out[(j + M - 1) % M]; b = out[(j + 1) % M];
+    var tx = b[0] - a[0], ty = b[1] - a[1], l = Math.hypot(tx, ty) || 1;
+    nr.push([ty / l, -tx / l]);
+  }
+  return { P: out, N: nr };
+}
+function fout(b, shrink, dimC, dd, dw, fl) {
+  return b.P.map(function(p, i) {
+    var dep = 0, q = 0, d;
+    if (dimC && dd > 0) dimC.forEach(function(c) { d = Math.hypot(p[0] - c[0], p[1] - c[1]); if (d < dw) dep = Math.max(dep, dd * .5 * (1 + Math.cos(Math.PI * d / dw))); });
+    if (fl > 0) q = fl * (1 - Math.cos(Math.atan2(p[1], p[0]) * 60)) / 2;
+    d = shrink + dep + q;
+    return [p[0] - b.N[i][0] * d, p[1] - b.N[i][1] * d];
+  });
+}
+function fzl(H, ex) {
+  var Z = [], k, n = 6, o;
+  for (k = 0; k <= 2 * n; k++) Z.push(H * k / (2 * n));
+  (ex || []).forEach(function(e) { if (e > .05 && e < H - .05) Z.push(e); });
+  Z.sort(function(a, b) { return a - b; });
+  o = [0];
+  for (k = 1; k < Z.length; k++) if (Z[k] - o[o.length - 1] > .07) o.push(Z[k]);
+  if (H - o[o.length - 1] < .07) o[o.length - 1] = H; else o.push(H);
+  return o;
+}
+function fknob(base, z0, rootR, Rcap, gz, tc) {
+  var g = 1 / FSL, zk = z0 + gz, L = [{ z: zk, o: base }], ze = zk + Math.max(0, Rcap - rootR) / g, s, z, Rf, n = 8, top = Rcap - 1;
+  function scl(R, lim) { return base.map(function(p) { var r = Math.hypot(p[0], p[1]), r2 = Math.min(Math.max(r, R), lim); return [p[0] * r2 / r, p[1] * r2 / r]; }); }
+  for (s = 1; s <= n; s++) { z = zk + (ze - zk) * s / n; Rf = rootR + (z - zk) * g; L.push({ z: z, o: scl(Rf, Rcap) }); }
+  L.push({ z: ze + tc - 1.2, o: scl(Rcap, Rcap) });
+  L.push({ z: ze + tc, o: scl(Rcap, top) });
+  return L;
+}
+
+/* jedno ozubené kolo (vnější) */
+function fgear(g, Z, cx, cy) {
+  var rp = g.m * g.zt / 2, sN = Math.PI * g.m / 2 - g.thin, ra = rp + g.m, rf = rp - g.ded, H = g.H, L, A;
+  L = Z.map(function(z) {
+    var t = 1 - Math.abs(2 * z / H - 1), ell = FTB * Math.abs(z - H / 2), s = sN + (g.lock ? g.sg * g.dl * t : 0), rc = ra, off = g.psi + (g.hx ? g.dir * ell / rp : 0);
+    if (g.cb > 0) rc = Math.min(rc, ra - fsh(z, H, g.cb));
+    if (g.gd > 0) rc = Math.min(rc, ra - frd(z, g.zg, g.gd));
+    return { z: z, o: extPts(g.zt, g.m, s, ra, rf, off, rc) };
+  });
+  if (g.knob) L = L.concat(fknob(L[L.length - 1].o, H, rf, g.knob.R, g.knob.gz, g.knob.tc));
+  A = psolid(L);
+  return ftr(A, cx, cy);
+}
+
+function flim(k, hi, lo) {
+  var ch = false, e, r;
+  if (hi !== undefined && v[k] > hi) { v[k] = hi; ch = true; }
+  if (lo !== undefined && v[k] < lo) { v[k] = lo; ch = true; }
+  if (v === VM) {
+    e = $("n_" + k);
+    if (e && e.previousElementSibling) {
+      r = e.previousElementSibling;
+      if (hi !== undefined) e.max = r.max = +(hi / K).toFixed(4);
+      if (ch) e.value = r.value = +(v[k] / K).toFixed(3);
+    }
+  }
+  return ch;
+}
+
+function fbud(B, ch, fl, dd, w) {
+  var c0 = ch, f0 = fl, d0 = dd, rem;
+  B = Math.max(0, B);
+  ch = Math.min(ch, B); rem = B - ch;
+  fl = Math.min(fl, rem); rem -= fl;
+  dd = Math.min(dd, rem);
+  if (ch < c0 - 1e-6 || fl < f0 - 1e-6 || dd < d0 - 1e-6) w.push(T(460));
+  return { ch: ch, fl: fl, dd: dd };
+}
+function fctx() {
+  var hs = v.fxh == 0 ? .85 : v.fxh == 1 ? 1 : v.fxs / 100, w = [], c = v.fxk, H, ch, m, lock = v.fxg == 1, dl = 0, wl, ded, minS;
+  flim("fxe", 40, 6);
+  H = v.fxe;
+  flim("fxc", Math.min(3, H / 3.5), 0);
+  ch = Math.max(v.fxc, v.fxh == 0 ? Math.min(1, H / 3.5) : 0);
+  m = v.fxm * hs;
+  if (lock) dl = Math.min(.6, .3 * m);
+  minS = 2 * (1.2 + (v.fxt == 0 ? 2 : 1) * c * FGT + (v.fxt == 0 ? dl : 0)) / Math.PI;
+  if (v.fxt != 2 && m < minS) { m = minS; w.push(T(442)); }
+  ded = m + Math.max(.25 * m, c + .1);
+  wl = Math.max(v.fxw, 1.2);
+  var bud = fbud(wl - 1.2, ch, v.fxg == 2 ? .7 : 0, v.fxo == 2 ? 2.2 : 0, w);
+  ch = bud.ch;
+  return { ddE: bud.dd, flE: bud.fl, hs: hs, w: w, c: c, H: H, ch: ch, m: m, lock: lock, dl: dl, ded: ded, wall: wl, cb: Math.min(.6, ch), sty: Math.round(v.fxo), fl: v.fxg == 2 ? .7 : 0, hx: v.fxg != 1 };
+}
+function fdim(x, R, n) {
+  var dd = x.sty == 2 ? x.ddE : 0, d = [], k;
+  for (k = 0; k < n; k++) d.push([R * Math.cos(Math.PI / 2 + PI2 * k / n), R * Math.sin(Math.PI / 2 + PI2 * k / n)]);
+  return { c: d, dd: dd, dw: Math.max(5, Math.min(16, R * .32)) };
+}
+function ffl(x) { return x.flE; }
+
+/* ---- 1) PLANETOVÝ PŘEVOD ---- */
+function fPlanet(x) {
+  var n = Math.round(v.fxn), zp = Math.max(14, Math.round(v.fxz)), m = x.m, c = x.c, H = x.H, zs, zr, k, need, P = [], Z, rps, rpp, rpr, a, rfr, rat, Rb, dm, wsun, wc, ws = 1, ωc, ωp, info, ring, sun, i, ph, g0, zc = x.ch * FSL, zb = x.cb * FSL;
+  flim("fxn", 6, 2);
+  need = (zp + 2 + c / m) / Math.sin(Math.PI / n) - zp;
+  zs = Math.max(14, Math.round(v.fxy), Math.ceil(need - 1e-9));
+  for (k = 0; k < 90 && (2 * (zs + zp)) % n; k++) zs++;
+  zr = zs + 2 * zp;
+  if (zs !== Math.max(14, Math.round(v.fxy))) x.w.push(T(444));
+  rps = m * zs / 2; rpp = m * zp / 2; rpr = m * zr / 2; a = rps + rpp;
+  rfr = rpr + x.ded; rat = rpr - m; Rb = rfr + x.wall;
+  Z = fzl(H, [zc, H - zc, zb, H - zb]);
+  dm = fdim(x, Rb, 5);
+  var fl = ffl(x);
+  var radO = fbase({ k: "c", R: Rb }, x.sty, 0, true);
+  ring = psolid(Z.map(function(z) {
+    var t = 1 - Math.abs(2 * z / H - 1), ell = FTB * Math.abs(z - H / 2), sT = Math.PI * m / 2 + (x.lock ? x.dl * t : 0), off = Math.PI * (zp - 1) / zr + (x.hx ? ell / rpr : 0), rc = rat + fsh(z, H, x.cb),
+        inn = intPts(zr, m, sT, rat, rfr, off, rc);
+    return { z: z, o: fout(fbaseAng(radO, inn.map(function(p) { return Math.atan2(p[1], p[0]); })), fsh(z, H, x.ch), dm.c, dm.dd, dm.dw, fl), i: inn };
+  }));
+  P.push({ a: ring, k: 0 });
+  var knob = null;
+  if (v.fxb) {
+    var Rcap = Math.min(a + .5 * rpp, rat - 1, rps + m + 4);
+    knob = { R: Rcap, gz: Math.max(c + .4, .8), tc: 2.4 };
+  }
+  sun = fgear({ zt: zs, m: m, thin: 0, lock: x.lock, sg: 1, dl: x.dl, hx: x.hx, dir: -1, psi: 0, H: H, cb: x.cb, gd: 0, zg: 0, ded: x.ded, knob: knob }, Z, 0, 0);
+  wc = zs / (zs + zr); ωc = wc; ωp = wc - (zs / zp) * (1 - wc);
+  P.push({ a: sun, k: 2, an: [[0, 0, 1]] });
+  for (i = 0; i < n; i++) {
+    ph = PI2 * i / n;
+    g0 = fgear({ zt: zp, m: m, thin: 2 * c * FGT, lock: x.lock, sg: -1, dl: x.dl, hx: x.hx, dir: 1, psi: (ph * (zs + zp) + Math.PI * (zp - 1)) / zp, H: H, cb: x.cb, gd: 0, zg: 0, ded: x.ded }, Z, a * Math.cos(ph), a * Math.sin(ph));
+    P.push({ a: g0, k: 1, an: [[a * Math.cos(ph), a * Math.sin(ph), ωp - ωc], [0, 0, ωc]] });
+  }
+  info = T(437) + zs + " / " + zp + " / " + zr + " · " + T(439) + F(2 * Rb) + " " + unit;
+  return { P: P, info: info };
+}
+
+/* ---- společné části smyček a kapsy ---- */
+function fchain(centers, zt, m, c, H, Hg, x, gd, zg, Z, hxok) {
+  var d = m * zt, N = centers.length, psi = [0], i, b, P = [], cb = x.cb;
+  for (i = 0; i < N - 1; i++) {
+    b = Math.atan2(centers[i + 1][1] - centers[i][1], centers[i + 1][0] - centers[i][0]);
+    psi.push(2 * b + Math.PI - psi[i] - Math.PI / zt);
+  }
+  for (i = 0; i < N; i++) {
+    P.push({
+      a: fgear({ zt: zt, m: m, thin: c * FGT, lock: false, sg: 1, dl: 0, hx: x.hx, dir: i % 2 ? -1 : 1, psi: psi[i], H: Hg, cb: cb, gd: gd, zg: zg, ded: x.ded }, Z, centers[i][0], centers[i][1]),
+      k: 1, an: [[centers[i][0], centers[i][1], i % 2 ? -1 : 1]]
+    });
+  }
+  return { P: P, psi: psi };
+}
+
+/* ---- 2) OZUBENÝ PÁS (ovál) a 4) VÁLEČEK (kruh) ---- */
+function fLoop(x, stad) {
+  var N = Math.round(v.fxn), zt = Math.max(14, Math.round(v.fxz)), m = x.m, c = x.c, H = x.H, prot = stad ? 0 : v.fxp, Hg = H + prot, d, rp, ra, rf, gh, gd, wr, zg, Rl, Rc, Ls, centers = [], i, ks, P = [], Z, Zg, zc = x.ch * FSL, zb = x.cb * FSL, Rin, Rout, rH, cage, hub, ch, info, dm, fl, sh, sty = x.sty, ex, gr, gz = Math.max(c + .4, .8);
+  if (stad) N = Math.max(8, 4 * Math.round(N / 4)); else N = Math.max(6, 2 * Math.round(N / 2));
+  gh = 1.3 * c + .1;
+  var z0t = zt;
+  for (; zt < 40; zt++) {
+    d = m * zt; ra = d / 2 + m;
+    if ((stad ? d / Math.SQRT2 : d / (2 * Math.sin(Math.PI / N))) - ra - gh >= 3) break;
+  }
+  if (zt !== z0t) x.w.push(T(459));
+  d = m * zt; rp = d / 2; ra = rp + m; rf = rp - x.ded;
+  gd = Math.min(.6 * m, (H / 2 - .8) / FSL / 1.0, 1.4); wr = gd; zg = H / 2;
+  if (gd < .3) { x.w.push(T(445)); gd = 0; wr = 0; }
+  if (stad) {
+    ks = (N - 4) / 2; Ls = ks * d; Rc = d / Math.SQRT2;
+    for (i = 0; i <= ks; i++) centers.push([-Ls / 2 + i * d, -Rc]);
+    centers.push([Ls / 2 + Rc, 0]);
+    for (i = 0; i <= ks; i++) centers.push([Ls / 2 - i * d, Rc]);
+    centers.push([-Ls / 2 - Rc, 0]);
+    Rin = Rc + ra + gh; rH = Rc - ra - gh;
+  } else {
+    Rl = d / (2 * Math.sin(Math.PI / N));
+    for (i = 0; i < N; i++) centers.push([Rl * Math.cos(PI2 * i / N), Rl * Math.sin(PI2 * i / N)]);
+    Rin = Rl + ra + gh; rH = Rl - ra - gh;
+  }
+  Rout = Rin + x.wall;
+  var ex1 = [zc, H - zc, zb, H - zb, zg - gd * FSL, zg, zg + gd * FSL];
+  Z = fzl(H, ex1);
+  Zg = fzl(Hg, ex1.concat([Hg - zb]));
+  gr = fchain(centers, zt, m, c, H, Hg, x, gd, zg, Zg);
+  fl = ffl(x);
+  dm = stad ? { c: [[-Ls / 4, Rout], [Ls / 4, Rout], [-Ls / 4, -Rout], [Ls / 4, -Rout]], dd: x.sty == 2 ? x.ddE : 0, dw: Math.max(5, Math.min(16, Rout * .6)) } : fdim(x, Rout, 5);
+  var bOut = fbase(stad ? { k: "s", L: Ls / 2, R: Rout } : { k: "c", R: Rout }, sty, 240), bIn = fbase(stad ? { k: "s", L: Ls / 2, R: Rin } : { k: "c", R: Rin }, 0, 180), bHub = fbase(stad ? { k: "s", L: Ls / 2, R: rH } : { k: "c", R: rH }, 0, 180);
+  cage = psolid(Z.map(function(z) {
+    return { z: z, o: fout(bOut, fsh(z, H, x.ch), dm.c, dm.dd, dm.dw, fl), i: fout(bIn, frd(z, zg, wr), null, 0, 0, 0) };
+  }));
+  P.push({ a: cage, k: 0 });
+  var hubL = Z.map(function(z) { return { z: z, o: fout(bHub, -frd(z, zg, wr), null, 0, 0, 0) }; });
+  if (!stad && v.fxb) {
+    hubL = fzl(Hg, ex1.concat([Hg - zb])).map(function(z) { return { z: z, o: fout(bHub, -frd(z, zg, wr), null, 0, 0, 0) }; });
+    var Rcap = Math.min(Rl - .5, rH + 12);
+    hubL = hubL.concat(fknob(hubL[hubL.length - 1].o, Hg, rH, Math.max(Rcap, rH + 3), gz, 2.4));
+  }
+  hub = psolid(hubL);
+  P.push({ a: hub, k: 2 });
+  P = P.concat(gr.P);
+  info = T(438) + zt + " × " + N + " · " + T(439) + F(2 * Rout + (stad ? Ls : 0)) + (stad ? " × " + F(2 * Rout) : "") + " " + unit;
+  return { P: P, info: info };
+}
+
+/* ---- 3) SOUSTŘEDNÉ PRSTENCE ---- */
+function fRings(x) {
+  var n = Math.round(v.fxn), H = x.H, c = x.c, hs = x.hs, Rout = v.fxd * hs / 2, R0, W, gd, zg = H / 2, P = [], Z, k, zc, Ro = [], info, dm, fl, Wmin = 1.2 + 1.3 * c, maxN, Rr, Rb, bd, bR;
+  gd = Math.max(.3, Math.min(v.fxm * hs * .6, (H / 2 - .8) / FSL, 2.2));
+  Rr = Rout - gd;
+  R0 = Math.max(Rr * .28, 4);
+  maxN = Math.max(2, Math.floor((Rr - R0) / Wmin) + 1);
+  if (n > maxN) { n = maxN; x.w.push(T(443)); }
+  if (n < 2) n = 2;
+  W = (Rr - R0) / (n - 1);
+  if (W < Wmin) { W = Wmin; x.w.push(T(443)); }
+  for (k = 0; k < n; k++) Ro.push(R0 + k * W);
+  Rb = Ro[n - 1] + gd;
+  bd = fbud(W - 1.3 * c - 1.2, x.ch, v.fxg == 2 ? .7 : 0, x.sty == 2 ? 2.2 : 0, x.w);
+  x.ch = bd.ch; x.flE = bd.fl; x.ddE = bd.dd; zc = x.ch * FSL;
+  Z = fzl(H, [zc, H - zc, zg - gd * FSL, zg, zg + gd * FSL]);
+  fl = ffl(x);
+  dm = fdim(x, Rb, 5);
+  bR = fbase({ k: "c", R: Rb }, x.sty, 240);
+  for (k = 0; k < n; k++) {
+    (function(k) {
+      var L = Z.map(function(z) {
+        var o, i = null, rid = frd(z, zg, gd);
+        if (k < n - 1) { var r = Ro[k] + rid, pp = []; for (var j = 0; j < 120; j++) pp.push([r * Math.cos(PI2 * j / 120), r * Math.sin(PI2 * j / 120)]); o = pp; }
+        else o = fout(bR, fsh(z, H, x.ch), dm.c, dm.dd, dm.dw, fl);
+        if (k > 0) { var ri = Math.max(Ro[k - 1] + c, Ro[k - 1] + gd + 1.3 * c - Math.abs(z - zg) / FSL), qq = []; for (var j2 = 0; j2 < 120; j2++) qq.push([ri * Math.cos(PI2 * j2 / 120), ri * Math.sin(PI2 * j2 / 120)]); i = qq; }
+        return { z: z, o: o, i: i };
+      });
+      P.push({ a: psolid(L), k: k == n - 1 ? 0 : (k == 0 ? 2 : 1), an: [[0, 0, (k % 2 ? -1 : 1) * (.5 + .4 * k)]] });
+    })(k);
+  }
+  info = T(446) + n + " · " + T(439) + F(2 * Rb) + " " + unit + " · V " + F(gd) + " " + unit;
+  return { P: P, info: info };
+}
+
+/* ---- 5) KAPESNÍ KASKÁDA ---- */
+function fPocket(x) {
+  var k = Math.round(v.fxn), zt = Math.max(14, Math.round(v.fxz)), m = x.m, c = x.c, H = x.H, d = m * zt, rp = d / 2, ra = rp + m, gh = 1.3 * c + .1, gd, wr, zg = H / 2, Th, n1, n2, u1, u2, centers = [], i, Rs, arms = [], P = [], Z, zc = x.ch * FSL, zb = x.cb * FSL, ex, gr, fl, Rout, dc = [], cx = 0, cy = 0, info, sty = x.sty;
+  flim("fxn", 5, 2);
+  k = Math.round(v.fxn);
+  gd = Math.min(.6 * m, (H / 2 - .8) / FSL, 1.4); wr = gd;
+  if (gd < .3) { x.w.push(T(445)); gd = 0; wr = 0; }
+  Th = [Math.PI, 2 * Math.PI / 3, Math.PI / 2][Math.round(v.fxa)] || Math.PI;
+  if (k < 3) Th = Math.PI;
+  n1 = Math.floor((k - 1) / 2); n2 = k - 1 - n1;
+  u1 = [Math.cos(Math.PI / 2 + Th / 2), Math.sin(Math.PI / 2 + Th / 2)];
+  u2 = [Math.cos(Math.PI / 2 - Th / 2), Math.sin(Math.PI / 2 - Th / 2)];
+  for (i = n1; i >= 1; i--) centers.push([u1[0] * d * i, u1[1] * d * i]);
+  centers.push([0, 0]);
+  for (i = 1; i <= n2; i++) centers.push([u2[0] * d * i, u2[1] * d * i]);
+  Rs = ra + gh;
+  if (n1 > 0) arms.push([u1[0], u1[1], n1 * d]);
+  if (n2 > 0) arms.push([u2[0], u2[1], n2 * d]);
+  Rout = Rs + x.wall;
+  fl = ffl(x);
+  ex = [zc, H - zc, zb, H - zb, zg - gd * FSL, zg, zg + gd * FSL];
+  Z = fzl(H, ex);
+  gr = fchain(centers, zt, m, c, H, H, x, gd, zg, Z);
+  arms.forEach(function(a) {
+    var cxm = a[0] * a[2] / 2, cym = a[1] * a[2] / 2, nx = -a[1], ny = a[0];
+    dc.push([cxm + nx * Rout, cym + ny * Rout], [cxm - nx * Rout, cym - ny * Rout]);
+  });
+  var dd = sty == 2 ? x.ddE : 0;
+  var bOut = fbase({ k: "a", arms: arms, R: Rout }, sty, 360), bIn = fbase({ k: "a", arms: arms, R: Rs }, 0, 360);
+  var frame = psolid(Z.map(function(z) {
+    return { z: z, o: fout(bOut, fsh(z, H, x.ch), dc, dd, Math.max(5, Math.min(14, d * .4)), fl), i: fout(bIn, frd(z, zg, wr), null, 0, 0, 0) };
+  }));
+  P.push({ a: frame, k: 0 });
+  P = P.concat(gr.P);
+  info = T(438) + zt + " × " + k + " · " + T(439) + "~" + F(Math.max(k - 1, 1) * d + 2 * Rout) + " " + unit;
+  return { P: P, info: info };
+}
+
+function fidParts() {
+  var x = fctx(), r, t = Math.round(v.fxt), out;
+  if (t == 0) r = fPlanet(x);
+  else if (t == 1) r = fLoop(x, true);
+  else if (t == 2) r = fRings(x);
+  else if (t == 3) r = fLoop(x, false);
+  else r = fPocket(x);
+  out = r.info;
+  x.w.forEach(function(s) { out += '<br><span class="warn">' + s + "</span>"; });
+  if (t != 2 && v.fxg == 1 && t == 0) out += "<br>" + T(447);
+  return { P: r.P, info: out };
+}
+function fidItems() {
+  var t = Math.round(v.fxt), A = [["fxt", 392, "sel", [393, 394, 395, 396, 397]], ["fxh", 398, "sel", [399, 400, 401]]];
+  if (v.fxh == 2) A.push(["fxs", 402, 50, 160, 1]);
+  if (t == 0) A.push(["fxn", 403, 2, 6, 1], ["fxz", 407, 14, 30, 1], ["fxy", 408, 14, 40, 1]);
+  else if (t == 1) A.push(["fxn", 404, 8, 24, 4], ["fxz", 407, 14, 30, 1]);
+  else if (t == 2) A.push(["fxn", 405, 2, 5, 1], ["fxd", 423, 30, 120, 1]);
+  else if (t == 3) A.push(["fxn", 404, 6, 12, 2], ["fxz", 407, 14, 30, 1], ["fxp", 428, 0, 4, .5]);
+  else A.push(["fxn", 406, 2, 5, 1], ["fxz", 407, 14, 30, 1], ["fxa", 424, "sel", [425, 426, 427]]);
+  if (t != 2) A.push(["fxg", 409, "sel", [410, 411, 412]]);
+  else A.push(["fxg", 409, "sel", [449, 449, 450]]);
+  A.push(["fxm", t == 2 ? 413 : 448, t == 2 ? .6 : 1, t == 2 ? 3 : 3, .1], ["fxe", 414, 6, 30, .5], ["fxc", 415, 0, 3, .1], ["fxk", 416, .15, .5, .05], ["fxo", 417, "sel", [418, 419, 420]], ["fxw", 421, 1.2, 8, .2]);
+  if (t == 0 || t == 3) A.push(["fxb", 422, "chk"]);
+  A.push(["fxr", 429, "chk"], ["fxx", 430, "chk"]);
+  if (v.fxx) A.push(["fxq", 431, 5, 100, 1]);
+  return A;
+}
+
 function cur() {
+  if (mode == "fid") return fidParts();
   if (mode == "box") return boxParts();
   if (mode == "org") return orgParts();
   if (mode == "vase") return vaseParts();
@@ -1668,14 +2240,14 @@ function cur() {
 /* 3D NÁHLED & SCÉNA */
 var view = $("view"), R = new THREE.WebGLRenderer({ antialias: true, preserveDrawingBuffer: true }), S = new THREE.Scene(), C = new THREE.PerspectiveCamera(40, 1, 1, 3000);
 C.up.set(0, 0, 1);
-view.insertBefore(R.domElement, view.firstChild);
+view.insertBefore(R.domElement, view.firstChild); R.localClippingEnabled = true;
 
 S.add(new THREE.HemisphereLight(0xffffff, 0x667788, .8));
 var dl = new THREE.DirectionalLight(0xffffff, .75);
 dl.position.set(1, -1.5, 2);
 S.add(dl);
 
-var mBox = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }),
+var cutPl = new THREE.Plane(new THREE.Vector3(0, 0, -1), 1e6), mBox = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }),
     mLid = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }),
     mIns = new THREE.MeshLambertMaterial({ side: THREE.DoubleSide }),
     meshes = [],
@@ -1737,9 +2309,9 @@ function update(fit) {
     geo.computeVertexNormals();
     var m = new THREE.Mesh(geo, p.k == 2 ? mIns : p.k ? mLid : mBox);
     S.add(m);
-    m.userData.lid = !!(g.sim && p.k == 1);
+    m.userData.lid = !!(g.sim && p.k == 1); m.userData.an = p.an || null;
     meshes.push(m);
-    if (showEdges) { var le = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 28), edgeMat); le.userData.lid = m.userData.lid; S.add(le); meshes.push(le); }
+    if (showEdges) { var le = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 28), edgeMat); le.userData.lid = m.userData.lid; le.userData.an = m.userData.an; S.add(le); meshes.push(le); }
     for (var i = 0; i < p.a.length; i++) {
       var j = i % 3;
       if (p.a[i] < mn[j]) mn[j] = p.a[i];
@@ -1752,7 +2324,7 @@ function update(fit) {
   if (fit) dist = Math.max(mxx[0] - mn[0], mxx[1] - mn[1], mxx[2] - mn[2]) * 2.3;
   curSim = g.sim || null; simRes = "";
   if (curSim) { simPts = collectPts(g.P); simRes = simSweep(); }
-  applySim();
+  applySim(); fidView(mn, mxx); applyAnim();
   $("info").innerHTML = g.info + (simRes ? "<br>" + simRes : "");
   if (mode == "drw" && layRedraw) layRedraw();
   draw();
@@ -1781,14 +2353,14 @@ function hex(x) { return /^#[0-9a-f]{6}$/i.test(x) ? x : "#888888"; }
 function ui() {
   var c = $("ctl"); c.innerHTML = ""; layRedraw = null;
   if (mode == "drw") layEditor(c);
-  var items = mode == "box" ? DEF.box.concat(ribItems(), surfItems()) : (mode == "org" ? orgItems() : (mode == "desk" ? DEF.desk.concat(ribItems(), surfItems()) : (mode == "stk" ? stackItems().concat(surfItems()) : (mode == "jar" ? jarItems() : (mode == "vac" ? vacItems() : (mode == "thm" ? thmItems() : (mode == "drw" ? DEF.drw.concat(surfItems()) : DEF[mode])))))));
+  var items = mode == "fid" ? fidItems() : mode == "box" ? DEF.box.concat(ribItems(), surfItems()) : (mode == "org" ? orgItems() : (mode == "desk" ? DEF.desk.concat(ribItems(), surfItems()) : (mode == "stk" ? stackItems().concat(surfItems()) : (mode == "jar" ? jarItems() : (mode == "vac" ? vacItems() : (mode == "thm" ? thmItems() : (mode == "drw" ? DEF.drw.concat(surfItems()) : DEF[mode])))))));
 
   items.forEach(function(d) {
     var k = d[0], lab = U(T(d[1])), ty = d[2], r = document.createElement("div"), id = "i_" + k, e;
     r.className = "row";
     if (ty == "chk") {
       r.innerHTML = '<label><input type="checkbox" id="' + id + '"' + (v[k] ? " checked" : "") + "> " + lab + "</label>";
-      r.firstChild.firstChild.onchange = function(ev) { v[k] = ev.target.checked ? 1 : 0; update(); };
+      r.firstChild.firstChild.onchange = function(ev) { v[k] = ev.target.checked ? 1 : 0; if (k == "fxx") ui(); update(); };
     } else if (ty == "txt") {
       r.innerHTML = '<label for="' + id + '">' + lab + '</label><input type="text" id="' + id + '" maxlength="28">';
       e = r.children[1]; e.value = v[k]; e.style.gridColumn = "1/3"; e.style.width = "100%";
@@ -1799,7 +2371,7 @@ function ui() {
     } else if (ty == "sel") {
       r.innerHTML = '<label for="' + id + '">' + lab + '</label><select id="' + id + '">' + d[3].map(function(n, i) { return '<option value="' + i + '"' + (v[k] == i ? " selected" : "") + ">" + T(n) + "</option>"; }).join("") + "</select>";
       e = r.children[1];
-      e.onchange = function() { v[k] = +e.value; if (k == "nzty" && NZT[+e.value]) Object.assign(v, NZT[+e.value]); if (k == "vtd" && v.vtd < 4) v.vtm = [32, 35, 36, 38][v.vtd]; ui(); update(k == "os" || k == "vs" || k == "lp"); };
+      e.onchange = function() { v[k] = +e.value; if (k == "nzty" && NZT[+e.value]) Object.assign(v, NZT[+e.value]); if (k == "fxt") fidReset(); if (k == "vtd" && v.vtd < 4) v.vtm = [32, 35, 36, 38][v.vtd]; ui(); update(k == "os" || k == "vs" || k == "lp" || k == "fxt"); };
     } else {
       var at = 'min="' + d[2] / K + '" max="' + d[3] / K + '" step="' + (+(d[4] / K).toFixed(4)) + '" value="' + (+(v[k] / K).toFixed(3)) + '"';
       r.innerHTML = '<label for="n_' + k + '">' + lab + '</label><input type="range" ' + at + '><input type="number" id="n_' + k + '" ' + at + '>';
@@ -1812,14 +2384,14 @@ function ui() {
 
   $("noticeArea").innerHTML = mode == "lamp" ? '<div class="notice">' + T(114) + '</div>' : '';
 
-  if (mode == "box" || mode == "org" || mode == "stk" || mode == "jar") {
+  if (mode == "box" || mode == "org" || mode == "stk" || mode == "jar" || mode == "fid") {
     var cd = document.createElement("div"); cd.className = "crow"; cd.innerHTML = "<label>" + T(50) + "</label>";
     [["b", 51, "--box"], ["l", 52, "--lid"], ["i", 53, "--ins"]].forEach(function(q) {
-      if ((q[0] == "l" && mode != "box" && mode != "stk" && mode != "jar") || (q[0] == "i" && (mode == "stk" || mode == "jar"))) return;
+      if ((q[0] == "l" && mode != "box" && mode != "stk" && mode != "jar" && mode != "fid") || (q[0] == "i" && (mode == "stk" || mode == "jar"))) return;
       var w = document.createElement("label"), i = document.createElement("input");
       w.className = "col"; i.type = "color"; i.value = col[q[0]] || hex(css(q[2]));
       i.oninput = function() { col[q[0]] = i.value; draw(); };
-      w.appendChild(i); w.appendChild(document.createTextNode(T(mode == "stk" && q[0] == "l" ? 11 : q[1]))); cd.appendChild(w);
+      w.appendChild(i); w.appendChild(document.createTextNode(T(mode == "fid" ? { b: 434, l: 435, i: 436 }[q[0]] : mode == "stk" && q[0] == "l" ? 11 : q[1]))); cd.appendChild(w);
     });
     c.appendChild(cd);
   }
@@ -1865,6 +2437,40 @@ function applySim() {
     m.matrixWorldNeedsUpdate = true;
   });
 }
+
+var anOn = false, anT = 0, anLast = 0;
+function fidReset() {
+  var D = [{ fxn: 3, fxz: 16, fxy: 14, fxm: 1.6, fxe: 10, fxb: 0 }, { fxn: 12, fxz: 16, fxm: 1.5, fxe: 8 }, { fxn: 3, fxd: 70, fxm: 1, fxe: 8 }, { fxn: 8, fxz: 16, fxm: 1.5, fxe: 10, fxp: 2, fxb: 1 }, { fxn: 4, fxz: 16, fxm: 1.5, fxe: 8, fxa: 0 }];
+  Object.assign(v, D[Math.round(v.fxt)] || {});
+}
+function fidView(mn, mxx) {
+  var f = mode == "fid", tr = f && v.fxr ? 1 : 0, cl = f && v.fxx ? 1 : 0, key = tr + 2 * cl;
+  [mBox, mLid, mIns].forEach(function(mt) {
+    if (mt.userData.k === key) return;
+    mt.userData.k = key; mt.transparent = !!tr; mt.opacity = tr ? .5 : 1; mt.depthWrite = !tr;
+    mt.clippingPlanes = cl ? [cutPl] : []; mt.needsUpdate = true;
+  });
+  cutPl.constant = cl ? mn[2] + (mxx[2] - mn[2]) * v.fxq / 100 : 1e6;
+}
+function rotAbout(cx, cy, a) {
+  return new THREE.Matrix4().makeTranslation(cx, cy, 0).multiply(new THREE.Matrix4().makeRotationZ(a)).multiply(new THREE.Matrix4().makeTranslation(-cx, -cy, 0));
+}
+function applyAnim() {
+  meshes.forEach(function(m) {
+    var an = m.userData.an, M;
+    if (!an || mode != "fid") return;
+    if (!anT) { m.matrixAutoUpdate = true; m.updateMatrix(); m.matrixWorldNeedsUpdate = true; return; }
+    M = new THREE.Matrix4();
+    an.forEach(function(a) { M.premultiply(rotAbout(a[0], a[1], a[2] * anT)); });
+    m.matrixAutoUpdate = false; m.matrix.copy(M); m.matrixWorldNeedsUpdate = true;
+  });
+}
+function anTick(t) {
+  if (!anOn) return;
+  anT += (t - anLast) / 1000 * 1.3; anLast = t;
+  applyAnim(); draw();
+  requestAnimationFrame(anTick);
+}
 function simUI(c) {
   var d = document.createElement("div"), pb = document.createElement("button");
   d.className = "row";
@@ -1896,6 +2502,9 @@ function lbl() {
   $("tjar").textContent = T(215);
   $("tthm").textContent = T(281);
   $("tvac").textContent = T(304);
+  $("tfid").textContent = T(391);
+  $("tfid").className = mode == "fid" ? "on" : "";
+  $("bAni").hidden = mode != "fid"; $("bAni").textContent = anOn ? T(433) : T(432);
 
   $("tbox").className = mode == "box" ? "on" : "";
   $("torg").className = mode == "org" ? "on" : "";
@@ -1908,7 +2517,7 @@ function lbl() {
   $("tthm").className = mode == "thm" ? "on" : "";
   $("tvac").className = mode == "vac" ? "on" : "";
 
-  $("secTitle").textContent = mode == "box" ? T(42) : (mode == "org" ? T(43) : (mode == "vase" ? T(82) : (mode == "desk" ? T(135) : (mode == "drw" ? T(150) : (mode == "stk" ? T(196) : (mode == "jar" ? T(215) : (mode == "thm" ? T(281) : (mode == "vac" ? T(304) : T(83)))))))));
+  $("secTitle").textContent = mode == "box" ? T(42) : (mode == "org" ? T(43) : (mode == "vase" ? T(82) : (mode == "desk" ? T(135) : (mode == "drw" ? T(150) : (mode == "stk" ? T(196) : (mode == "jar" ? T(215) : (mode == "thm" ? T(281) : (mode == "vac" ? T(304) : (mode == "fid" ? T(391) : T(83))))))))));
 
   $("lgl").textContent = T(54) + ":";
   $("unl").textContent = T(55) + ":";
@@ -1988,6 +2597,16 @@ PRE.jar = [
   { n: 240, p: { jd: 75, jh: 100, jdc: 3, jdt: 1, jda: 8, jdh: .8, jtx: "ČAJ", jtb: 24, jfo: 1 } },
   { n: 241, p: { jd: 50, jh: 55, jth: 12, jp: 4, jdc: 0, jtx: "SŮL", jtb: 14, jfo: 2 } }
 ];
+PRE.fid = [
+  { n: 451, p: { fxt: 0, fxh: 1, fxn: 3, fxz: 16, fxy: 14, fxg: 0, fxm: 1.6, fxe: 10, fxc: .8, fxk: .25, fxo: 0, fxw: 3, fxb: 1 } },
+  { n: 452, p: { fxt: 0, fxh: 0, fxn: 3, fxz: 14, fxy: 14, fxg: 0, fxm: 1.6, fxe: 8, fxc: 1, fxk: .3, fxo: 2, fxw: 3, fxb: 0 } },
+  { n: 453, p: { fxt: 0, fxh: 1, fxn: 5, fxz: 14, fxy: 14, fxg: 1, fxm: 1.8, fxe: 10, fxc: .8, fxk: .25, fxo: 1, fxw: 3, fxb: 0 } },
+  { n: 454, p: { fxt: 1, fxh: 1, fxn: 12, fxz: 16, fxg: 0, fxm: 1.5, fxe: 8, fxc: .8, fxk: .25, fxo: 0, fxw: 3 } },
+  { n: 455, p: { fxt: 2, fxh: 1, fxn: 4, fxd: 70, fxg: 2, fxm: 1, fxe: 8, fxc: .8, fxk: .25, fxo: 0, fxw: 3 } },
+  { n: 456, p: { fxt: 3, fxh: 1, fxn: 8, fxz: 16, fxg: 0, fxm: 1.5, fxe: 10, fxc: .8, fxk: .25, fxo: 0, fxw: 3, fxp: 2, fxb: 1 } },
+  { n: 457, p: { fxt: 4, fxh: 1, fxn: 3, fxz: 16, fxa: 1, fxg: 0, fxm: 1.5, fxe: 8, fxc: .8, fxk: .25, fxo: 2, fxw: 3 } },
+  { n: 458, p: { fxt: 4, fxh: 1, fxn: 4, fxz: 16, fxa: 0, fxg: 0, fxm: 1.5, fxe: 8, fxc: .8, fxk: .25, fxo: 0, fxw: 3 } }
+];
 PRE.vac = [
   { n: 357, p: { vcat: 0, vtd: 1, vcm: 0, vtm: 35, nzty: 0, nzw: 60, nzh: 8, nzlt: 35, nzlb: 25, nzba: 0, nzsn: 4 } },
   { n: 358, p: { vcat: 0, vtd: 1, vcm: 0, vtm: 35, nzty: 0, nzw: 30, nzh: 9, nzlt: 40, nzlb: 120, nzwl: 1.6, nzba: 0, nzsn: 4 } },
@@ -1996,7 +2615,12 @@ PRE.vac = [
   { n: 361, p: { vcat: 0, vtd: 0, vcm: 0, vtm: 32, nzty: 3, nzw: 60, nzh: 8, nzlt: 40, nzlb: 30, nzba: 45, nzbr: 45, nzlc: 40, nzsn: 4 } },
   { n: 362, p: { vcat: 0, vtd: 1, vcm: 0, vtm: 35, nzty: 4, nzw: 50, nzh: 8, nzlt: 35, nzlb: 20, nzba: 90, nzbr: 25, nzlc: 45, nzsn: 4 } },
   { n: 363, p: { vcat: 0, vtd: 1, vcm: 1, vtm: 35, nzty: 5, nzw: 150, nzh: 10, nzlt: 60, nzlb: 60, nzba: 0, nzsn: 5 } },
-  { n: 364, p: { vcat: 0, vtd: 3, vcm: 0, vtm: 38, nzty: 7, nzw: 70, nzh: 70, nzlt: 40, nzlb: 15, nzba: 0, nzsn: 2, nzbs: .5 } }
+  { n: 364, p: { vcat: 0, vtd: 3, vcm: 0, vtm: 38, nzty: 7, nzw: 70, nzh: 70, nzlt: 40, nzlb: 15, nzba: 0, nzsn: 2, nzbs: .5 } },
+  { n: 387, p: { vcat: 2, vum: 0, vud: 28, vux: 36, vul: 50, vuc: .4, vun: 1.2, nzty: 0, nzw: 30, nzh: 9, nzlt: 40, nzlb: 120, nzwl: 1.6, nzba: 0, nzsn: 4 } },
+  { n: 388, p: { vcat: 2, vum: 0, vud: 28, vux: 36, vul: 50, vuc: .4, vun: 1.2, nzty: 1, nzw: 180, nzh: 14, nzlt: 70, nzlb: 20, nzwl: 1.6, nzba: 0, nzsn: 5 } },
+  { n: 373, p: { vcat: 1, vdw: 1.6, vde: 35, vdx: 10, vdr: .5, nzty: 0, nzw: 30, nzh: 9, nzlt: 40, nzlb: 120, nzwl: 1.6, nzba: 0, nzsn: 4 } },
+  { n: 374, p: { vcat: 1, vdw: 1.6, vde: 35, vdx: 10, vdr: .5, nzty: 1, nzw: 180, nzh: 14, nzlt: 70, nzlb: 20, nzba: 0, nzsn: 5 } },
+  { n: 375, p: { vcat: 1, vdw: 1.6, vde: 35, vdx: 10, vdr: .5, nzty: 2, nzw: 100, nzh: 12, nzlt: 50, nzlb: 20, nzba: 0, nzsn: 5 } }
 ];
 PRE.thm = [
   { n: 296, p: { hys: 0, hyw: 70, hyv: 80, hyz: 30, hya: 20, sdk: 0, hyg: 0 } },
@@ -2011,7 +2635,8 @@ function withP(pp, fn) {
 }
 
 function desc() {
-  if (mode == "vac") return (v.vcat == 0 ? "⌀" + F(v.vtm) : "Dyson") + " → " + F(v.nzw) + " × " + F(v.nzh) + " " + unit;
+  if (mode == "fid") return T(393 + Math.round(v.fxt)) + " · " + (v.fxh == 0 ? T(399) : v.fxh == 1 ? T(400) : v.fxs + "%");
+  if (mode == "vac") return (v.vcat == 0 ? "⌀" + F(v.vtm) : v.vcat == 2 ? "⌀" + F(v.vud) + "–" + F(v.vux) : "Dyson") + " → " + F(v.nzw) + " × " + F(v.nzh) + " " + unit;
   if (mode == "thm") return "⌀" + F(v.yod) + " → ⌀" + F(v.ydd) + " " + unit;
   if (mode == "jar") return F(v.jd) + " × " + F(v.jh) + " " + unit + " · P " + F(v.jp);
   if (mode == "stk") return F(v.qw) + " × " + F(v.qd) + " × " + F(v.qh) + " " + unit;
@@ -2080,7 +2705,7 @@ function showPre() {
 
 function setMode(m, tg) {
   if (tg && mode == m) preOn = !preOn; else preOn = true;
-  mode = m;
+  mode = m; anOn = false; anT = 0;
   lbl(); ui(); update(1); showPre();
 }
 
@@ -2094,6 +2719,8 @@ $("tstk").onclick = function() { setMode("stk", 1); };
 $("tjar").onclick = function() { setMode("jar", 1); };
 $("tthm").onclick = function() { setMode("thm", 1); };
 $("tvac").onclick = function() { setMode("vac", 1); };
+$("tfid").onclick = function() { setMode("fid", 1); };
+$("bAni").onclick = function() { anOn = !anOn; if (!anOn) { anT = 0; applyAnim(); draw(); } else { anLast = performance.now(); requestAnimationFrame(anTick); } lbl(); };
 $("bEdge").onclick = function() { showEdges = !showEdges; lbl(); update(); };
 $("bDim").onclick = function() { showDims = !showDims; lbl(); draw(); };
 $("vtools").addEventListener("pointerdown", function(e) { e.stopPropagation(); });
@@ -2152,17 +2779,80 @@ function stl() {
   return buf;
 }
 
-async function save(n, e, d) {
-  var a = document.createElement("a");
-  a.href = URL.createObjectURL(d instanceof Blob ? d : new Blob([d]));
-  a.download = n + "." + e;
-  document.body.appendChild(a);
-  a.click();
-  a.remove();
+var DLT = {
+  cs: ["Soubor připraven: ", "Pokud se stahování nespustilo:", "Stáhnout znovu", "Otevřít v novém okně", "Sdílet / uložit", "Stránka běží ve vloženém okně, které může stahování blokovat. Otevři ji ve vlastní záložce nebo v běžném prohlížeči (Chrome, Safari, Firefox).", "Skicu se nepodařilo vytvořit."],
+  en: ["File ready: ", "If the download did not start:", "Download again", "Open in new window", "Share / save", "The page is running inside an embedded window that may block downloads. Open it in its own browser tab or in a regular browser (Chrome, Safari, Firefox).", "The sketch could not be created."],
+  de: ["Datei bereit: ", "Falls der Download nicht gestartet ist:", "Erneut herunterladen", "In neuem Fenster öffnen", "Teilen / speichern", "Die Seite läuft in einem eingebetteten Fenster, das Downloads blockieren kann. Öffne sie in einem eigenen Browser-Tab oder in einem normalen Browser (Chrome, Safari, Firefox).", "Die Skizze konnte nicht erstellt werden."],
+  es: ["Archivo listo: ", "Si la descarga no se inició:", "Descargar de nuevo", "Abrir en una ventana nueva", "Compartir / guardar", "La página se ejecuta en una ventana incrustada que puede bloquear las descargas. Ábrela en su propia pestaña o en un navegador normal (Chrome, Safari, Firefox).", "No se pudo crear el boceto."],
+  fr: ["Fichier prêt : ", "Si le téléchargement n’a pas démarré :", "Télécharger à nouveau", "Ouvrir dans une nouvelle fenêtre", "Partager / enregistrer", "La page s’exécute dans une fenêtre intégrée qui peut bloquer les téléchargements. Ouvrez-la dans son propre onglet ou dans un navigateur classique (Chrome, Safari, Firefox).", "L’esquisse n’a pas pu être créée."]
+};
+function dt(i) { return (DLT[lang] || DLT.en)[i]; }
+var dlUrl = null;
+
+function embedded() { try { return window.self !== window.top; } catch (x) { return true; } }
+
+function showDl(name, blob, url) {
+  var box = $("dlmsg"), row = document.createElement("div"), a, b;
+  box.innerHTML = ""; box.hidden = false;
+  var t = document.createElement("div");
+  t.textContent = dt(0) + name + " (" + Math.max(1, Math.round(blob.size / 1024)) + " kB). " + dt(1);
+  box.appendChild(t);
+  row.className = "dlrow";
+  a = document.createElement("a"); a.href = url; a.download = name; a.textContent = dt(2); row.appendChild(a);
+  b = document.createElement("a"); b.href = url; b.target = "_blank"; b.rel = "noopener"; b.textContent = dt(3); row.appendChild(b);
+  try {
+    var f = new File([blob], name, { type: blob.type });
+    if (navigator.share && navigator.canShare && navigator.canShare({ files: [f] })) {
+      var sb = document.createElement("button"); sb.type = "button"; sb.className = "lnk"; sb.textContent = dt(4);
+      sb.onclick = function() { navigator.share({ files: [f], title: name }).catch(function() {}); };
+      row.appendChild(sb);
+    }
+  } catch (x) {}
+  box.appendChild(row);
+  if (embedded()) { var nt = document.createElement("div"); nt.className = "dlnote"; nt.textContent = dt(5); box.appendChild(nt); }
 }
 
-$("bStl").onclick = function() { save(mode, "stl", stl()); };
-$("bPng").onclick = function() { draw(); R.domElement.toBlob(function(b) { save("skica-" + mode, "png", b); }); };
+function save(n, e, d) {
+  var name = n + "." + e, blob = d instanceof Blob ? d : new Blob([d], { type: e == "stl" ? "model/stl" : "application/octet-stream" });
+  if (dlUrl) { var old = dlUrl; setTimeout(function() { URL.revokeObjectURL(old); }, 600000); }
+  dlUrl = URL.createObjectURL(blob);
+  var a = document.createElement("a");
+  a.href = dlUrl; a.download = name; a.style.display = "none";
+  document.body.appendChild(a);
+  try { a.click(); } catch (x) {}
+  setTimeout(function() { a.remove(); }, 1500);
+  showDl(name, blob, dlUrl);
+}
+
+function sketchBlob(cb) {
+  draw();
+  var c = document.createElement("canvas"), w = R.domElement.width, h = R.domElement.height, x = c.getContext("2d");
+  c.width = w; c.height = h;
+  x.fillStyle = css("--scene") || "#ffffff"; x.fillRect(0, 0, w, h);
+  x.drawImage(R.domElement, 0, 0);
+  if (showDims && dimC.width) x.drawImage(dimC, 0, 0, w, h);
+  if (c.toBlob) c.toBlob(function(b) { cb(b || dataBlob(c)); }, "image/png");
+  else cb(dataBlob(c));
+}
+function dataBlob(c) {
+  try {
+    var u = c.toDataURL("image/png").split(",")[1], bin = atob(u), arr = new Uint8Array(bin.length), i;
+    for (i = 0; i < bin.length; i++) arr[i] = bin.charCodeAt(i);
+    return new Blob([arr], { type: "image/png" });
+  } catch (x) { return null; }
+}
+
+$("bStl").onclick = function() {
+  var buf;
+  try { buf = stl(); } catch (x) { console.error(x); return; }
+  save(mode, "stl", buf);
+};
+$("bPng").onclick = function() {
+  sketchBlob(function(b) {
+    if (!b) { var bx_ = $("dlmsg"); bx_.hidden = false; bx_.textContent = dt(6); return; }
+    save("skica-" + mode, "png", new Blob([b], { type: "image/png" }));
+  });
+};
 
 lbl();
 setMode("box");
