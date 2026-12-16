@@ -4,444 +4,262 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>ShapeMy3D – Online 3D Model Generator</title>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@600;700;800&family=IBM+Plex+Sans:wght@400;500;600&family=Anton&family=Fredoka:wght@700&family=Oswald:wght@700&family=Playfair+Display:wght@700&family=Righteous&family=Roboto+Slab:wght@700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Unbounded:wght@600;700&family=DM+Sans:wght@400;500;700&family=Space+Mono:wght@400;700&family=Anton&family=Fredoka:wght@700&family=Oswald:wght@700&family=Playfair+Display:wght@700&family=Righteous&family=Roboto+Slab:wght@700&display=swap">
 <style>
 :root {
-  --bg: #f4f7fb;
+  /* ultrafialová + limetka: tiskové struny, tvrdé stíny, tlusté okraje */
+  --bg: #eef1f5;
   --panel: #ffffff;
-  --panel-sub: #f8fafc;
-  --ink: #0f172a;
-  --mute: #64748b;
-  --line: #e2e8f0;
-  --acc: #0284c7;
-  --acc-hover: #0369a1;
-  --acc-light: #e0f2fe;
+  --panel-sub: #f6f8fb;
+  --ink: #0f1b2d;
+  --mute: #566580;
+  --line: #d5dce6;
+  --edge: #0f1b2d;
+  --acc: #1f4e8c;
+  --acc-hover: #173d70;
+  --acc-light: #dde7f4;
   --accink: #ffffff;
-  --box: #38bdf8;
-  --lid: #f97316;
-  --scene: #f1f5f9;
-  --grid: #cbd5e1;
-  --ins: #10b981;
+  --sun: #d9b45a;
+  --pop: #c2703d;
+  --hero: #14284b;
+  --hl: #d3dff0;
+  --box: #1f4e8c;
+  --lid: #c2703d;
+  --ins: #3e8e7e;
+  --scene: #f6f8fb;
+  --grid: #c9d3e0;
+  --topbar: #0f1b2d;
+  --warn: #b3261e;
   box-sizing: border-box;
   padding-top: env(safe-area-inset-top, 0px);
   padding-bottom: env(safe-area-inset-bottom, 0px);
 }
-
 @media (prefers-color-scheme: dark) {
   :root:not([data-theme="light"]) {
     color-scheme: dark;
-    --bg: #0f172a;
-    --panel: #1e293b;
-    --panel-sub: #0f172a;
-    --ink: #f8fafc;
-    --mute: #94a3b8;
-    --line: #334155;
-    --acc: #38bdf8;
-    --acc-hover: #7dd3fc;
-    --acc-light: #0c4a6e;
-    --accink: #0f172a;
-    --box: #38bdf8;
-    --lid: #fb923c;
-    --scene: #020617;
-    --grid: #334155;
-    --ins: #34d399;
+    --bg: #0c1424; --panel: #131d33; --panel-sub: #1a2640; --ink: #e8eef9; --mute: #93a3bf;
+    --line: #243452; --edge: #8fa8d0; --acc: #7fb0f0; --acc-hover: #a6c7f5; --acc-light: #1d2d4d;
+    --accink: #0c1424; --hero: #1b3a6b; --hl: #264676; --box: #7fb0f0; --lid: #e09560; --ins: #6cc4b0;
+    --scene: #0f192c; --grid: #22324f; --topbar: #070d18; --warn: #ff8a8a;
   }
 }
-
 :root[data-theme="dark"] {
   color-scheme: dark;
-  --bg: #0f172a;
-  --panel: #1e293b;
-  --panel-sub: #0f172a;
-  --ink: #f8fafc;
-  --mute: #94a3b8;
-  --line: #334155;
-  --acc: #38bdf8;
-  --acc-hover: #7dd3fc;
-  --acc-light: #0c4a6e;
-  --accink: #0f172a;
-  --box: #38bdf8;
-  --lid: #fb923c;
-  --scene: #020617;
-  --grid: #334155;
-  --ins: #34d399;
+  --bg: #0c1424; --panel: #131d33; --panel-sub: #1a2640; --ink: #e8eef9; --mute: #93a3bf;
+    --line: #243452; --edge: #8fa8d0; --acc: #7fb0f0; --acc-hover: #a6c7f5; --acc-light: #1d2d4d;
+    --accink: #0c1424; --hero: #1b3a6b; --hl: #264676; --box: #7fb0f0; --lid: #e09560; --ins: #6cc4b0;
+    --scene: #0f192c; --grid: #22324f; --topbar: #070d18; --warn: #ff8a8a;
 }
 
 * { box-sizing: border-box; }
+html { scroll-padding-top: env(safe-area-inset-top, 0px); }
 body {
   margin: 0;
-  background: var(--bg);
+  background-color: var(--bg);
+  background-image: linear-gradient(var(--line) 1px, transparent 1px), linear-gradient(90deg, var(--line) 1px, transparent 1px);
+  background-size: 32px 32px;
   color: var(--ink);
-  font: 400 15px/1.5 "IBM Plex Sans", system-ui, sans-serif;
+  font: 400 15px/1.55 "DM Sans", system-ui, sans-serif;
 }
+[hidden] { display: none !important; }
 
-/* Banner */
+/* ---------- pruh nad hlavičkou ---------- */
 .top-bar {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  align-items: center;
-  padding: 10px 24px;
-  background: linear-gradient(135deg, #0284c7, #2563eb);
-  color: #ffffff;
-  font-size: 13.5px;
-  font-weight: 500;
+  display: flex; flex-wrap: wrap; gap: 8px 12px; align-items: center; justify-content: center;
+  padding: 9px 24px; background: var(--topbar); color: #e8eef9; font-size: 13.5px; font-weight: 500;
+  border-bottom: 3px solid var(--sun);
 }
 .top-bar a {
-  color: #ffffff;
-  font-weight: 700;
-  text-decoration: none;
-  background: rgba(255,255,255,0.15);
-  padding: 3px 10px;
-  border-radius: 20px;
-  transition: background 0.2s;
+  color: #0f1b2d; background: var(--sun); font-weight: 700; text-decoration: none;
+  padding: 3px 12px; border-radius: 6px; transition: background .15s, transform .15s;
 }
-.top-bar a:hover { background: rgba(255,255,255,0.3); }
+.top-bar a:hover { background: var(--pop); color: #fff; transform: translateY(-1px); }
 
-/* Hlavička */
+/* ---------- hlavička ---------- */
 header {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 12px 20px;
-  align-items: center;
-  padding: 18px 24px 10px;
-  background: var(--panel);
-  border-bottom: 1px solid var(--line);
+  display: flex; flex-wrap: wrap; gap: 12px 20px; align-items: center;
+  padding: 16px 24px; background: var(--panel); border-bottom: 3px solid var(--edge);
 }
-.brand {
-  display: flex;
-  align-items: center;
-  gap: 10px;
-}
+.brand { display: flex; align-items: center; gap: 14px; }
 .logo-icon {
-  width: 32px;
-  height: 32px;
-  background: var(--acc);
-  border-radius: 8px;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  color: var(--accink);
-  font-weight: 800;
-  font-family: "Bricolage Grotesque";
-  font-size: 18px;
+  width: 50px; height: 50px; display: grid; place-items: center;
+  background: var(--acc); color: var(--accink); border: 3px solid var(--edge); border-radius: 14px 14px 14px 4px;
+  box-shadow: 4px 4px 0 var(--edge); transform: rotate(-5deg);
+  font: 700 20px "Unbounded", sans-serif;
 }
 h1 {
-  font: 800 24px/1.1 "Bricolage Grotesque", system-ui, sans-serif;
-  margin: 0;
-  letter-spacing: -0.5px;
-  color: var(--ink);
-}
-#sub {
-  flex: 1 1 100%;
-  margin: 0;
-  color: var(--mute);
-  font-size: 14px;
+  margin: 0; font: 700 clamp(24px, 3.4vw, 34px)/1.1 "Unbounded", system-ui, sans-serif; letter-spacing: -1px;
+  background: linear-gradient(transparent 64%, var(--hl) 64% 90%, transparent 90%); padding: 0 6px;
 }
 .sp { flex: 1; }
-.header-controls {
-  display: flex;
-  align-items: center;
-  gap: 12px;
-}
+.header-controls { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+header label { color: var(--mute); font-size: 13px; font-weight: 600; }
+
+/* ---------- formulářové prvky ---------- */
 select, input[type=text], input[type=number] {
-  padding: 6px 10px;
-  background: var(--panel-sub);
-  color: var(--ink);
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  font: inherit;
-  font-size: 14px;
+  padding: 7px 10px; background: var(--panel-sub); color: var(--ink);
+  border: 2px solid var(--edge); border-radius: 10px; font: 500 14px "DM Sans", system-ui, sans-serif;
 }
-header label { color: var(--mute); font-size: 13px; font-weight: 500; }
+select {
+  appearance: none; -webkit-appearance: none; padding-right: 30px; cursor: pointer;
+  background-image: linear-gradient(45deg, transparent 50%, var(--ink) 50%), linear-gradient(135deg, var(--ink) 50%, transparent 50%);
+  background-position: calc(100% - 17px) 55%, calc(100% - 12px) 55%; background-size: 5px 5px; background-repeat: no-repeat;
+}
+input[type=range] { accent-color: var(--acc); height: 26px; }
+input[type=checkbox] { accent-color: var(--acc); width: 18px; height: 18px; vertical-align: -3px; }
+input[type=color] { width: 36px; height: 30px; padding: 0; border: 2px solid var(--edge); border-radius: 8px; background: none; cursor: pointer; }
 
-/* Záložky generátorů */
-.tabs-wrapper {
-  padding: 16px 24px 0;
+/* ---------- tlačítka ---------- */
+button {
+  font: 700 14.5px "DM Sans", system-ui, sans-serif; padding: 10px 18px; border-radius: 12px;
+  border: 2px solid var(--edge); background: var(--acc); color: var(--accink); cursor: pointer;
+  box-shadow: 3px 3px 0 var(--edge); transition: transform .12s, box-shadow .12s, background .12s;
+  display: flex; align-items: center; justify-content: center; gap: 8px;
 }
-.tabs {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px;
-  border-bottom: 2px solid var(--line);
-  padding-bottom: 2px;
-}
-.tabs button {
-  background: transparent;
-  color: var(--mute);
-  border: none;
-  padding: 10px 18px;
-  font-size: 15px;
-  font-weight: 600;
-  border-radius: 8px 8px 0 0;
-  cursor: pointer;
-  transition: all 0.2s;
-  position: relative;
-}
-.tabs button:hover {
-  color: var(--ink);
-  background: var(--acc-light);
-}
-.tabs button.on {
-  color: var(--acc);
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-bottom: 2px solid var(--panel);
-  margin-bottom: -3px;
-  box-shadow: 0 -2px 10px rgba(0,0,0,0.03);
-}
+button:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--edge); background: var(--acc-hover); }
+button:active { transform: translate(3px, 3px); box-shadow: 0 0 0 var(--edge); }
+button.alt { background: var(--panel); color: var(--ink); }
+button.alt:hover { background: var(--acc-light); }
+button:focus-visible, input:focus-visible, select:focus-visible, a:focus-visible { outline: 3px solid var(--pop); outline-offset: 2px; }
+#th { width: 44px; height: 44px; padding: 0; border-radius: 50%; font-size: 20px; }
 
-/* Přednastavené modely */
-#presec {
-  padding: 16px 24px 0;
+/* ---------- hero banner ---------- */
+.hero {
+  position: relative; overflow: hidden; margin: 24px 24px 0; padding: 30px 34px; min-height: 150px;
+  background: var(--hero); color: #fff; border: 3px solid var(--edge); border-radius: 26px 26px 26px 6px;
+  box-shadow: 8px 8px 0 var(--edge); display: flex; align-items: center;
 }
+#sub { position: relative; z-index: 2; margin: 0; max-width: 24ch; font: 700 clamp(22px, 3.6vw, 40px)/1.15 "Unbounded", system-ui, sans-serif; letter-spacing: -.5px; color: #fff; }
+.hero i { position: absolute; display: block; border: 3px solid var(--edge); }
+.hero .s1 { right: 90px; top: -30px; width: 130px; height: 130px; border-radius: 50%; background: var(--sun); }
+.hero .s2 { right: 220px; bottom: -40px; width: 110px; height: 110px; background: var(--pop); transform: rotate(18deg); border-radius: 14px; }
+
+/* ---------- záložky ---------- */
+.tabs-wrapper { padding: 28px 24px 0; }
+.tabs { display: flex; flex-wrap: wrap; gap: 10px; padding-bottom: 6px; }
+.tabs button { background: var(--panel); color: var(--ink); border-radius: 999px; padding: 9px 18px; font-size: 14.5px; }
+.tabs button:hover { background: var(--acc-light); }
+.tabs button.on, .tabs button.on:hover { background: var(--sun); color: #0f1b2d; transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--edge); }
+
+/* ---------- přednastavené modely ---------- */
+#presec { padding: 26px 24px 0; }
 #preh {
-  font: 700 16px/1.2 "Bricolage Grotesque", system-ui, sans-serif;
-  margin: 0 0 12px;
-  color: var(--ink);
+  display: inline-block; margin: 0 0 18px; padding: 6px 16px; border-radius: 10px;
+  background: var(--edge); color: var(--bg); font: 700 15px "Unbounded", system-ui, sans-serif; transform: rotate(-1deg);
 }
-.pre {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
-  gap: 14px;
-}
+.pre { display: grid; grid-template-columns: repeat(auto-fill, minmax(210px, 1fr)); gap: 20px; }
 .card {
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 10px;
-  overflow: hidden;
-  display: flex;
-  flex-direction: column;
-  transition: transform 0.2s, box-shadow 0.2s;
+  background: var(--panel); border: 3px solid var(--edge); border-radius: 18px; overflow: hidden;
+  display: flex; flex-direction: column; box-shadow: 5px 5px 0 var(--edge); transition: transform .15s, box-shadow .15s;
 }
-.card:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0,0,0,0.06);
+.card:hover { transform: translate(-2px, -2px); box-shadow: 8px 8px 0 var(--acc); }
+.card img { width: 100%; aspect-ratio: 4/3; object-fit: cover; background: var(--scene); display: block; border-bottom: 3px solid var(--edge); }
+.card div { padding: 12px 14px 6px; font-size: 12.5px; color: var(--mute); flex: 1; }
+.card b { display: block; color: var(--ink); font: 700 14px/1.25 "Unbounded", system-ui, sans-serif; margin-bottom: 4px; }
+.card .cb { display: flex; gap: 8px; padding: 6px 14px 14px; flex: 0; }
+.card button { padding: 7px 10px; font-size: 12.5px; flex: 1; border-radius: 9px; box-shadow: 2px 2px 0 var(--edge); }
+
+/* ---------- reklamní místa ---------- */
+.ad {
+  position: relative; display: flex; align-items: center; justify-content: center; text-align: center; overflow: hidden;
+  border: 3px dashed var(--edge); border-radius: 18px; color: var(--ink);
+  background: repeating-linear-gradient(135deg, transparent 0 14px, var(--line) 14px 16px), var(--panel);
 }
-.card img {
-  width: 100%;
-  aspect-ratio: 4/3;
-  object-fit: cover;
-  background: var(--scene);
-  display: block;
+.ad-tag {
+  position: absolute; top: 0; left: 0; padding: 2px 12px 3px; background: var(--edge); color: var(--bg);
+  font: 700 11px "DM Sans", sans-serif; border-bottom-right-radius: 12px;
 }
-.card div {
-  padding: 10px 12px 6px;
-  font-size: 12.5px;
-  color: var(--mute);
-  flex: 1;
+.ad-body { display: flex; flex-direction: column; align-items: center; gap: 6px; padding: 24px 16px 14px; }
+.ad-body b { font: 700 15px/1.2 "Unbounded", system-ui, sans-serif; }
+.ad-size { display: inline-block; padding: 1px 10px; border-radius: 999px; background: var(--sun); color: #0f1b2d; border: 2px solid var(--edge); font: 700 12px "Space Mono", monospace; }
+.ad-cta {
+  display: inline-block; margin-top: 2px; padding: 6px 16px; border-radius: 10px; background: var(--acc); color: var(--accink);
+  border: 2px solid var(--edge); box-shadow: 3px 3px 0 var(--edge); font-weight: 700; font-size: 13.5px; text-decoration: none; transition: transform .12s, box-shadow .12s;
 }
-.card b {
-  display: block;
-  color: var(--ink);
-  font-size: 14.5px;
-  margin-bottom: 2px;
-}
-.card .cb {
-  display: flex;
-  gap: 6px;
-  padding: 6px 12px 12px;
-  flex: 0;
-}
-.card button {
-  padding: 7px 10px;
-  font-size: 12.5px;
-  flex: 1;
-  border-radius: 6px;
+.ad-cta:hover { transform: translate(-1px, -1px); box-shadow: 4px 4px 0 var(--edge); }
+.ad img, .ad iframe { max-width: 100%; display: block; }
+.ad-leader { width: calc(100% - 48px); max-width: 970px; min-height: 100px; margin: 22px auto 0; }
+.ad-wide { width: calc(100% - 48px); max-width: 970px; min-height: 100px; margin: 28px auto 0; }
+
+/* ---------- hlavní rozložení ---------- */
+main { display: grid; grid-template-columns: minmax(0, 1fr); gap: 26px; padding: 28px 24px 44px; align-items: start; }
+@media (min-width: 900px) {
+  main { grid-template-columns: minmax(0, 1fr) 380px; }
 }
 
-/* Hlavní rozložení */
-main {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 20px;
-  padding: 20px 24px 32px;
-}
-
-/* 3D Náhled */
+/* 3D náhled */
 #view {
-  flex: 3 1 460px;
-  min-height: 400px;
-  height: min(70vh, 640px);
-  background: var(--scene);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  position: sticky;
-  top: calc(env(safe-area-inset-top, 0px) + 12px);
-  align-self: flex-start;
-  z-index: 5;
-  touch-action: none;
-  cursor: grab;
-  overflow: hidden;
-  box-shadow: inset 0 0 20px rgba(0,0,0,0.03);
+  position: sticky; top: calc(env(safe-area-inset-top, 0px) + 14px); z-index: 5;
+  height: min(72vh, 660px); min-height: 400px; background: var(--scene);
+  border: 3px solid var(--edge); border-radius: 24px; box-shadow: 8px 8px 0 var(--edge);
+  touch-action: none; cursor: grab; overflow: hidden;
 }
 #view:active { cursor: grabbing; }
 #view canvas { display: block; width: 100%; height: 100%; }
-
-@media (max-width: 900px) {
-  #view {
-    flex: 1 1 100%;
-    height: 45vh;
-    min-height: 280px;
-    position: relative;
-    top: 0;
-  }
-}
-
+@media (max-width: 899px) { #view { position: relative; top: 0; height: 46vh; min-height: 300px; } }
 #hint {
-  position: absolute;
-  left: 12px;
-  bottom: 12px;
-  font-size: 12px;
-  color: var(--mute);
-  background: rgba(255,255,255,0.7);
-  padding: 4px 10px;
-  border-radius: 20px;
-  backdrop-filter: blur(4px);
-  pointer-events: none;
-  border: 1px solid rgba(0,0,0,0.05);
+  position: absolute; left: 14px; bottom: 14px; padding: 4px 12px; border: 2px solid var(--edge); border-radius: 8px;
+  background: var(--sun); color: #0f1b2d; font: 700 12px "DM Sans", sans-serif; transform: rotate(-1.5deg); pointer-events: none;
 }
+#dim { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+#vtools { position: absolute; top: 12px; left: 12px; display: flex; gap: 8px; z-index: 2; }
+#vtools button { padding: 4px 12px; font-size: 13px; border-radius: 9px; box-shadow: 2px 2px 0 var(--edge); }
+#vtools button.on, .laytb button.on { background: var(--sun); color: #0f1b2d; }
 
-/* Ovládací panel */
-aside {
-  flex: 1 1 340px;
-  max-width: 100%;
-  background: var(--panel);
-  border: 1px solid var(--line);
-  border-radius: 12px;
-  padding: 20px;
-  box-shadow: 0 4px 12px rgba(0,0,0,0.02);
-}
-
+/* ovládací panel */
+.panel { background: var(--panel); border: 3px solid var(--edge); border-radius: 24px 24px 24px 6px; padding: 22px; box-shadow: 8px 8px 0 var(--edge); min-width: 0; }
 .section-title {
-  font: 700 16px/1.2 "Bricolage Grotesque", system-ui, sans-serif;
-  margin: 0 0 14px;
-  padding-bottom: 8px;
-  border-bottom: 1px solid var(--line);
-  color: var(--ink);
+  display: flex; align-items: center; gap: 10px; margin: 0 0 18px; padding-bottom: 12px; border-bottom: 3px solid var(--edge);
+  font: 700 19px/1.2 "Unbounded", system-ui, sans-serif;
 }
-
-.row {
-  display: grid;
-  grid-template-columns: 1fr 78px;
-  gap: 4px 12px;
-  align-items: center;
-  margin-bottom: 12px;
-}
-.row label {
-  grid-column: 1/3;
-  font-weight: 500;
-  font-size: 13.5px;
-  color: var(--ink);
-}
-.row select, .row input[type=text] {
-  grid-column: 1/3;
-  width: 100%;
-}
-.row input[type=range] {
-  width: 100%;
-  accent-color: var(--acc);
-}
-
-.crow {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 8px 16px;
-  align-items: center;
-  margin: 16px 0 12px;
-  padding-top: 12px;
-  border-top: 1px dashed var(--line);
-}
-.crow > label {
-  font-weight: 600;
-  font-size: 13.5px;
-  flex: 1 1 100%;
-}
-.crow .col {
-  display: flex;
-  gap: 6px;
-  align-items: center;
-  font-size: 13px;
-  font-weight: 400;
-}
-input[type=color] {
-  width: 32px;
-  height: 28px;
-  padding: 0;
-  border: 1px solid var(--line);
-  border-radius: 6px;
-  background: none;
-  cursor: pointer;
-}
-
+.section-title::before { content: ""; flex: none; width: 16px; height: 16px; background: var(--pop); border: 3px solid var(--edge); border-radius: 50%; }
+.row { display: grid; grid-template-columns: 1fr 82px; gap: 4px 12px; align-items: center; margin-bottom: 14px; }
+.row label { grid-column: 1/3; font-weight: 700; font-size: 13.5px; }
+.row select, .row input[type=text] { grid-column: 1/3; width: 100%; }
+.row input[type=range] { width: 100%; }
+.crow { display: flex; flex-wrap: wrap; gap: 8px 16px; align-items: center; margin: 18px 0 12px; padding-top: 14px; border-top: 3px dotted var(--edge); }
+.crow > label { font-weight: 700; font-size: 13.5px; flex: 1 1 100%; }
+.crow .col { display: flex; gap: 6px; align-items: center; font-size: 13px; font-weight: 500; }
 .info {
-  margin: 14px 0 16px;
-  padding: 10px 12px;
-  background: var(--panel-sub);
-  border: 1px solid var(--line);
-  border-radius: 8px;
-  color: var(--mute);
-  font-size: 13px;
-  line-height: 1.4;
+  margin: 16px 0; padding: 12px 14px; background: var(--panel-sub); border: 2px dashed var(--edge); border-radius: 14px;
+  color: var(--mute); font: 400 13px/1.5 "Space Mono", monospace;
 }
-.warn { color: #dc2626; font-weight: 500; }
+.warn { color: var(--warn); font-weight: 700; }
 .notice {
-  margin: 10px 0;
-  padding: 10px;
-  background: #fef3c7;
-  border: 1px solid #fde68a;
-  border-radius: 8px;
-  color: #92400e;
-  font-size: 12.5px;
-  line-height: 1.45;
+  margin: 12px 0; padding: 12px 14px; background: var(--sun); color: #0f1b2d; border: 2px solid var(--edge); border-radius: 14px;
+  box-shadow: 3px 3px 0 var(--edge); font-size: 13px; font-weight: 500; line-height: 1.45;
 }
+.btns { display: grid; gap: 12px; margin-top: 18px; }
+#bStl { padding: 14px 18px; font-size: 16px; box-shadow: 4px 4px 0 var(--edge); }
+.laywrap { margin-bottom: 16px; }
+.laytb { display: flex; gap: 8px; margin-bottom: 8px; }
+.laytb button { padding: 4px 12px; font-size: 13px; }
+#dlmsg { margin: 14px 0 0; font-size: 13px; }
+#dlmsg .dlrow { display: flex; flex-wrap: wrap; gap: 6px 14px; margin-top: 6px; }
+#dlmsg a, #dlmsg button.lnk { color: var(--acc); font: 700 13px "DM Sans", system-ui, sans-serif; text-decoration: underline; background: none; border: 0; padding: 0; box-shadow: none; cursor: pointer; display: inline; }
+#dlmsg .dlnote { margin-top: 6px; color: var(--mute); }
 
-.btns { display: grid; gap: 10px; margin-top: 16px; }
-button {
-  font: 600 14.5px "IBM Plex Sans", system-ui, sans-serif;
-  padding: 10px 16px;
-  border-radius: 8px;
-  border: 1px solid var(--acc);
-  background: var(--acc);
-  color: var(--accink);
-  cursor: pointer;
-  transition: all 0.15s ease;
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  gap: 8px;
+/* ---------- patička ---------- */
+footer { margin-top: 20px; background: var(--topbar); color: #e8eef9; border-top: 3px solid var(--sun); padding: 40px 24px 28px; }
+.foot-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 32px; max-width: 1100px; margin: 0 auto; }
+.foot-brand { display: flex; align-items: center; gap: 14px; font: 700 22px "Unbounded", sans-serif; }
+.foot-brand .logo-icon { box-shadow: 4px 4px 0 var(--sun); }
+footer h3 { margin: 0 0 12px; font: 700 15px "Unbounded", sans-serif; color: var(--sun); }
+footer p { margin: 0 0 10px; color: #c9d3e0; max-width: 42ch; }
+.foot-links { display: flex; flex-wrap: wrap; gap: 8px; }
+.foot-links a { color: #e8eef9; border: 2px solid #e8eef9; border-radius: 10px; padding: 4px 12px; text-decoration: none; font-weight: 700; font-size: 13.5px; transition: background .15s, color .15s; }
+.foot-links a:hover { background: var(--sun); color: #0f1b2d; border-color: var(--sun); }
+.ad-foot { max-width: 728px; min-height: 90px; margin: 34px auto 0; width: 100%; border-color: #e8eef9; }
+.foot-copy { max-width: 1100px; margin: 26px auto 0; padding-top: 16px; border-top: 2px solid #243452; color: #93a3bf; font-size: 13px; }
+
+@media (max-width: 600px) {
+  .hero { padding: 22px; margin: 18px 14px 0; } .hero .s2,   header, .tabs-wrapper, #presec, main { padding-left: 14px; padding-right: 14px; }
+  .ad-leader, .ad-wide { width: calc(100% - 28px); }
 }
-button:hover {
-  background: var(--acc-hover);
-  border-color: var(--acc-hover);
-}
-button.alt {
-  background: transparent;
-  color: var(--ink);
-  border-color: var(--line);
-}
-button.alt:hover {
-  background: var(--panel-sub);
-  border-color: var(--mute);
-}
-button:focus-visible, input:focus-visible, select:focus-visible {
-  outline: 3px solid var(--acc);
-  outline-offset: 2px;
-}
-[hidden]{display:none!important}
-#dlmsg{margin:12px 0 0;font-size:13px}
-#dlmsg .dlrow{display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:6px}
-#dlmsg a,#dlmsg button.lnk{color:var(--acc);font:600 13px "IBM Plex Sans",system-ui,sans-serif;text-decoration:underline;background:none;border:0;padding:0;cursor:pointer;display:inline}
-#dlmsg .dlnote{margin-top:6px;color:#b45309}
-#dim{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-#vtools{position:absolute;top:10px;left:10px;display:flex;gap:6px;z-index:2}
-#vtools button{padding:4px 10px;font-size:13px}
-#vtools button.on,.laytb button.on{background:var(--acc);color:#fff}
-.laywrap{margin-bottom:14px}.laytb{display:flex;gap:6px;margin-bottom:6px}.laytb button{padding:4px 10px;font-size:13px}
+@media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
 </style>
 </head>
 <body>
-
 <div class="top-bar">
   <span>Created by <strong>FLUX_designer</strong>. Do you like this tool? Support me:</span>
   <a href="https://makerworld.com/cs/@Flux_Designer" target="_blank" rel="noopener">MakerWorld</a>
@@ -472,8 +290,23 @@ button:focus-visible, input:focus-visible, select:focus-visible {
     </select>
     <button id="th" class="alt" aria-label="Téma">◐</button>
   </div>
-  <p id="sub"></p>
 </header>
+
+<!-- REKLAMA 1: leaderboard pod hlavičkou (970 × 90).
+     Pro vložení reklamy nahraď obsah <div class="ad-body"> svým kódem (skript, <a><img>, iframe). -->
+<div class="ad ad-leader" data-slot="leaderboard">
+  <span class="ad-tag" data-i="tag"></span>
+  <div class="ad-body">
+    <b data-i="title"></b>
+    <span class="ad-size">970 × 90</span>
+    <a class="ad-cta" href="mailto:reklama@example.com?subject=ShapeMy3D%20ad%20-%20leaderboard%20970x90" data-i="cta"></a>
+  </div>
+</div>
+
+<section class="hero">
+  <p id="sub"></p>
+  <i class="s1" aria-hidden="true"></i><i class="s2" aria-hidden="true"></i>
+</section>
 
 <div class="tabs-wrapper">
   <div class="tabs">
@@ -496,9 +329,19 @@ button:focus-visible, input:focus-visible, select:focus-visible {
   <div id="pre" class="pre"></div>
 </section>
 
+<!-- REKLAMA 2: široký banner mezi předvolbami a editorem (970 × 90, na mobilu 320 × 100) -->
+<div class="ad ad-wide" data-slot="wide">
+  <span class="ad-tag" data-i="tag"></span>
+  <div class="ad-body">
+    <b data-i="title"></b>
+    <span class="ad-size">970 × 90</span>
+    <a class="ad-cta" href="mailto:reklama@example.com?subject=ShapeMy3D%20ad%20-%20wide%20970x90" data-i="cta"></a>
+  </div>
+</div>
+
 <main>
   <div id="view"><canvas id="dim"></canvas><div id="vtools"><button id="bEdge" class="alt"></button><button id="bDim" class="alt"></button><button id="bAni" class="alt" hidden></button></div><span id="hint"></span></div>
-  <aside>
+  <aside class="panel">
     <div class="section-title" id="secTitle"></div>
     <div id="ctl"></div>
     <div id="noticeArea"></div>
@@ -509,17 +352,52 @@ button:focus-visible, input:focus-visible, select:focus-visible {
     </div>
     <div class="info" id="dlmsg" hidden role="status" aria-live="polite"></div>
   </aside>
+
 </main>
+
+<footer>
+  <div class="foot-grid">
+    <div>
+      <div class="foot-brand"><div class="logo-icon">3D</div>ShapeMy3D</div>
+    </div>
+    <div>
+      <h3 data-i="follow"></h3>
+      <div class="foot-links">
+        <a href="https://makerworld.com/cs/@Flux_Designer" target="_blank" rel="noopener">MakerWorld</a>
+        <a href="https://www.crealitycloud.com/user/2345283632/model" target="_blank" rel="noopener">Creality Cloud</a>
+        <a href="https://www.youtube.com/@Fluxdesignercreator/shorts" target="_blank" rel="noopener">YouTube</a>
+        <a href="https://www.instagram.com/flux_designer_creator/" target="_blank" rel="noopener">Instagram</a>
+      </div>
+    </div>
+    <div>
+      <h3 data-i="rent"></h3>
+      <p data-i="renttext"></p>
+      <a class="ad-cta" href="mailto:reklama@example.com?subject=ShapeMy3D%20ad%20-%20inquiry" data-i="cta"></a>
+    </div>
+  </div>
+
+  <!-- REKLAMA 5: patička (728 × 90) -->
+  <div class="ad ad-foot" data-slot="footer">
+    <span class="ad-tag" data-i="tag"></span>
+    <div class="ad-body">
+      <b data-i="title"></b>
+      <span class="ad-size">728 × 90</span>
+      <a class="ad-cta" href="mailto:reklama@example.com?subject=ShapeMy3D%20ad%20-%20footer%20728x90" data-i="cta"></a>
+    </div>
+  </div>
+
+  <div class="foot-copy">© 2026 ShapeMy3D · Created by FLUX_designer</div>
+</footer>
 
 <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
 <script>
 (function(){
 var LG = {
-cs: "Krabička|Klíčenka|Šířka (mm)|Hloubka (mm)|Výška (mm)|Stěny (mm)|Dno (mm)|Víko (mm)|Zámek víka (mm)|Vůle (mm)|Print-in-place pant|Text|Písmo|Tvar|Velikost (mm)|Tloušťka (mm)|Výška textu (mm)|Velikost textu (%)|Očko|Průměr očka (mm)|Stáhnout STL|Stáhnout skicu (PNG)|Vnitřní prostor|Rozměry jsou příliš malé pro zámek a pant.|Srdce|Netopýr|Hvězda|Kolečko|Obdélník|Nastav rozměry, prohlédni si model a stáhni STL.|Táhni pro otáčení|Vložka s přihrádkami|Sloupce|Řady|Přepážky (mm)|Vůle vložky (mm)|Výška vložky (mm)|Přihrádka|Bez pantu (samostatné víko)|Jeden pant|Dva panty|Zaoblení rohů (mm)|Generátor krabiček|Generátor organizéru|Válec|Krychle|Kvádr|Průměr (mm)|Strana (mm)|Úkos horní hrany (mm)|Barvy|Tělo|Víko|Vložka|Jazyk|Jednotky|Počet přihrádek|Rozměry jsou příliš malé.|Malá krabička|Šperkovnice|Velká krabice|Plochá krabička|Kelímek na tužky|Stolní organizér|Krychlový stojánek|Kulatý s přihrádkami|Přednastavené modely|Upravit|Vroubkování|Žádné|Oblé|Čtvercové|Směr vroubků|Svisle|Vodorovně|Šířka vroubku (mm)|Rozteč vroubků (mm)|Výška vroubku (mm)|Krabička s vroubky|Pruhovaná krabice|Vroubkovaný kelímek|Žebrovaný organizér|Generátor váz|Generátor lamp|Průměr základny (mm)|Max. průměr (mm)|Tvar těla|Tloušťka stěny (mm)|Počet vln/žeber|Hloubka vlnění (mm)|Spirálové zkroucení (°)|Dekorativní povrch|Minimalistická váza|Vlnitá váza|Spirálová váza|Žebrovaná váza|Geometrická váza|Hladký|Vlnitý|Žebrovaný|Diamantový|Průměr stínidla (mm)|Velikost otvorů (mm)|Hustota vzoru|Typ geometrického vzoru|Vzor stínidla|Moderní geometrická lampa|Vlnitá lampa|Žebrovaná lampa|Organická lampa|Perforovaná lampa|Mřížka|Soustředný|Organické buňky|Upozornění: Tento model stínidla je určen výhradně pro nízkoteplotní LED světelné zdroje (LED žárovky nebo LED pásky). Nepoužívejte s klasickými žárovkami, které produkují vysoké teplo!|Rovný|Soudkovitý|Kuželový|Přesýpací hodiny|Kapka|S-křivka|Tři panty|Krabička na drobnosti|Krabička na paměťové karty|Vysoký stojánek na pera|Nízká zásuvková přihrádka|Organická S-váza|Široká spirálová mísa|Perforovaná válcová lampa|Spirálová ambientní lampa|Hladké stínování v náhledu|Spirálový|Perforace|Organický|Cik-cak|Stolní organizér|Šířka papírků (mm)|Hloubka papírků (mm)|Vůle papírků (mm)|Šířka pravé části (mm)|Fach na obálky (mm)|Šířka na nůžky (mm)|Počet kapes na tužky|Výška stěn na papírky (mm)|Výška přední stěny fachu (mm)|Výřez pro prsty (mm)|Na papírky 95 × 95|Kompaktní|Velký pracovní|Platby na očích|Vložka do šuplíku|Šířka šuplíku (mm)|Hloubka šuplíku (mm)|Poměr prvního sloupce|Výška přepážek (%)|Příborník 3 × 2|Dílenský šuplík 4 × 3|Kufřík se širokou přihrádkou|Plochá vložka na drobnosti|Rozdělit na díly (větší než podložka)|Šířka podložky (mm)|Tloušťka stěny u spoje (mm)|Počet kolíků na spoj|Průměr kolíku (mm)|Hloubka zadní části (mm)|Hrany|Kóty|Klikni = nová přepážka, táhni = posun, dvojklik = smazat|┃ Svislá|━ Vodorovná|Nepravidelné rozvržení|Simulace zavření|Přehrát|Úhel víka (°)|Víko se zavře bez kolize.|Kolize při úhlu |Typ spoje|Skryté kolíky|Rybina (zasunutí shora)|Základna pro zdroj světla|Bez základny|Světelný puck Ø63 × 27,6|LED lamp kit Ø61 × 8|Objímka E14|Objímka E27|Otvor pro kabel|Poloha otvoru (°)|Výšku a průměr stínidla jsem upravil pro zvolený zdroj. Rozměry objímky E14/E27 ověř podle svého kusu a použij jen LED žárovku.|Lampa na světelný puck|Lampa na LED lamp kit|Lampa s objímkou E14|Lampa s objímkou E27|Otvor pro objímku Ø (mm, 0 = auto)|Výška základny (mm, 0 = auto)|Návštěvy|Průměr otvoru pro kabel (mm)|Stohovatelné krabičky|Vůle stohování (mm)|Výška stohovací patky (mm)|Typ krabičky|Prázdná|S přihrádkami|Otevřená přední část|Šířka okna (mm, 0 = bez okna)|Výška okna (mm)|Odsazení okna od dna (mm)|Zaoblení okna (mm)|Text na přední straně|Automaticky vycentrovat text|Posun textu vodorovně (mm)|Posun textu svisle (mm)|Nízká zásobní krabička|Krabička s oknem a popiskem|Přihrádková krabička|Otevřený zásobník|Dózy se závitem|Průměr dózy (mm)|Výška dózy (mm)|Stoupání závitu (mm)|Hloubka závitu (mm)|Výška závitu (mm)|Tolerance závitu (mm)|Tloušťka stěny víčka (mm)|Zdobení|Bez zdobení|Vlny|Plástev|Obloučky|Zdobit|Dózu|Víčko|Dózu i víčko|Velikost vzoru (mm)|Výška vzoru (mm)|Text na boku dózy|Výška pásu textu (mm)|Úhel textu na dóze (°)|Kulatá dóza hladká|Dóza s vlnami|Plástvová dóza|Dóza s obloučky a popiskem|Malá dóza se závitem|Adaptér pro Dyson|Model Dysonu|Dyson V7 / V8 / V10 / V11 / V12 / V15 (rychloupínací)|Dyson V6 / DC (odpružený kolíček)|Trubka bez zámku / ruční vysavač|Vlastní rozměry|Vnější průměr Dyson konce (mm)|Vnitřní průměr Dyson konce (mm)|Délka Dyson konce (mm)|Zámek|Bez zámku (třecí uchycení)|Záchytné okno|Kolíkový otvor|Výstupek (západka)|Poloha zámku od okraje (mm)|Šířka zámku / průměr kolíku (mm)|Výška zámku (mm)|Úhel zámku (°)|Druhý zámek na opačné straně|Tolerance uchycení (mm)|Druhý konec|Zástrčka (vkládá se do hubice)|Objímka (nasazuje se na hubici)|Průměr druhého konce (mm)|Tloušťka stěny druhého konce (mm)|Délka druhého konce (mm)|Typ přechodu|Kónický přechod|Zkosení 45° (nejkratší bez podpor)|Zakřivený přechod|Délka přechodu (mm)|Počet zajišťovacích drážek|Hloubka drážek (mm)|Dyson na hubici Ø32|Dyson na hubici Ø35|Dyson na hadici Ø38 (objímka)|Dyson V6 na univerzální 32|Dyson trubka na objímku Ø40|Ověřený z veřejných zdrojů je jen průměr 35/31 mm kmenu Dyson V7+; ostatní rozměry jsou odhad. Změř svůj kus a uprav posuvníky.|Stojánek na teploměr|Otvor pro tělo teploměru (mm)|Průměr rámečku teploměru (mm)|Hloubka teploměru (mm)|Zapuštění rámečku (mm)|Tloušťka přední desky (mm)|Tolerance otvoru (mm)|Tvar stojánku|Oblouk|Kruh s plochým dnem|Zaoblený obdélník|Šestiúhelník|Hloubka stojánku (mm)|Drážky kolem otvoru (počet)|Kroužky|Oblouk hladký|Oblouk s plástvemi|Kruh s drážkami|Hranatý s vlnkami|Šestiúhelník s kroužky|Teploměr XF001: rámeček Ø45 mm, tělo Ø41,9 mm, hloubka 14 mm. Tiskne se přední stranou dolů bez podpor. Záda jsou otevřená (výměna baterie). Tloušťku přední desky a zapuštění rámečku uprav podle svého kusu.|Náklon stojánku dozadu (°)|Náklon je příliš velký pro tento tvar. Zmenši ho nebo zvětši stojánek.|Hubice pro vysavače|Kategorie připojení|Univerzální hubice|Dyson hubice|Univerzální průměr trubice|32 mm|35 mm|36 mm|38 mm|Vlastní rozměr|Způsob spojení|Zasunutí do trubice (zadej VNITŘNÍ průměr trubice)|Nasazení přes trubici (zadej VNĚJŠÍ průměr trubice)|Kuželové zasunutí (zadej VNITŘNÍ průměr trubice)|Rozměr trubice (mm)|Vůle spoje (mm)|Délka zasunutí (mm)|Tloušťka stěny (mm)|Zúžení kužele (mm)|Typ hubice|Štěrbinová|Podlahová|Čalounění|Zahnutá|Rohová (L)|Pod nábytek|Kruhová|Kartáčová|Šířka sacího otvoru (mm)|Výška sacího otvoru (mm)|Délka přechodu (mm)|Délka těla (mm)|Úhel zahnutí (°)|Poloměr ohybu (mm)|Délka za ohybem (mm)|Zaoblení hran (2 = ovál, 10 = hranatý)|Rovina ohybu|Přes úzký rozměr|Přes široký rozměr|Model Dysonu|V7 / V8 / V10 / V11 / V12 (adaptér podle S. Mackieho)|V6 / DC (starší typ)|V12 Detect Slim|Gen5detect|V16|Vlastní rozměry|Otvor štětin (mm)|Otvorů v kruhu|Počet kruhů|Sací otvor (poměr)|Nejtenčí stěna|Stěna je tenčí než 1,2 mm. Zvyš tloušťku stěny nebo výšku otvoru.|Sací kanál je příliš úzký (min. 3 mm).|Štěrbinová krátká|Štěrbinová extra úzká a dlouhá|Podlahová široká|Na čalounění|Zahnutá 45°|Rohová L 90°|Pod nábytek plochá|Kartáčová|Rychloupínací rozhraní nástrojů Dyson s promáčknutelným tlačítkem a ohebným jazýčkem. Podle seznamů kompatibility Dysonu je stejné u V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect a Outsize. Nehodí se pro V6/DC ani V16 Piston (jiný systém). Geometrie podle návrhu Stuarta Mackieho (Thingiverse, V7–V12) z jeho OpenSCAD souboru, nevytištěno ani neověřeno na vysavači. Nutný fyzický test.|NEOVĚŘENO: pro tento profil nemám spolehlivý podklad. Změř svůj kus a zadej rozměry ručně.|Přechod prodloužen na 45° (bez podpor): |Tloušťka stěny adaptéru (mm)|Průměr prodloužení (mm)|Délka prodloužení (mm)|Zúžení konce prodloužení (mm)|Licence předlohy: CC BY-NC-SA 4.0 (nekomerční, se stejnou licencí). Pro komerční využití si ověř souhlas autora, Stuarta Mackieho.|Dyson štěrbinová hubice|Dyson podlahová hubice|Dyson hubice na čalounění|Univerzální kónický (28–36 mm)|Nejmenší průměr trubice (mm)|Největší průměr trubice (mm)|Délka kužele (mm)|Typ nástavce|Kužel do trubice (měří se VNITŘNÍ průměr)|Kuželová objímka přes trubici (měří se VNĚJŠÍ průměr)|Náběh na špičce (mm)|Vůle krajních průměrů (mm)|Zaklínění od špičky: |Zaklínění od ústí: |Univerzální 28–36 štěrbinová|Univerzální 28–36 podlahová|Největší průměr musí být větší než nejmenší.|Úhel kužele (na stranu): |Fidgety|Typ fidgetu|Planetový převod|Ozubený pás (smyčka)|Soustředné prstence|Ozubený váleček|Kapesní kaskáda kol|Velikost ruky|Dětská ruka|Dospělá ruka|Vlastní|Vlastní měřítko (%)|Počet satelitů|Počet koleček (smyčka)|Počet prstenců|Počet koleček|Počet zubů kolečka|Zuby slunečního kola (min.)|Typ ozubení|Šípové (zámek v ose Z)|Přímé s V-zámkem|Šípové + rýhovaný grip|Hloubka V-drážky (mm)|Výška modelu (mm)|Zkosení vnějších hran (mm)|Tisková vůle (mm)|Styl obrysu|Hladký kruh|Šestiúhelník|Ergonomické vybrání pro prsty|Tloušťka vnější stěny (mm)|Madlo (krytka) uprostřed|Vnější průměr (mm)|Uspořádání|Řada|V 120°|V 90°|Vyčnívání koleček (mm)|Průhledný model|Řez modelem|Výška řezu (%)|Otestovat mechanismus|Zastavit test|Rám|Kolečka|Střed|Zuby (slunce / satelity / prstenec): |Zuby: |Rozměr: |Stěna je příliš tenká pro vybrání, vybrání jsou vynechána.|Střed je příliš malý, zvyš počet zubů nebo modul.|Modul zubu byl zvětšen, aby zuby měly aspoň 1,2 mm.|Prstence byly upraveny, aby měly stěnu aspoň 1,2 mm.|Počet zubů slunečního kola byl upraven, aby satelity přesně zapadly a nekolidovaly.|Výška je příliš malá pro V-zámek, zvyš výšku.|Prstenců: |Přímé zuby drží v ose Z V-zámek na bocích zubů.|Modul zubu (mm)|Hladký povrch|Rýhovaný grip|Planetový spinner|Dětský planetový spinner|Planetový, přímé zuby|Ozubený pás 12 koleček|Gyro prstence 4|Váleček 8 koleček|Kapesní kaskáda V 120°|Kapesní kaskáda řada 4|Počet zubů byl zvýšen, aby se do středu vešel náboj.|Zkosení, rýhy nebo vybrání byly omezeny, aby stěna měla aspoň 1,2 mm.",
-en: "Box|Keychain|Width (mm)|Depth (mm)|Height (mm)|Walls (mm)|Floor (mm)|Lid (mm)|Lid lip (mm)|Clearance (mm)|Print-in-place hinge|Text|Font|Shape|Size (mm)|Thickness (mm)|Text relief (mm)|Text size (%)|Eyelet|Eyelet diameter (mm)|Download STL|Download sketch (PNG)|Inner space|Dimensions too small for lip and hinge.|Heart|Bat|Star|Circle|Rectangle|Set dimensions, check 3D view and download STL.|Drag to rotate|Insert with compartments|Columns|Rows|Divider thickness (mm)|Insert clearance (mm)|Insert height (mm)|Compartment|No hinge (separate lid)|One hinge|Two hinges|Corner radius (mm)|Box Generator|Organizer Generator|Cylinder|Cube|Cuboid|Diameter (mm)|Side (mm)|Top chamfer (mm)|Colors|Body|Lid|Insert|Language|Units|Number of compartments|Dimensions too small.|Small box|Jewelry box|Large box|Flat case|Pencil cup|Desk organizer|Cube holder|Round caddy|Presets|Edit|Fluting|None|Rounded|Square|Flute direction|Vertical|Horizontal|Flute width (mm)|Flute spacing (mm)|Flute height (mm)|Fluted box|Ribbed case|Fluted cup|Ribbed organizer|Vase generator|Lamp generator|Base diameter (mm)|Max diameter (mm)|Body shape|Wall thickness (mm)|Waves/ribs count|Wave depth (mm)|Spiral twist (°)|Surface texture|Minimalist vase|Wavy vase|Spiral vase|Ribbed vase|Geometric vase|Smooth|Wavy|Ribbed|Diamond|Shade diameter (mm)|Hole size (mm)|Pattern density|Geometric pattern type|Shade pattern|Modern geometric lamp|Wavy lamp|Ribbed lamp|Organic lamp|Perforated lamp|Grid|Concentric|Organic cells|Notice: This lamp shade is designed exclusively for low-temperature LED light sources (LED bulbs or LED strips). Do not use with traditional incandescent bulbs producing high heat!|Straight|Bulging|Conical|Hourglass|Teardrop|S-Curve|Three hinges|Small parts box|Memory card box|Tall pen holder|Low drawer tray|Organic S-vase|Wide spiral bowl|Perforated cylinder lamp|Spiral ambient lamp|Smooth shading in preview|Spiral|Perforated|Organic|Zig-zag|Desk organizer|Note width (mm)|Note depth (mm)|Note clearance (mm)|Right section width (mm)|Envelope slot (mm)|Scissors slot (mm)|Number of pen cups|Notes tray wall height (mm)|Envelope slot front height (mm)|Finger notch (mm)|For 95 × 95 notes|Compact|Large workstation|Payments in sight|Drawer insert|Drawer width (mm)|Drawer depth (mm)|First column ratio|Divider height (%)|Cutlery tray 3 × 2|Workshop drawer 4 × 3|Case with wide section|Flat small-parts tray|Split into parts (larger than bed)|Print bed width (mm)|Seam wall thickness (mm)|Pins per seam|Pin diameter (mm)|Back section depth (mm)|Edges|Dimensions|Click = add divider, drag = move, double-click = delete|┃ Vertical|━ Horizontal|Irregular layout|Closing simulation|Play|Lid angle (°)|The lid closes without collision.|Collision at angle |Joint type|Hidden pins|Dovetail (slide in from above)|Light source base|No base|Puck light Ø63 × 27.6|LED lamp kit Ø61 × 8|E14 socket|E27 socket|Cable hole|Hole position (°)|Shade height and diameter were adjusted for the chosen source. Check the E14/E27 socket dimensions against your part and use LED bulbs only.|Puck light lamp|LED lamp kit lamp|E14 socket lamp|E27 socket lamp|Socket hole Ø (mm, 0 = auto)|Base height (mm, 0 = auto)|Visits|Cable hole diameter (mm)|Stackable boxes|Stacking clearance (mm)|Stacking foot height (mm)|Box type|Empty|With compartments|Open front|Window width (mm, 0 = no window)|Window height (mm)|Window offset from bottom (mm)|Window corner radius (mm)|Front text|Auto-center text|Text offset horizontal (mm)|Text offset vertical (mm)|Low storage box|Box with window and label|Compartment box|Open bin|Screw-top jars|Jar diameter (mm)|Jar height (mm)|Thread pitch (mm)|Thread depth (mm)|Thread height (mm)|Thread tolerance (mm)|Lid wall thickness (mm)|Decoration|No decoration|Waves|Honeycomb|Arches|Decorate|Jar|Lid|Jar and lid|Pattern size (mm)|Pattern height (mm)|Text on the jar side|Text band height (mm)|Text angle on jar (°)|Plain round jar|Jar with waves|Honeycomb jar|Jar with arches and label|Small screw-top jar|Dyson adapter|Dyson model|Dyson V7 / V8 / V10 / V11 / V12 / V15 (quick release)|Dyson V6 / DC (spring pin)|Plain tube / handheld vacuum|Custom dimensions|Dyson end outer diameter (mm)|Dyson end inner diameter (mm)|Dyson end length (mm)|Lock|No lock (friction fit)|Catch window|Pin hole|Bump (latch)|Lock position from edge (mm)|Lock width / pin diameter (mm)|Lock height (mm)|Lock angle (°)|Second lock on opposite side|Fit tolerance (mm)|Other end|Plug (inserts into the nozzle)|Socket (slides over the nozzle)|Other end diameter (mm)|Other end wall thickness (mm)|Other end length (mm)|Transition type|Conical transition|45° chamfer (shortest without supports)|Curved transition|Transition length (mm)|Number of locking grooves|Groove depth (mm)|Dyson to Ø32 nozzle|Dyson to Ø35 nozzle|Dyson to Ø38 hose (socket)|Dyson V6 to universal 32|Dyson tube to Ø40 socket|Only the 35/31 mm diameter of the Dyson V7+ stub is confirmed from public sources; other values are estimates. Measure your part and adjust the sliders.|Thermometer stand|Thermometer body hole (mm)|Thermometer frame diameter (mm)|Thermometer depth (mm)|Frame recess (mm)|Front plate thickness (mm)|Hole tolerance (mm)|Stand shape|Arch|Round with flat base|Rounded rectangle|Hexagon|Stand depth (mm)|Grooves around the hole (count)|Rings|Plain arch|Arch with honeycomb|Round with grooves|Square with waves|Hexagon with rings|Thermometer XF001: frame Ø45 mm, body Ø41.9 mm, depth 14 mm. Print front side down, no supports. The back is open (battery change). Adjust the front plate thickness and frame recess to your part.|Stand tilt backwards (°)|The tilt is too large for this shape. Reduce it or make the stand larger.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Dyson crevice nozzle|Dyson floor nozzle|Dyson upholstery nozzle|Universal tapered (28–36 mm)|Smallest tube diameter (mm)|Largest tube diameter (mm)|Cone length (mm)|Adapter type|Cone into the tube (INNER diameter is measured)|Tapered sleeve over the tube (OUTER diameter is measured)|Lead-in at the tip (mm)|Clearance at the range limits (mm)|Wedges in, from the tip: |Wedges in, from the opening: |Universal 28–36 crevice|Universal 28–36 floor|The largest diameter must be greater than the smallest.|Cone angle (per side): |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm.",
-de: "Box|Schlüsselanhänger|Breite (mm)|Tiefe (mm)|Höhe (mm)|Wände (mm)|Boden (mm)|Deckel (mm)|Deckelrand (mm)|Spiel (mm)|Print-in-Place-Scharnier|Text|Schriftart|Form|Größe (mm)|Dicke (mm)|Texthöhe (mm)|Textgröße (%)|Öse|Ösendurchmesser (mm)|STL herunterladen|Skizze herunterladen (PNG)|Innenraum|Maße zu klein für Rand und Scharnier.|Herz|Fledermaus|Stern|Kreis|Rechteck|Maße einstellen, 3D-Ansicht prüfen und STL herunterladen.|Zum Drehen ziehen|Einsatz mit Fächern|Spalten|Reihen|Trennwände (mm)|Spiel des Einsatzes (mm)|Einsatzhöhe (mm)|Fach|Kein Scharnier (loser Deckel)|Ein Scharnier|Zwei Scharniere|Eckenradius (mm)|Boxen-Generator|Organizer-Generator|Zylinder|Würfel|Quader|Durchmesser (mm)|Seite (mm)|Kantenfase oben (mm)|Farben|Körper|Deckel|Einsatz|Sprache|Einheiten|Anzahl der Fächer|Maße zu klein.|Kleine Box|Schmuckkästchen|Große Box|Flache Dose|Stiftebecher|Schreibtisch-Organizer|Würfelhalter|Runder Organizer|Vorlagen|Bearbeiten|Riffelung|Keine|Gerundet|Eckig|Riffelrichtung|Senkrecht|Waagerecht|Riffelbreite (mm)|Riffelabstand (mm)|Riffelhöhe (mm)|Gerillte Box|Geriffelte Dose|Gerillter Becher|Geriffelter Organizer|Vasen-Generator|Lampen-Generator|Basisdurchmesser (mm)|Max. Durchmesser (mm)|Körperform|Wandstärke (mm)|Wellen-/Rippenanzahl|Wellentiefe (mm)|Spiraldrehung (°)|Oberflächenstruktur|Minimalistische Vase|Wellen-Vase|Spiral-Vase|Gerippte Vase|Geometrische Vase|Glatt|Wellig|Gerippt|Diamant|Schirmdurchmesser (mm)|Lochgröße (mm)|Musterdichte|Geometrischer Mustertyp|Schirmmuster|Moderne Geometrie-Lampe|Wellen-Lampe|Gerippte Lampe|Organische Lampe|Perforierte Lampe|Gitter|Konzentrisch|Organische Zellen|Hinweis: Dieser Lampenschirm ist ausschließlich für Niedertemperatur-LED-Leuchtmittel entwickelt. Nicht mit klassischen Glühlampen verwenden!|Gerade|Bauchig|Konisch|Sanduhr|Tropfen|S-Kurve|Drei Scharniere|Kleinteile-Box|Speicherkarten-Box|Hoher Stiftehalter|Flache Schubladenschale|Organische S-Vase|Breite Spiralschale|Zylinderlampe mit Lochmuster|Spiral-Stimmungsleuchte|Weiche Schattierung in der Vorschau|Spirale|Perforiert|Organisch|Zickzack|Schreibtisch-Organizer|Zettelbreite (mm)|Zetteltiefe (mm)|Spiel Zettel (mm)|Breite rechter Bereich (mm)|Briefumschlagfach (mm)|Scherenfach (mm)|Anzahl Stiftebecher|Wandhöhe Zettelfach (mm)|Vorderwandhöhe Briefumschlagfach (mm)|Fingeraussparung (mm)|Für Zettel 95 × 95|Kompakt|Großer Arbeitsplatz|Zahlungen im Blick|Schubladeneinsatz|Schubladenbreite (mm)|Schubladentiefe (mm)|Verhältnis erste Spalte|Trennwandhöhe (%)|Besteckkasten 3 × 2|Werkstattschublade 4 × 3|Koffer mit breitem Fach|Flache Kleinteileschale|In Teile teilen (größer als Druckbett)|Druckbettbreite (mm)|Wandstärke an der Naht (mm)|Stifte pro Naht|Stiftdurchmesser (mm)|Tiefe hinterer Bereich (mm)|Kanten|Maße|Klick = Trennwand hinzufügen, Ziehen = verschieben, Doppelklick = löschen|┃ Senkrecht|━ Waagerecht|Unregelmäßige Aufteilung|Schließsimulation|Abspielen|Deckelwinkel (°)|Der Deckel schließt ohne Kollision.|Kollision bei Winkel |Verbindungsart|Versteckte Stifte|Schwalbenschwanz (von oben einschieben)|Sockel für Lichtquelle|Kein Sockel|Puck-Licht Ø63 × 27,6|LED-Lampenset Ø61 × 8|E14-Fassung|E27-Fassung|Kabelöffnung|Position der Öffnung (°)|Höhe und Durchmesser des Schirms wurden an die Lichtquelle angepasst. Maße der E14/E27-Fassung am eigenen Teil prüfen und nur LED-Lampen verwenden.|Lampe für Puck-Licht|Lampe für LED-Lampenset|Lampe mit E14-Fassung|Lampe mit E27-Fassung|Fassungsloch Ø (mm, 0 = auto)|Sockelhöhe (mm, 0 = auto)|Besuche|Kabelloch-Durchmesser (mm)|Stapelbare Boxen|Stapelspiel (mm)|Höhe des Stapelfußes (mm)|Boxtyp|Leer|Mit Fächern|Offene Front|Fensterbreite (mm, 0 = kein Fenster)|Fensterhöhe (mm)|Fensterabstand vom Boden (mm)|Fensterradius (mm)|Text auf der Front|Text automatisch zentrieren|Textversatz horizontal (mm)|Textversatz vertikal (mm)|Flache Vorratsbox|Box mit Fenster und Beschriftung|Fächerbox|Offener Behälter|Schraubdosen|Dosendurchmesser (mm)|Dosenhöhe (mm)|Gewindesteigung (mm)|Gewindetiefe (mm)|Gewindehöhe (mm)|Gewindetoleranz (mm)|Wandstärke des Deckels (mm)|Verzierung|Keine Verzierung|Wellen|Waben|Bögen|Verzieren|Dose|Deckel|Dose und Deckel|Mustergröße (mm)|Musterhöhe (mm)|Text an der Dosenseite|Höhe des Textbands (mm)|Textwinkel an der Dose (°)|Glatte runde Dose|Dose mit Wellen|Wabendose|Dose mit Bögen und Etikett|Kleine Schraubdose|Dyson-Adapter|Dyson-Modell|Dyson V7 / V8 / V10 / V11 / V12 / V15 (Schnellverschluss)|Dyson V6 / DC (Federstift)|Glattes Rohr / Handstaubsauger|Eigene Maße|Außendurchmesser Dyson-Ende (mm)|Innendurchmesser Dyson-Ende (mm)|Länge Dyson-Ende (mm)|Verriegelung|Ohne Verriegelung (Reibschluss)|Rastfenster|Stiftloch|Nase (Rast)|Position der Verriegelung vom Rand (mm)|Breite der Verriegelung / Stiftdurchmesser (mm)|Höhe der Verriegelung (mm)|Winkel der Verriegelung (°)|Zweite Verriegelung gegenüber|Passungstoleranz (mm)|Anderes Ende|Stecker (in die Düse)|Muffe (über die Düse)|Durchmesser anderes Ende (mm)|Wandstärke anderes Ende (mm)|Länge anderes Ende (mm)|Übergangsart|Konischer Übergang|45°-Fase (kürzester Weg ohne Stützen)|Geschwungener Übergang|Länge des Übergangs (mm)|Anzahl der Rillen|Rillentiefe (mm)|Dyson auf Ø32-Düse|Dyson auf Ø35-Düse|Dyson auf Ø38-Schlauch (Muffe)|Dyson V6 auf Universal 32|Dyson-Rohr auf Ø40-Muffe|Nur der Durchmesser 35/31 mm des Dyson-V7+-Stutzens ist aus öffentlichen Quellen belegt; die übrigen Werte sind Schätzungen. Eigenes Teil nachmessen und Regler anpassen.|Thermometer-Ständer|Loch für den Thermometerkörper (mm)|Durchmesser des Thermometerrahmens (mm)|Tiefe des Thermometers (mm)|Rahmenvertiefung (mm)|Dicke der Frontplatte (mm)|Lochtoleranz (mm)|Ständerform|Bogen|Rund mit flachem Boden|Abgerundetes Rechteck|Sechseck|Ständertiefe (mm)|Rillen um das Loch (Anzahl)|Ringe|Bogen glatt|Bogen mit Waben|Rund mit Rillen|Eckig mit Wellen|Sechseck mit Ringen|Thermometer XF001: Rahmen Ø45 mm, Körper Ø41,9 mm, Tiefe 14 mm. Mit der Vorderseite nach unten ohne Stützen drucken. Die Rückseite ist offen (Batteriewechsel). Frontplattendicke und Rahmenvertiefung an das eigene Teil anpassen.|Neigung des Ständers nach hinten (°)|Die Neigung ist für diese Form zu groß. Verkleinern oder den Ständer vergrößern.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Dyson-Fugendüse|Dyson-Bodendüse|Dyson-Polsterdüse|Universell konisch (28–36 mm)|Kleinster Rohrdurchmesser (mm)|Größter Rohrdurchmesser (mm)|Länge des Kegels (mm)|Adaptertyp|Kegel ins Rohr (INNENdurchmesser wird gemessen)|Konische Muffe über das Rohr (AUSSENdurchmesser wird gemessen)|Einführschräge an der Spitze (mm)|Spiel an den Bereichsgrenzen (mm)|Klemmt sich fest, ab der Spitze: |Klemmt sich fest, ab der Öffnung: |Universal 28–36 Fugendüse|Universal 28–36 Bodendüse|Der größte Durchmesser muss größer als der kleinste sein.|Kegelwinkel (pro Seite): |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm.",
-es: "Caja|Llavero|Ancho (mm)|Fondo (mm)|Alto (mm)|Paredes (mm)|Base (mm)|Tapa (mm)|Labio de la tapa (mm)|Holgura (mm)|Bisagra print-in-place|Texto|Fuente|Forma|Tamaño (mm)|Grosor (mm)|Relieve del texto (mm)|Tamaño del texto (%)|Anilla|Diámetro de la anilla (mm)|Descargar STL|Descargar boceto (PNG)|Espacio interior|Medidas demasiado pequeñas para el labio y la bisagra.|Corazón|Murciélago|Estrella|Círculo|Rectángulo|Ajusta medidas, revisa 3D y descarga STL.|Arrastra para girar|Inserto con compartimentos|Columnas|Filas|Divisiones (mm)|Holgura del inserto (mm)|Altura del inserto (mm)|Compartimento|Sin bisagra (tapa suelta)|Una bisagra|Dos bisagras|Radio de esquinas (mm)|Generador de Cajas|Generador de Organizadores|Cilindro|Cubo|Prisma|Diámetro (mm)|Lado (mm)|Chaflán superior (mm)|Colores|Cuerpo|Tapa|Inserto|Idioma|Unidades|Número de compartimentos|Medidas demasiado pequeñas.|Caja pequeña|Joyero|Caja grande|Caja plana|Vaso para lápices|Organizador de escritorio|Soporte cúbico|Organizador redondo|Modelos predefinidos|Editar|Estriado|Ninguno|Redondeado|Cuadrado|Dirección del estriado|Vertical|Horizontal|Ancho del estriado (mm)|Separación (mm)|Altura del estriado (mm)|Caja estriada|Caja acanalada|Vaso estriado|Organizador acanalado|Generador de jarrones|Generador de lámparas|Diámetro de la base (mm)|Diámetro máx (mm)|Forma del cuerpo|Grosor de pared (mm)|Nº de ondas/nervios|Profundidad de onda (mm)|Torsión espiral (°)|Textura superficial|Jarrón minimalista|Jarrón ondulado|Jarrón en espiral|Jarrón acanalado|Jarrón geométrico|Liso|Ondulado|Acanalado|Diamante|Diámetro pantalla (mm)|Tamaño de orificios (mm)|Densidad de patrón|Tipo patrón geométrico|Patrón pantalla|Lámpara geométrica|Lámpara ondulada|Lámpara acanalada|Lámpara orgánica|Lámpara perforada|Rejilla|Concéntrico|Células orgánicas|Aviso: Esta pantalla está diseñada exclusivamente para fuentes LED de baja temperatura. ¡No usar con bombillas incandescentes!|Recto|Abombado|Cónico|Reloj de arena|Gota|Curva S|Tres bisagras|Caja para piezas pequeñas|Caja para tarjetas de memoria|Portalápices alto|Bandeja baja para cajón|Jarrón orgánico en S|Cuenco espiral ancho|Lámpara cilíndrica perforada|Lámpara ambiental en espiral|Sombreado suave en la vista previa|Espiral|Perforado|Orgánico|Zigzag|Organizador de escritorio|Ancho de las notas (mm)|Fondo de las notas (mm)|Holgura de notas (mm)|Ancho de la parte derecha (mm)|Compartimento para sobres (mm)|Ranura para tijeras (mm)|Número de vasos para lápices|Altura de paredes de notas (mm)|Altura frontal de sobres (mm)|Muesca para dedos (mm)|Para notas de 95 × 95|Compacto|Escritorio grande|Pagos a la vista|Inserto para cajón|Ancho del cajón (mm)|Fondo del cajón (mm)|Proporción de la primera columna|Altura de divisiones (%)|Cubertero 3 × 2|Cajón de taller 4 × 3|Maletín con sección ancha|Bandeja plana para piezas pequeñas|Dividir en piezas (mayor que la cama)|Ancho de la cama (mm)|Grosor de pared en la unión (mm)|Pasadores por unión|Diámetro del pasador (mm)|Fondo de la parte trasera (mm)|Bordes|Cotas|Clic = añadir división, arrastrar = mover, doble clic = borrar|┃ Vertical|━ Horizontal|Distribución irregular|Simulación de cierre|Reproducir|Ángulo de la tapa (°)|La tapa cierra sin colisión.|Colisión en el ángulo |Tipo de unión|Pasadores ocultos|Cola de milano (insertar desde arriba)|Base para fuente de luz|Sin base|Luz puck Ø63 × 27,6|Kit de lámpara LED Ø61 × 8|Portalámparas E14|Portalámparas E27|Orificio para cable|Posición del orificio (°)|Se ajustaron la altura y el diámetro de la pantalla a la fuente elegida. Comprueba las medidas del portalámparas E14/E27 y usa solo bombillas LED.|Lámpara para luz puck|Lámpara para kit LED|Lámpara con portalámparas E14|Lámpara con portalámparas E27|Orificio del portalámparas Ø (mm, 0 = auto)|Altura de la base (mm, 0 = auto)|Visitas|Diámetro del orificio para cable (mm)|Cajas apilables|Holgura de apilado (mm)|Altura del pie de apilado (mm)|Tipo de caja|Vacía|Con compartimentos|Frente abierto|Ancho de la ventana (mm, 0 = sin ventana)|Alto de la ventana (mm)|Distancia de la ventana al fondo (mm)|Radio de la ventana (mm)|Texto frontal|Centrar texto automáticamente|Desplazamiento horizontal del texto (mm)|Desplazamiento vertical del texto (mm)|Caja baja de almacenaje|Caja con ventana y etiqueta|Caja con compartimentos|Contenedor abierto|Botes con rosca|Diámetro del bote (mm)|Altura del bote (mm)|Paso de rosca (mm)|Profundidad de rosca (mm)|Altura de rosca (mm)|Tolerancia de rosca (mm)|Grosor de pared de la tapa (mm)|Decoración|Sin decoración|Ondas|Panal|Arcos|Decorar|Bote|Tapa|Bote y tapa|Tamaño del patrón (mm)|Altura del patrón (mm)|Texto en el lateral del bote|Altura de la banda de texto (mm)|Ángulo del texto en el bote (°)|Bote redondo liso|Bote con ondas|Bote de panal|Bote con arcos y etiqueta|Bote pequeño con rosca|Adaptador Dyson|Modelo Dyson|Dyson V7 / V8 / V10 / V11 / V12 / V15 (liberación rápida)|Dyson V6 / DC (pasador con resorte)|Tubo liso / aspirador de mano|Medidas propias|Diámetro exterior del extremo Dyson (mm)|Diámetro interior del extremo Dyson (mm)|Longitud del extremo Dyson (mm)|Bloqueo|Sin bloqueo (ajuste por fricción)|Ventana de enganche|Orificio para pasador|Saliente (pestillo)|Posición del bloqueo desde el borde (mm)|Ancho del bloqueo / diámetro del pasador (mm)|Altura del bloqueo (mm)|Ángulo del bloqueo (°)|Segundo bloqueo en el lado opuesto|Tolerancia de ajuste (mm)|Otro extremo|Macho (entra en la boquilla)|Hembra (cubre la boquilla)|Diámetro del otro extremo (mm)|Grosor de pared del otro extremo (mm)|Longitud del otro extremo (mm)|Tipo de transición|Transición cónica|Chaflán de 45° (el más corto sin soportes)|Transición curva|Longitud de la transición (mm)|Número de ranuras de sujeción|Profundidad de las ranuras (mm)|Dyson a boquilla Ø32|Dyson a boquilla Ø35|Dyson a manguera Ø38 (hembra)|Dyson V6 a universal 32|Tubo Dyson a hembra Ø40|Solo el diámetro 35/31 mm del acople Dyson V7+ está confirmado en fuentes públicas; el resto son estimaciones. Mide tu pieza y ajusta los controles.|Soporte para termómetro|Orificio para el cuerpo del termómetro (mm)|Diámetro del marco del termómetro (mm)|Profundidad del termómetro (mm)|Rebaje del marco (mm)|Grosor de la placa frontal (mm)|Tolerancia del orificio (mm)|Forma del soporte|Arco|Redondo con base plana|Rectángulo redondeado|Hexágono|Profundidad del soporte (mm)|Ranuras alrededor del orificio (cantidad)|Anillos|Arco liso|Arco con panal|Redondo con ranuras|Cuadrado con ondas|Hexágono con anillos|Termómetro XF001: marco Ø45 mm, cuerpo Ø41,9 mm, profundidad 14 mm. Se imprime con la cara frontal hacia abajo, sin soportes. La parte trasera está abierta (cambio de pila). Ajusta el grosor de la placa frontal y el rebaje del marco a tu pieza.|Inclinación del soporte hacia atrás (°)|La inclinación es demasiado grande para esta forma. Redúcela o agranda el soporte.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Boquilla de rendijas Dyson|Boquilla de suelo Dyson|Boquilla de tapicería Dyson|Universal cónico (28–36 mm)|Diámetro mínimo del tubo (mm)|Diámetro máximo del tubo (mm)|Longitud del cono (mm)|Tipo de adaptador|Cono dentro del tubo (se mide el diámetro INTERIOR)|Manguito cónico sobre el tubo (se mide el diámetro EXTERIOR)|Entrada en la punta (mm)|Holgura en los límites del rango (mm)|Se encaja desde la punta: |Se encaja desde la boca: |Universal 28–36 de rendijas|Universal 28–36 de suelo|El diámetro máximo debe ser mayor que el mínimo.|Ángulo del cono (por lado): |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm.",
-fr: "Boîte|Porte-clés|Largeur (mm)|Profondeur (mm)|Hauteur (mm)|Parois (mm)|Fond (mm)|Couvercle (mm)|Rebord du couvercle (mm)|Jeu (mm)|Charnière print-in-place|Texte|Police|Forme|Taille (mm)|Épaisseur (mm)|Relief du texte (mm)|Taille du texte (%)|Anneau|Diamètre de l’anneau (mm)|Télécharger le STL|Télécharger l’esquisse (PNG)|Espace intérieur|Dimensions trop petites pour le rebord et la charnière.|Cœur|Chauve-souris|Étoile|Cercle|Rectangle|Réglez les dimensions, vérifiez la 3D et téléchargez le STL.|Glisser pour tourner|Insert à compartiments|Colonnes|Rangées|Cloisons (mm)|Jeu de l’insert (mm)|Hauteur de l’insert (mm)|Compartiment|Sans charnière (couvercle séparé)|Une charnière|Deux charnières|Rayon des coins (mm)|Générateur de Boîtes|Générateur d’organiseurs|Cylindre|Cube|Pavé|Diamètre (mm)|Côté (mm)|Chanfrein supérieur (mm)|Couleurs|Corps|Couvercle|Insert|Langue|Unités|Nombre de compartiments|Dimensions trop petites.|Petite boîte|Boîte à bijoux|Grande boîte|Boîte plate|Pot à crayons|Organiseur de bureau|Support cubique|Organiseur rond|Modèles prêts|Modifier|Cannelures|Aucune|Arrondies|Carrées|Direction des cannelures|Verticale|Horizontale|Largeur des cannelures (mm)|Espacement (mm)|Hauteur des cannelures (mm)|Boîte cannelée|Boîte nervurée|Pot cannelé|Organiseur nervuré|Générateur de vases|Générateur de lampes|Diamètre de la base (mm)|Diamètre max (mm)|Forme du corps|Épaisseur de paroi (mm)|Nombre d’ondes/nervures|Profondeur d'onde (mm)|Torsion spirale (°)|Texture de surface|Vase minimaliste|Vase ondulé|Vase spiralé|Vase nervuré|Vase géométrique|Lisse|Ondulé|Nervuré|Diamant|Diamètre de l’abat-jour (mm)|Taille des trous (mm)|Densité du motif|Type de motif géométrique|Motif abat-jour|Lampe géométrique|Lampe ondulée|Lampe nervurée|Lampe organique|Lampe perforée|Grille|Concentrique|Cellules organiques|Avertissement : Cet abat-jour est conçu exclusivement pour des sources lumineuses LED basse température. Ne pas utiliser avec des ampoules à incandescence !|Droit|Bombé|Conique|Sablier|Goutte|Courbe S|Trois charnières|Boîte pour petites pièces|Boîte pour cartes mémoire|Grand pot à crayons|Plateau bas de tiroir|Vase organique en S|Grand bol spiralé|Lampe cylindrique perforée|Lampe d’ambiance en spirale|Ombrage doux dans l’aperçu|Spirale|Perforé|Organique|Zigzag|Organiseur de bureau|Largeur des notes (mm)|Profondeur des notes (mm)|Jeu des notes (mm)|Largeur de la partie droite (mm)|Compartiment enveloppes (mm)|Fente ciseaux (mm)|Nombre de pots à crayons|Hauteur des parois des notes (mm)|Hauteur avant du compartiment enveloppes (mm)|Encoche pour les doigts (mm)|Pour notes de 95 × 95|Compact|Grand poste de travail|Paiements bien visibles|Insert de tiroir|Largeur du tiroir (mm)|Profondeur du tiroir (mm)|Rapport de la première colonne|Hauteur des cloisons (%)|Range-couverts 3 × 2|Tiroir d’atelier 4 × 3|Mallette à grande section|Plateau plat pour petites pièces|Diviser en pièces (plus grand que le plateau)|Largeur du plateau (mm)|Épaisseur de paroi au joint (mm)|Goujons par joint|Diamètre du goujon (mm)|Profondeur de la partie arrière (mm)|Arêtes|Cotes|Clic = ajouter une cloison, glisser = déplacer, double-clic = supprimer|┃ Verticale|━ Horizontale|Disposition irrégulière|Simulation de fermeture|Lecture|Angle du couvercle (°)|Le couvercle se ferme sans collision.|Collision à l’angle |Type d’assemblage|Goujons cachés|Queue d’aronde (insertion par le haut)|Socle pour source lumineuse|Sans socle|Spot puck Ø63 × 27,6|Kit lampe LED Ø61 × 8|Douille E14|Douille E27|Trou pour câble|Position du trou (°)|La hauteur et le diamètre de l’abat-jour ont été ajustés à la source choisie. Vérifiez les dimensions de la douille E14/E27 et n’utilisez que des ampoules LED.|Lampe pour spot puck|Lampe pour kit LED|Lampe avec douille E14|Lampe avec douille E27|Trou de la douille Ø (mm, 0 = auto)|Hauteur du socle (mm, 0 = auto)|Visites|Diamètre du trou pour câble (mm)|Boîtes empilables|Jeu d’empilage (mm)|Hauteur du pied d’empilage (mm)|Type de boîte|Vide|Avec compartiments|Face avant ouverte|Largeur de la fenêtre (mm, 0 = sans fenêtre)|Hauteur de la fenêtre (mm)|Décalage de la fenêtre du fond (mm)|Rayon de la fenêtre (mm)|Texte en façade|Centrer le texte automatiquement|Décalage horizontal du texte (mm)|Décalage vertical du texte (mm)|Bac de rangement bas|Boîte avec fenêtre et étiquette|Boîte à compartiments|Bac ouvert|Pots à vis|Diamètre du pot (mm)|Hauteur du pot (mm)|Pas du filetage (mm)|Profondeur du filetage (mm)|Hauteur du filetage (mm)|Tolérance du filetage (mm)|Épaisseur de paroi du couvercle (mm)|Décoration|Sans décoration|Vagues|Nid d’abeille|Arcs|Décorer|Pot|Couvercle|Pot et couvercle|Taille du motif (mm)|Hauteur du motif (mm)|Texte sur le côté du pot|Hauteur de la bande de texte (mm)|Angle du texte sur le pot (°)|Pot rond lisse|Pot à vagues|Pot en nid d’abeille|Pot à arcs avec étiquette|Petit pot à vis|Adaptateur Dyson|Modèle Dyson|Dyson V7 / V8 / V10 / V11 / V12 / V15 (déverrouillage rapide)|Dyson V6 / DC (goupille à ressort)|Tube lisse / aspirateur à main|Dimensions personnalisées|Diamètre extérieur de l’embout Dyson (mm)|Diamètre intérieur de l’embout Dyson (mm)|Longueur de l’embout Dyson (mm)|Verrou|Sans verrou (ajustement par friction)|Fenêtre d’accrochage|Trou de goupille|Ergot (loquet)|Position du verrou depuis le bord (mm)|Largeur du verrou / diamètre de la goupille (mm)|Hauteur du verrou (mm)|Angle du verrou (°)|Deuxième verrou côté opposé|Tolérance d’ajustement (mm)|Autre extrémité|Mâle (entre dans la buse)|Femelle (se glisse sur la buse)|Diamètre de l’autre extrémité (mm)|Épaisseur de paroi de l’autre extrémité (mm)|Longueur de l’autre extrémité (mm)|Type de transition|Transition conique|Chanfrein 45° (le plus court sans supports)|Transition courbe|Longueur de la transition (mm)|Nombre de rainures de blocage|Profondeur des rainures (mm)|Dyson vers buse Ø32|Dyson vers buse Ø35|Dyson vers tuyau Ø38 (femelle)|Dyson V6 vers universel 32|Tube Dyson vers femelle Ø40|Seul le diamètre 35/31 mm de l’embout Dyson V7+ est confirmé par des sources publiques ; les autres valeurs sont des estimations. Mesurez votre pièce et ajustez les curseurs.|Support pour thermomètre|Trou pour le corps du thermomètre (mm)|Diamètre du cadre du thermomètre (mm)|Profondeur du thermomètre (mm)|Fraisure du cadre (mm)|Épaisseur de la plaque avant (mm)|Tolérance du trou (mm)|Forme du support|Arche|Rond à base plate|Rectangle arrondi|Hexagone|Profondeur du support (mm)|Rainures autour du trou (nombre)|Anneaux|Arche lisse|Arche en nid d’abeille|Rond à rainures|Carré à vagues|Hexagone à anneaux|Thermomètre XF001 : cadre Ø45 mm, corps Ø41,9 mm, profondeur 14 mm. S’imprime face avant vers le bas, sans supports. L’arrière est ouvert (changement de pile). Ajustez l’épaisseur de la plaque avant et la fraisure du cadre selon votre pièce.|Inclinaison du support vers l’arrière (°)|L’inclinaison est trop grande pour cette forme. Réduisez-la ou agrandissez le support.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Suceur plat Dyson|Brosse sol Dyson|Brosse meubles Dyson|Universel conique (28–36 mm)|Diamètre minimal du tube (mm)|Diamètre maximal du tube (mm)|Longueur du cône (mm)|Type d’adaptateur|Cône dans le tube (le diamètre INTÉRIEUR est mesuré)|Manchon conique sur le tube (le diamètre EXTÉRIEUR est mesuré)|Chanfrein d’entrée à la pointe (mm)|Jeu aux limites de la plage (mm)|Se coince à partir de la pointe : |Se coince à partir de l’ouverture : |Universel 28–36 suceur plat|Universel 28–36 sol|Le diamètre maximal doit être supérieur au minimal.|Angle du cône (par côté) : |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm."
+cs: "Krabička|Klíčenka|Šířka (mm)|Hloubka (mm)|Výška (mm)|Stěny (mm)|Dno (mm)|Víko (mm)|Zámek víka (mm)|Vůle (mm)|Print-in-place pant|Text|Písmo|Tvar|Velikost (mm)|Tloušťka (mm)|Výška textu (mm)|Velikost textu (%)|Očko|Průměr očka (mm)|Stáhnout STL|Stáhnout skicu (PNG)|Vnitřní prostor|Rozměry jsou příliš malé pro zámek a pant.|Srdce|Netopýr|Hvězda|Kolečko|Obdélník|Nastav rozměry, prohlédni si model a stáhni STL.|Táhni pro otáčení|Vložka s přihrádkami|Sloupce|Řady|Přepážky (mm)|Vůle vložky (mm)|Výška vložky (mm)|Přihrádka|Bez pantu (samostatné víko)|Jeden pant|Dva panty|Zaoblení rohů (mm)|Generátor krabiček|Generátor organizéru|Válec|Krychle|Kvádr|Průměr (mm)|Strana (mm)|Úkos horní hrany (mm)|Barvy|Tělo|Víko|Vložka|Jazyk|Jednotky|Počet přihrádek|Rozměry jsou příliš malé.|Malá krabička|Šperkovnice|Velká krabice|Plochá krabička|Kelímek na tužky|Stolní organizér|Krychlový stojánek|Kulatý s přihrádkami|Přednastavené modely|Upravit|Vroubkování|Žádné|Oblé|Čtvercové|Směr vroubků|Svisle|Vodorovně|Šířka vroubku (mm)|Rozteč vroubků (mm)|Výška vroubku (mm)|Krabička s vroubky|Pruhovaná krabice|Vroubkovaný kelímek|Žebrovaný organizér|Generátor váz|Generátor lamp|Průměr základny (mm)|Max. průměr (mm)|Tvar těla|Tloušťka stěny (mm)|Počet vln/žeber|Hloubka vlnění (mm)|Spirálové zkroucení (°)|Dekorativní povrch|Minimalistická váza|Vlnitá váza|Spirálová váza|Žebrovaná váza|Geometrická váza|Hladký|Vlnitý|Žebrovaný|Diamantový|Průměr stínidla (mm)|Velikost otvorů (mm)|Hustota vzoru|Typ geometrického vzoru|Vzor stínidla|Moderní geometrická lampa|Vlnitá lampa|Žebrovaná lampa|Organická lampa|Perforovaná lampa|Mřížka|Soustředný|Organické buňky|Upozornění: Tento model stínidla je určen výhradně pro nízkoteplotní LED světelné zdroje (LED žárovky nebo LED pásky). Nepoužívejte s klasickými žárovkami, které produkují vysoké teplo!|Rovný|Soudkovitý|Kuželový|Přesýpací hodiny|Kapka|S-křivka|Tři panty|Krabička na drobnosti|Krabička na paměťové karty|Vysoký stojánek na pera|Nízká zásuvková přihrádka|Organická S-váza|Široká spirálová mísa|Perforovaná válcová lampa|Spirálová ambientní lampa|Hladké stínování v náhledu|Spirálový|Perforace|Organický|Cik-cak|Stolní organizér|Šířka papírků (mm)|Hloubka papírků (mm)|Vůle papírků (mm)|Šířka pravé části (mm)|Fach na obálky (mm)|Šířka na nůžky (mm)|Počet kapes na tužky|Výška stěn na papírky (mm)|Výška přední stěny fachu (mm)|Výřez pro prsty (mm)|Na papírky 95 × 95|Kompaktní|Velký pracovní|Platby na očích|Vložka do šuplíku|Šířka šuplíku (mm)|Hloubka šuplíku (mm)|Poměr prvního sloupce|Výška přepážek (%)|Příborník 3 × 2|Dílenský šuplík 4 × 3|Kufřík se širokou přihrádkou|Plochá vložka na drobnosti|Rozdělit na díly (větší než podložka)|Šířka podložky (mm)|Tloušťka stěny u spoje (mm)|Počet kolíků na spoj|Průměr kolíku (mm)|Hloubka zadní části (mm)|Hrany|Kóty|Klikni = nová přepážka, táhni = posun, dvojklik = smazat|┃ Svislá|━ Vodorovná|Nepravidelné rozvržení|Simulace zavření|Přehrát|Úhel víka (°)|Víko se zavře bez kolize.|Kolize při úhlu |Typ spoje|Skryté kolíky|Rybina (zasunutí shora)|Základna pro zdroj světla|Bez základny|Světelný puck Ø63 × 27,6|LED lamp kit Ø61 × 8|Objímka E14|Objímka E27|Otvor pro kabel|Poloha otvoru (°)|Výšku a průměr stínidla jsem upravil pro zvolený zdroj. Rozměry objímky E14/E27 ověř podle svého kusu a použij jen LED žárovku.|Lampa na světelný puck|Lampa na LED lamp kit|Lampa s objímkou E14|Lampa s objímkou E27|Otvor pro objímku Ø (mm, 0 = auto)|Výška základny (mm, 0 = auto)|Návštěvy|Průměr otvoru pro kabel (mm)|Stohovatelné krabičky|Vůle stohování (mm)|Výška stohovací patky (mm)|Typ krabičky|Prázdná|S přihrádkami|Otevřená přední část|Šířka okna (mm, 0 = bez okna)|Výška okna (mm)|Odsazení okna od dna (mm)|Zaoblení okna (mm)|Text na přední straně|Automaticky vycentrovat text|Posun textu vodorovně (mm)|Posun textu svisle (mm)|Nízká zásobní krabička|Krabička s oknem a popiskem|Přihrádková krabička|Otevřený zásobník|Dózy se závitem|Průměr dózy (mm)|Výška dózy (mm)|Stoupání závitu (mm)|Hloubka závitu (mm)|Výška závitu (mm)|Tolerance závitu (mm)|Tloušťka stěny víčka (mm)|Zdobení|Bez zdobení|Vlny|Plástev|Obloučky|Zdobit|Dózu|Víčko|Dózu i víčko|Velikost vzoru (mm)|Výška vzoru (mm)|Text na boku dózy|Výška pásu textu (mm)|Úhel textu na dóze (°)|Kulatá dóza hladká|Dóza s vlnami|Plástvová dóza|Dóza s obloučky a popiskem|Malá dóza se závitem|Adaptér pro Dyson|Model Dysonu|Dyson V7 / V8 / V10 / V11 / V12 / V15 (rychloupínací)|Dyson V6 / DC (odpružený kolíček)|Trubka bez zámku / ruční vysavač|Vlastní rozměry|Vnější průměr Dyson konce (mm)|Vnitřní průměr Dyson konce (mm)|Délka Dyson konce (mm)|Zámek|Bez zámku (třecí uchycení)|Záchytné okno|Kolíkový otvor|Výstupek (západka)|Poloha zámku od okraje (mm)|Šířka zámku / průměr kolíku (mm)|Výška zámku (mm)|Úhel zámku (°)|Druhý zámek na opačné straně|Tolerance uchycení (mm)|Druhý konec|Zástrčka (vkládá se do hubice)|Objímka (nasazuje se na hubici)|Průměr druhého konce (mm)|Tloušťka stěny druhého konce (mm)|Délka druhého konce (mm)|Typ přechodu|Kónický přechod|Zkosení 45° (nejkratší bez podpor)|Zakřivený přechod|Délka přechodu (mm)|Počet zajišťovacích drážek|Hloubka drážek (mm)|Dyson na hubici Ø32|Dyson na hubici Ø35|Dyson na hadici Ø38 (objímka)|Dyson V6 na univerzální 32|Dyson trubka na objímku Ø40|Ověřený z veřejných zdrojů je jen průměr 35/31 mm kmenu Dyson V7+; ostatní rozměry jsou odhad. Změř svůj kus a uprav posuvníky.|Stojánek na teploměr|Otvor pro tělo teploměru (mm)|Průměr rámečku teploměru (mm)|Hloubka teploměru (mm)|Zapuštění rámečku (mm)|Tloušťka přední desky (mm)|Tolerance otvoru (mm)|Tvar stojánku|Oblouk|Kruh s plochým dnem|Zaoblený obdélník|Šestiúhelník|Hloubka stojánku (mm)|Drážky kolem otvoru (počet)|Kroužky|Oblouk hladký|Oblouk s plástvemi|Kruh s drážkami|Hranatý s vlnkami|Šestiúhelník s kroužky|Teploměr XF001: rámeček Ø45 mm, tělo Ø41,9 mm, hloubka 14 mm. Tiskne se přední stranou dolů bez podpor. Záda jsou otevřená (výměna baterie). Tloušťku přední desky a zapuštění rámečku uprav podle svého kusu.|Náklon stojánku dozadu (°)|Náklon je příliš velký pro tento tvar. Zmenši ho nebo zvětši stojánek.|Hubice pro vysavače|Kategorie připojení|Univerzální hubice|Dyson hubice|Univerzální průměr trubice|32 mm|35 mm|36 mm|38 mm|Vlastní rozměr|Způsob spojení|Zasunutí do trubice (zadej VNITŘNÍ průměr trubice)|Nasazení přes trubici (zadej VNĚJŠÍ průměr trubice)|Kuželové zasunutí (zadej VNITŘNÍ průměr trubice)|Rozměr trubice (mm)|Vůle spoje (mm)|Délka zasunutí (mm)|Tloušťka stěny (mm)|Zúžení kužele (mm)|Typ hubice|Štěrbinová|Podlahová|Čalounění|Zahnutá|Rohová (L)|Pod nábytek|Kruhová|Kartáčová|Šířka sacího otvoru (mm)|Výška sacího otvoru (mm)|Délka přechodu (mm)|Délka těla (mm)|Úhel zahnutí (°)|Poloměr ohybu (mm)|Délka za ohybem (mm)|Zaoblení hran (2 = ovál, 10 = hranatý)|Rovina ohybu|Přes úzký rozměr|Přes široký rozměr|Model Dysonu|V7 / V8 / V10 / V11 / V12 (adaptér podle S. Mackieho)|V6 / DC (starší typ)|V12 Detect Slim|Gen5detect|V16|Vlastní rozměry|Otvor štětin (mm)|Otvorů v kruhu|Počet kruhů|Sací otvor (poměr)|Nejtenčí stěna|Stěna je tenčí než 1,2 mm. Zvyš tloušťku stěny nebo výšku otvoru.|Sací kanál je příliš úzký (min. 3 mm).|Štěrbinová krátká|Štěrbinová extra úzká a dlouhá|Podlahová široká|Na čalounění|Zahnutá 45°|Rohová L 90°|Pod nábytek plochá|Kartáčová|Rychloupínací rozhraní nástrojů Dyson s promáčknutelným tlačítkem a ohebným jazýčkem. Podle seznamů kompatibility Dysonu je stejné u V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect a Outsize. Nehodí se pro V6/DC ani V16 Piston (jiný systém). Geometrie podle návrhu Stuarta Mackieho (Thingiverse, V7–V12) z jeho OpenSCAD souboru, nevytištěno ani neověřeno na vysavači. Nutný fyzický test.|NEOVĚŘENO: pro tento profil nemám spolehlivý podklad. Změř svůj kus a zadej rozměry ručně.|Přechod prodloužen na 45° (bez podpor): |Tloušťka stěny adaptéru (mm)|Průměr prodloužení (mm)|Délka prodloužení (mm)|Zúžení konce prodloužení (mm)|Licence předlohy: CC BY-NC-SA 4.0 (nekomerční, se stejnou licencí). Pro komerční využití si ověř souhlas autora, Stuarta Mackieho.|Dyson štěrbinová hubice|Dyson podlahová hubice|Dyson hubice na čalounění|Univerzální kónický (28–36 mm)|Nejmenší průměr trubice (mm)|Největší průměr trubice (mm)|Délka kužele (mm)|Typ nástavce|Kužel do trubice (měří se VNITŘNÍ průměr)|Kuželová objímka přes trubici (měří se VNĚJŠÍ průměr)|Náběh na špičce (mm)|Vůle krajních průměrů (mm)|Zaklínění od špičky: |Zaklínění od ústí: |Univerzální 28–36 štěrbinová|Univerzální 28–36 podlahová|Největší průměr musí být větší než nejmenší.|Úhel kužele (na stranu): |Fidgety|Typ fidgetu|Planetový převod|Ozubený pás (smyčka)|Soustředné prstence|Ozubený váleček|Kapesní kaskáda kol|Velikost ruky|Dětská ruka|Dospělá ruka|Vlastní|Vlastní měřítko (%)|Počet satelitů|Počet koleček (smyčka)|Počet prstenců|Počet koleček|Počet zubů kolečka|Zuby slunečního kola (min.)|Typ ozubení|Šípové (zámek v ose Z)|Přímé s V-zámkem|Šípové + rýhovaný grip|Hloubka V-drážky (mm)|Výška modelu (mm)|Zkosení vnějších hran (mm)|Tisková vůle (mm)|Styl obrysu|Hladký kruh|Šestiúhelník|Ergonomické vybrání pro prsty|Tloušťka vnější stěny (mm)|Madlo (krytka) uprostřed|Vnější průměr (mm)|Uspořádání|Řada|V 120°|V 90°|Vyčnívání koleček (mm)|Průhledný model|Řez modelem|Výška řezu (%)|Otestovat mechanismus|Zastavit test|Rám|Kolečka|Střed|Zuby (slunce / satelity / prstenec): |Zuby: |Rozměr: |Stěna je příliš tenká pro vybrání, vybrání jsou vynechána.|Střed je příliš malý, zvyš počet zubů nebo modul.|Modul zubu byl zvětšen, aby zuby měly aspoň 1,2 mm.|Prstence byly upraveny, aby měly stěnu aspoň 1,2 mm.|Počet zubů slunečního kola byl upraven, aby satelity přesně zapadly a nekolidovaly.|Výška je příliš malá pro V-zámek, zvyš výšku.|Prstenců: |Přímé zuby drží v ose Z V-zámek na bocích zubů.|Modul zubu (mm)|Hladký povrch|Rýhovaný grip|Planetový spinner|Dětský planetový spinner|Planetový, přímé zuby|Ozubený pás 12 koleček|Gyro prstence 4|Váleček 8 koleček|Kapesní kaskáda V 120°|Kapesní kaskáda řada 4|Počet zubů byl zvýšen, aby se do středu vešel náboj.|Zkosení, rýhy nebo vybrání byly omezeny, aby stěna měla aspoň 1,2 mm.|Autíčko|Zobrazení|Sestaveno|Rozložení na podložku|Karoserie|Sedan|Sport|Truck|Disky kol|5paprskový|Mesh (drátěný)|Převod Z1 / Z2: |osa: a = |miter pár Z = |Vzdálenost háčků: |Doporučená gumička (volná délka): |Mezera velké kolo–podvozek: |Úhel vstupní hřídele zvýšen na |Podvozek rozšířen na |Rozchod zvětšen na |Dish (odlehčené)|Rozvor (mm)|Rozchod (mm)|Šířka podvozku (mm)|Modul zubu m (mm)|Zuby pastorku Z2|Poměr do rychla Z1:Z2|Zuby miter kol (90°)|Vůle mezi zuby / backlash (mm)|Úhel vstupní hřídele (°)|clearance_loose – volné otáčení (mm)|clearance_snap – zacvaknutí (mm)|clearance_press – pevné nasazení (mm)|Průměr zadních kol (mm)|Průměr předních kol (mm)|Šířka kol (mm)|Tloušťka pneumatiky (mm)|Hloubka dezénu (mm)|Počet bloků dezénu|Stěna karoserie (mm)|Max. počet otáček gumičky|Natažení (%)|Rychlost animace|Rozpad dílů (%)|Skrýt karoserii|Řez (polovina auta)|Natáhnout|Jízda|Reset|Pauza|Natažení: |otáček|Podvozek a karoserie|Kola a ozubená kola|Pneumatiky, klipy, gumička|Sedan, 5paprskové disky|Sport, mesh disky|Truck, dish disky|Dragster, velká zadní kola|Zadní kola zvětšena na Ø |Rozvor zvětšen na ",
+en: "Box|Keychain|Width (mm)|Depth (mm)|Height (mm)|Walls (mm)|Floor (mm)|Lid (mm)|Lid lip (mm)|Clearance (mm)|Print-in-place hinge|Text|Font|Shape|Size (mm)|Thickness (mm)|Text relief (mm)|Text size (%)|Eyelet|Eyelet diameter (mm)|Download STL|Download sketch (PNG)|Inner space|Dimensions too small for lip and hinge.|Heart|Bat|Star|Circle|Rectangle|Set dimensions, check 3D view and download STL.|Drag to rotate|Insert with compartments|Columns|Rows|Divider thickness (mm)|Insert clearance (mm)|Insert height (mm)|Compartment|No hinge (separate lid)|One hinge|Two hinges|Corner radius (mm)|Box Generator|Organizer Generator|Cylinder|Cube|Cuboid|Diameter (mm)|Side (mm)|Top chamfer (mm)|Colors|Body|Lid|Insert|Language|Units|Number of compartments|Dimensions too small.|Small box|Jewelry box|Large box|Flat case|Pencil cup|Desk organizer|Cube holder|Round caddy|Presets|Edit|Fluting|None|Rounded|Square|Flute direction|Vertical|Horizontal|Flute width (mm)|Flute spacing (mm)|Flute height (mm)|Fluted box|Ribbed case|Fluted cup|Ribbed organizer|Vase generator|Lamp generator|Base diameter (mm)|Max diameter (mm)|Body shape|Wall thickness (mm)|Waves/ribs count|Wave depth (mm)|Spiral twist (°)|Surface texture|Minimalist vase|Wavy vase|Spiral vase|Ribbed vase|Geometric vase|Smooth|Wavy|Ribbed|Diamond|Shade diameter (mm)|Hole size (mm)|Pattern density|Geometric pattern type|Shade pattern|Modern geometric lamp|Wavy lamp|Ribbed lamp|Organic lamp|Perforated lamp|Grid|Concentric|Organic cells|Notice: This lamp shade is designed exclusively for low-temperature LED light sources (LED bulbs or LED strips). Do not use with traditional incandescent bulbs producing high heat!|Straight|Bulging|Conical|Hourglass|Teardrop|S-Curve|Three hinges|Small parts box|Memory card box|Tall pen holder|Low drawer tray|Organic S-vase|Wide spiral bowl|Perforated cylinder lamp|Spiral ambient lamp|Smooth shading in preview|Spiral|Perforated|Organic|Zig-zag|Desk organizer|Note width (mm)|Note depth (mm)|Note clearance (mm)|Right section width (mm)|Envelope slot (mm)|Scissors slot (mm)|Number of pen cups|Notes tray wall height (mm)|Envelope slot front height (mm)|Finger notch (mm)|For 95 × 95 notes|Compact|Large workstation|Payments in sight|Drawer insert|Drawer width (mm)|Drawer depth (mm)|First column ratio|Divider height (%)|Cutlery tray 3 × 2|Workshop drawer 4 × 3|Case with wide section|Flat small-parts tray|Split into parts (larger than bed)|Print bed width (mm)|Seam wall thickness (mm)|Pins per seam|Pin diameter (mm)|Back section depth (mm)|Edges|Dimensions|Click = add divider, drag = move, double-click = delete|┃ Vertical|━ Horizontal|Irregular layout|Closing simulation|Play|Lid angle (°)|The lid closes without collision.|Collision at angle |Joint type|Hidden pins|Dovetail (slide in from above)|Light source base|No base|Puck light Ø63 × 27.6|LED lamp kit Ø61 × 8|E14 socket|E27 socket|Cable hole|Hole position (°)|Shade height and diameter were adjusted for the chosen source. Check the E14/E27 socket dimensions against your part and use LED bulbs only.|Puck light lamp|LED lamp kit lamp|E14 socket lamp|E27 socket lamp|Socket hole Ø (mm, 0 = auto)|Base height (mm, 0 = auto)|Visits|Cable hole diameter (mm)|Stackable boxes|Stacking clearance (mm)|Stacking foot height (mm)|Box type|Empty|With compartments|Open front|Window width (mm, 0 = no window)|Window height (mm)|Window offset from bottom (mm)|Window corner radius (mm)|Front text|Auto-center text|Text offset horizontal (mm)|Text offset vertical (mm)|Low storage box|Box with window and label|Compartment box|Open bin|Screw-top jars|Jar diameter (mm)|Jar height (mm)|Thread pitch (mm)|Thread depth (mm)|Thread height (mm)|Thread tolerance (mm)|Lid wall thickness (mm)|Decoration|No decoration|Waves|Honeycomb|Arches|Decorate|Jar|Lid|Jar and lid|Pattern size (mm)|Pattern height (mm)|Text on the jar side|Text band height (mm)|Text angle on jar (°)|Plain round jar|Jar with waves|Honeycomb jar|Jar with arches and label|Small screw-top jar|Dyson adapter|Dyson model|Dyson V7 / V8 / V10 / V11 / V12 / V15 (quick release)|Dyson V6 / DC (spring pin)|Plain tube / handheld vacuum|Custom dimensions|Dyson end outer diameter (mm)|Dyson end inner diameter (mm)|Dyson end length (mm)|Lock|No lock (friction fit)|Catch window|Pin hole|Bump (latch)|Lock position from edge (mm)|Lock width / pin diameter (mm)|Lock height (mm)|Lock angle (°)|Second lock on opposite side|Fit tolerance (mm)|Other end|Plug (inserts into the nozzle)|Socket (slides over the nozzle)|Other end diameter (mm)|Other end wall thickness (mm)|Other end length (mm)|Transition type|Conical transition|45° chamfer (shortest without supports)|Curved transition|Transition length (mm)|Number of locking grooves|Groove depth (mm)|Dyson to Ø32 nozzle|Dyson to Ø35 nozzle|Dyson to Ø38 hose (socket)|Dyson V6 to universal 32|Dyson tube to Ø40 socket|Only the 35/31 mm diameter of the Dyson V7+ stub is confirmed from public sources; other values are estimates. Measure your part and adjust the sliders.|Thermometer stand|Thermometer body hole (mm)|Thermometer frame diameter (mm)|Thermometer depth (mm)|Frame recess (mm)|Front plate thickness (mm)|Hole tolerance (mm)|Stand shape|Arch|Round with flat base|Rounded rectangle|Hexagon|Stand depth (mm)|Grooves around the hole (count)|Rings|Plain arch|Arch with honeycomb|Round with grooves|Square with waves|Hexagon with rings|Thermometer XF001: frame Ø45 mm, body Ø41.9 mm, depth 14 mm. Print front side down, no supports. The back is open (battery change). Adjust the front plate thickness and frame recess to your part.|Stand tilt backwards (°)|The tilt is too large for this shape. Reduce it or make the stand larger.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Dyson crevice nozzle|Dyson floor nozzle|Dyson upholstery nozzle|Universal tapered (28–36 mm)|Smallest tube diameter (mm)|Largest tube diameter (mm)|Cone length (mm)|Adapter type|Cone into the tube (INNER diameter is measured)|Tapered sleeve over the tube (OUTER diameter is measured)|Lead-in at the tip (mm)|Clearance at the range limits (mm)|Wedges in, from the tip: |Wedges in, from the opening: |Universal 28–36 crevice|Universal 28–36 floor|The largest diameter must be greater than the smallest.|Cone angle (per side): |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm.|Rubber-band car|View|Assembled|Print layout|Body|Sedan|Sport|Truck|Wheel discs|5-spoke|Mesh|Gear ratio Z1 / Z2: |axis: a = |miter pair Z = |Hook distance: |Recommended band (free length): |Gap big gear to chassis: |Input shaft angle raised to |Chassis widened to |Track widened to |Dish (lightened)|Wheelbase (mm)|Track (mm)|Chassis width (mm)|Tooth module m (mm)|Pinion teeth Z2|Overdrive ratio Z1:Z2|Miter gear teeth (90°)|Tooth backlash (mm)|Input shaft angle (°)|clearance_loose – free rotation (mm)|clearance_snap – snap fit (mm)|clearance_press – press fit (mm)|Rear wheel diameter (mm)|Front wheel diameter (mm)|Wheel width (mm)|Tire thickness (mm)|Tread depth (mm)|Tread blocks|Body wall (mm)|Max. band turns|Wind amount (%)|Animation speed|Explode parts (%)|Hide body|Section (half car)|Wind up|Drive|Reset|Pause|Wound: |turns|Chassis and body|Wheels and gears|Tires, clips, band|Sedan, 5-spoke discs|Sport, mesh discs|Truck, dish discs|Dragster, big rear wheels|Rear wheels enlarged to Ø |Wheelbase increased to ",
+de: "Box|Schlüsselanhänger|Breite (mm)|Tiefe (mm)|Höhe (mm)|Wände (mm)|Boden (mm)|Deckel (mm)|Deckelrand (mm)|Spiel (mm)|Print-in-Place-Scharnier|Text|Schriftart|Form|Größe (mm)|Dicke (mm)|Texthöhe (mm)|Textgröße (%)|Öse|Ösendurchmesser (mm)|STL herunterladen|Skizze herunterladen (PNG)|Innenraum|Maße zu klein für Rand und Scharnier.|Herz|Fledermaus|Stern|Kreis|Rechteck|Maße einstellen, 3D-Ansicht prüfen und STL herunterladen.|Zum Drehen ziehen|Einsatz mit Fächern|Spalten|Reihen|Trennwände (mm)|Spiel des Einsatzes (mm)|Einsatzhöhe (mm)|Fach|Kein Scharnier (loser Deckel)|Ein Scharnier|Zwei Scharniere|Eckenradius (mm)|Boxen-Generator|Organizer-Generator|Zylinder|Würfel|Quader|Durchmesser (mm)|Seite (mm)|Kantenfase oben (mm)|Farben|Körper|Deckel|Einsatz|Sprache|Einheiten|Anzahl der Fächer|Maße zu klein.|Kleine Box|Schmuckkästchen|Große Box|Flache Dose|Stiftebecher|Schreibtisch-Organizer|Würfelhalter|Runder Organizer|Vorlagen|Bearbeiten|Riffelung|Keine|Gerundet|Eckig|Riffelrichtung|Senkrecht|Waagerecht|Riffelbreite (mm)|Riffelabstand (mm)|Riffelhöhe (mm)|Gerillte Box|Geriffelte Dose|Gerillter Becher|Geriffelter Organizer|Vasen-Generator|Lampen-Generator|Basisdurchmesser (mm)|Max. Durchmesser (mm)|Körperform|Wandstärke (mm)|Wellen-/Rippenanzahl|Wellentiefe (mm)|Spiraldrehung (°)|Oberflächenstruktur|Minimalistische Vase|Wellen-Vase|Spiral-Vase|Gerippte Vase|Geometrische Vase|Glatt|Wellig|Gerippt|Diamant|Schirmdurchmesser (mm)|Lochgröße (mm)|Musterdichte|Geometrischer Mustertyp|Schirmmuster|Moderne Geometrie-Lampe|Wellen-Lampe|Gerippte Lampe|Organische Lampe|Perforierte Lampe|Gitter|Konzentrisch|Organische Zellen|Hinweis: Dieser Lampenschirm ist ausschließlich für Niedertemperatur-LED-Leuchtmittel entwickelt. Nicht mit klassischen Glühlampen verwenden!|Gerade|Bauchig|Konisch|Sanduhr|Tropfen|S-Kurve|Drei Scharniere|Kleinteile-Box|Speicherkarten-Box|Hoher Stiftehalter|Flache Schubladenschale|Organische S-Vase|Breite Spiralschale|Zylinderlampe mit Lochmuster|Spiral-Stimmungsleuchte|Weiche Schattierung in der Vorschau|Spirale|Perforiert|Organisch|Zickzack|Schreibtisch-Organizer|Zettelbreite (mm)|Zetteltiefe (mm)|Spiel Zettel (mm)|Breite rechter Bereich (mm)|Briefumschlagfach (mm)|Scherenfach (mm)|Anzahl Stiftebecher|Wandhöhe Zettelfach (mm)|Vorderwandhöhe Briefumschlagfach (mm)|Fingeraussparung (mm)|Für Zettel 95 × 95|Kompakt|Großer Arbeitsplatz|Zahlungen im Blick|Schubladeneinsatz|Schubladenbreite (mm)|Schubladentiefe (mm)|Verhältnis erste Spalte|Trennwandhöhe (%)|Besteckkasten 3 × 2|Werkstattschublade 4 × 3|Koffer mit breitem Fach|Flache Kleinteileschale|In Teile teilen (größer als Druckbett)|Druckbettbreite (mm)|Wandstärke an der Naht (mm)|Stifte pro Naht|Stiftdurchmesser (mm)|Tiefe hinterer Bereich (mm)|Kanten|Maße|Klick = Trennwand hinzufügen, Ziehen = verschieben, Doppelklick = löschen|┃ Senkrecht|━ Waagerecht|Unregelmäßige Aufteilung|Schließsimulation|Abspielen|Deckelwinkel (°)|Der Deckel schließt ohne Kollision.|Kollision bei Winkel |Verbindungsart|Versteckte Stifte|Schwalbenschwanz (von oben einschieben)|Sockel für Lichtquelle|Kein Sockel|Puck-Licht Ø63 × 27,6|LED-Lampenset Ø61 × 8|E14-Fassung|E27-Fassung|Kabelöffnung|Position der Öffnung (°)|Höhe und Durchmesser des Schirms wurden an die Lichtquelle angepasst. Maße der E14/E27-Fassung am eigenen Teil prüfen und nur LED-Lampen verwenden.|Lampe für Puck-Licht|Lampe für LED-Lampenset|Lampe mit E14-Fassung|Lampe mit E27-Fassung|Fassungsloch Ø (mm, 0 = auto)|Sockelhöhe (mm, 0 = auto)|Besuche|Kabelloch-Durchmesser (mm)|Stapelbare Boxen|Stapelspiel (mm)|Höhe des Stapelfußes (mm)|Boxtyp|Leer|Mit Fächern|Offene Front|Fensterbreite (mm, 0 = kein Fenster)|Fensterhöhe (mm)|Fensterabstand vom Boden (mm)|Fensterradius (mm)|Text auf der Front|Text automatisch zentrieren|Textversatz horizontal (mm)|Textversatz vertikal (mm)|Flache Vorratsbox|Box mit Fenster und Beschriftung|Fächerbox|Offener Behälter|Schraubdosen|Dosendurchmesser (mm)|Dosenhöhe (mm)|Gewindesteigung (mm)|Gewindetiefe (mm)|Gewindehöhe (mm)|Gewindetoleranz (mm)|Wandstärke des Deckels (mm)|Verzierung|Keine Verzierung|Wellen|Waben|Bögen|Verzieren|Dose|Deckel|Dose und Deckel|Mustergröße (mm)|Musterhöhe (mm)|Text an der Dosenseite|Höhe des Textbands (mm)|Textwinkel an der Dose (°)|Glatte runde Dose|Dose mit Wellen|Wabendose|Dose mit Bögen und Etikett|Kleine Schraubdose|Dyson-Adapter|Dyson-Modell|Dyson V7 / V8 / V10 / V11 / V12 / V15 (Schnellverschluss)|Dyson V6 / DC (Federstift)|Glattes Rohr / Handstaubsauger|Eigene Maße|Außendurchmesser Dyson-Ende (mm)|Innendurchmesser Dyson-Ende (mm)|Länge Dyson-Ende (mm)|Verriegelung|Ohne Verriegelung (Reibschluss)|Rastfenster|Stiftloch|Nase (Rast)|Position der Verriegelung vom Rand (mm)|Breite der Verriegelung / Stiftdurchmesser (mm)|Höhe der Verriegelung (mm)|Winkel der Verriegelung (°)|Zweite Verriegelung gegenüber|Passungstoleranz (mm)|Anderes Ende|Stecker (in die Düse)|Muffe (über die Düse)|Durchmesser anderes Ende (mm)|Wandstärke anderes Ende (mm)|Länge anderes Ende (mm)|Übergangsart|Konischer Übergang|45°-Fase (kürzester Weg ohne Stützen)|Geschwungener Übergang|Länge des Übergangs (mm)|Anzahl der Rillen|Rillentiefe (mm)|Dyson auf Ø32-Düse|Dyson auf Ø35-Düse|Dyson auf Ø38-Schlauch (Muffe)|Dyson V6 auf Universal 32|Dyson-Rohr auf Ø40-Muffe|Nur der Durchmesser 35/31 mm des Dyson-V7+-Stutzens ist aus öffentlichen Quellen belegt; die übrigen Werte sind Schätzungen. Eigenes Teil nachmessen und Regler anpassen.|Thermometer-Ständer|Loch für den Thermometerkörper (mm)|Durchmesser des Thermometerrahmens (mm)|Tiefe des Thermometers (mm)|Rahmenvertiefung (mm)|Dicke der Frontplatte (mm)|Lochtoleranz (mm)|Ständerform|Bogen|Rund mit flachem Boden|Abgerundetes Rechteck|Sechseck|Ständertiefe (mm)|Rillen um das Loch (Anzahl)|Ringe|Bogen glatt|Bogen mit Waben|Rund mit Rillen|Eckig mit Wellen|Sechseck mit Ringen|Thermometer XF001: Rahmen Ø45 mm, Körper Ø41,9 mm, Tiefe 14 mm. Mit der Vorderseite nach unten ohne Stützen drucken. Die Rückseite ist offen (Batteriewechsel). Frontplattendicke und Rahmenvertiefung an das eigene Teil anpassen.|Neigung des Ständers nach hinten (°)|Die Neigung ist für diese Form zu groß. Verkleinern oder den Ständer vergrößern.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Dyson-Fugendüse|Dyson-Bodendüse|Dyson-Polsterdüse|Universell konisch (28–36 mm)|Kleinster Rohrdurchmesser (mm)|Größter Rohrdurchmesser (mm)|Länge des Kegels (mm)|Adaptertyp|Kegel ins Rohr (INNENdurchmesser wird gemessen)|Konische Muffe über das Rohr (AUSSENdurchmesser wird gemessen)|Einführschräge an der Spitze (mm)|Spiel an den Bereichsgrenzen (mm)|Klemmt sich fest, ab der Spitze: |Klemmt sich fest, ab der Öffnung: |Universal 28–36 Fugendüse|Universal 28–36 Bodendüse|Der größte Durchmesser muss größer als der kleinste sein.|Kegelwinkel (pro Seite): |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm.|Rubber-band car|View|Assembled|Print layout|Body|Sedan|Sport|Truck|Wheel discs|5-spoke|Mesh|Gear ratio Z1 / Z2: |axis: a = |miter pair Z = |Hook distance: |Recommended band (free length): |Gap big gear to chassis: |Input shaft angle raised to |Chassis widened to |Track widened to |Dish (lightened)|Wheelbase (mm)|Track (mm)|Chassis width (mm)|Tooth module m (mm)|Pinion teeth Z2|Overdrive ratio Z1:Z2|Miter gear teeth (90°)|Tooth backlash (mm)|Input shaft angle (°)|clearance_loose – free rotation (mm)|clearance_snap – snap fit (mm)|clearance_press – press fit (mm)|Rear wheel diameter (mm)|Front wheel diameter (mm)|Wheel width (mm)|Tire thickness (mm)|Tread depth (mm)|Tread blocks|Body wall (mm)|Max. band turns|Wind amount (%)|Animation speed|Explode parts (%)|Hide body|Section (half car)|Wind up|Drive|Reset|Pause|Wound: |turns|Chassis and body|Wheels and gears|Tires, clips, band|Sedan, 5-spoke discs|Sport, mesh discs|Truck, dish discs|Dragster, big rear wheels|Rear wheels enlarged to Ø |Wheelbase increased to ",
+es: "Caja|Llavero|Ancho (mm)|Fondo (mm)|Alto (mm)|Paredes (mm)|Base (mm)|Tapa (mm)|Labio de la tapa (mm)|Holgura (mm)|Bisagra print-in-place|Texto|Fuente|Forma|Tamaño (mm)|Grosor (mm)|Relieve del texto (mm)|Tamaño del texto (%)|Anilla|Diámetro de la anilla (mm)|Descargar STL|Descargar boceto (PNG)|Espacio interior|Medidas demasiado pequeñas para el labio y la bisagra.|Corazón|Murciélago|Estrella|Círculo|Rectángulo|Ajusta medidas, revisa 3D y descarga STL.|Arrastra para girar|Inserto con compartimentos|Columnas|Filas|Divisiones (mm)|Holgura del inserto (mm)|Altura del inserto (mm)|Compartimento|Sin bisagra (tapa suelta)|Una bisagra|Dos bisagras|Radio de esquinas (mm)|Generador de Cajas|Generador de Organizadores|Cilindro|Cubo|Prisma|Diámetro (mm)|Lado (mm)|Chaflán superior (mm)|Colores|Cuerpo|Tapa|Inserto|Idioma|Unidades|Número de compartimentos|Medidas demasiado pequeñas.|Caja pequeña|Joyero|Caja grande|Caja plana|Vaso para lápices|Organizador de escritorio|Soporte cúbico|Organizador redondo|Modelos predefinidos|Editar|Estriado|Ninguno|Redondeado|Cuadrado|Dirección del estriado|Vertical|Horizontal|Ancho del estriado (mm)|Separación (mm)|Altura del estriado (mm)|Caja estriada|Caja acanalada|Vaso estriado|Organizador acanalado|Generador de jarrones|Generador de lámparas|Diámetro de la base (mm)|Diámetro máx (mm)|Forma del cuerpo|Grosor de pared (mm)|Nº de ondas/nervios|Profundidad de onda (mm)|Torsión espiral (°)|Textura superficial|Jarrón minimalista|Jarrón ondulado|Jarrón en espiral|Jarrón acanalado|Jarrón geométrico|Liso|Ondulado|Acanalado|Diamante|Diámetro pantalla (mm)|Tamaño de orificios (mm)|Densidad de patrón|Tipo patrón geométrico|Patrón pantalla|Lámpara geométrica|Lámpara ondulada|Lámpara acanalada|Lámpara orgánica|Lámpara perforada|Rejilla|Concéntrico|Células orgánicas|Aviso: Esta pantalla está diseñada exclusivamente para fuentes LED de baja temperatura. ¡No usar con bombillas incandescentes!|Recto|Abombado|Cónico|Reloj de arena|Gota|Curva S|Tres bisagras|Caja para piezas pequeñas|Caja para tarjetas de memoria|Portalápices alto|Bandeja baja para cajón|Jarrón orgánico en S|Cuenco espiral ancho|Lámpara cilíndrica perforada|Lámpara ambiental en espiral|Sombreado suave en la vista previa|Espiral|Perforado|Orgánico|Zigzag|Organizador de escritorio|Ancho de las notas (mm)|Fondo de las notas (mm)|Holgura de notas (mm)|Ancho de la parte derecha (mm)|Compartimento para sobres (mm)|Ranura para tijeras (mm)|Número de vasos para lápices|Altura de paredes de notas (mm)|Altura frontal de sobres (mm)|Muesca para dedos (mm)|Para notas de 95 × 95|Compacto|Escritorio grande|Pagos a la vista|Inserto para cajón|Ancho del cajón (mm)|Fondo del cajón (mm)|Proporción de la primera columna|Altura de divisiones (%)|Cubertero 3 × 2|Cajón de taller 4 × 3|Maletín con sección ancha|Bandeja plana para piezas pequeñas|Dividir en piezas (mayor que la cama)|Ancho de la cama (mm)|Grosor de pared en la unión (mm)|Pasadores por unión|Diámetro del pasador (mm)|Fondo de la parte trasera (mm)|Bordes|Cotas|Clic = añadir división, arrastrar = mover, doble clic = borrar|┃ Vertical|━ Horizontal|Distribución irregular|Simulación de cierre|Reproducir|Ángulo de la tapa (°)|La tapa cierra sin colisión.|Colisión en el ángulo |Tipo de unión|Pasadores ocultos|Cola de milano (insertar desde arriba)|Base para fuente de luz|Sin base|Luz puck Ø63 × 27,6|Kit de lámpara LED Ø61 × 8|Portalámparas E14|Portalámparas E27|Orificio para cable|Posición del orificio (°)|Se ajustaron la altura y el diámetro de la pantalla a la fuente elegida. Comprueba las medidas del portalámparas E14/E27 y usa solo bombillas LED.|Lámpara para luz puck|Lámpara para kit LED|Lámpara con portalámparas E14|Lámpara con portalámparas E27|Orificio del portalámparas Ø (mm, 0 = auto)|Altura de la base (mm, 0 = auto)|Visitas|Diámetro del orificio para cable (mm)|Cajas apilables|Holgura de apilado (mm)|Altura del pie de apilado (mm)|Tipo de caja|Vacía|Con compartimentos|Frente abierto|Ancho de la ventana (mm, 0 = sin ventana)|Alto de la ventana (mm)|Distancia de la ventana al fondo (mm)|Radio de la ventana (mm)|Texto frontal|Centrar texto automáticamente|Desplazamiento horizontal del texto (mm)|Desplazamiento vertical del texto (mm)|Caja baja de almacenaje|Caja con ventana y etiqueta|Caja con compartimentos|Contenedor abierto|Botes con rosca|Diámetro del bote (mm)|Altura del bote (mm)|Paso de rosca (mm)|Profundidad de rosca (mm)|Altura de rosca (mm)|Tolerancia de rosca (mm)|Grosor de pared de la tapa (mm)|Decoración|Sin decoración|Ondas|Panal|Arcos|Decorar|Bote|Tapa|Bote y tapa|Tamaño del patrón (mm)|Altura del patrón (mm)|Texto en el lateral del bote|Altura de la banda de texto (mm)|Ángulo del texto en el bote (°)|Bote redondo liso|Bote con ondas|Bote de panal|Bote con arcos y etiqueta|Bote pequeño con rosca|Adaptador Dyson|Modelo Dyson|Dyson V7 / V8 / V10 / V11 / V12 / V15 (liberación rápida)|Dyson V6 / DC (pasador con resorte)|Tubo liso / aspirador de mano|Medidas propias|Diámetro exterior del extremo Dyson (mm)|Diámetro interior del extremo Dyson (mm)|Longitud del extremo Dyson (mm)|Bloqueo|Sin bloqueo (ajuste por fricción)|Ventana de enganche|Orificio para pasador|Saliente (pestillo)|Posición del bloqueo desde el borde (mm)|Ancho del bloqueo / diámetro del pasador (mm)|Altura del bloqueo (mm)|Ángulo del bloqueo (°)|Segundo bloqueo en el lado opuesto|Tolerancia de ajuste (mm)|Otro extremo|Macho (entra en la boquilla)|Hembra (cubre la boquilla)|Diámetro del otro extremo (mm)|Grosor de pared del otro extremo (mm)|Longitud del otro extremo (mm)|Tipo de transición|Transición cónica|Chaflán de 45° (el más corto sin soportes)|Transición curva|Longitud de la transición (mm)|Número de ranuras de sujeción|Profundidad de las ranuras (mm)|Dyson a boquilla Ø32|Dyson a boquilla Ø35|Dyson a manguera Ø38 (hembra)|Dyson V6 a universal 32|Tubo Dyson a hembra Ø40|Solo el diámetro 35/31 mm del acople Dyson V7+ está confirmado en fuentes públicas; el resto son estimaciones. Mide tu pieza y ajusta los controles.|Soporte para termómetro|Orificio para el cuerpo del termómetro (mm)|Diámetro del marco del termómetro (mm)|Profundidad del termómetro (mm)|Rebaje del marco (mm)|Grosor de la placa frontal (mm)|Tolerancia del orificio (mm)|Forma del soporte|Arco|Redondo con base plana|Rectángulo redondeado|Hexágono|Profundidad del soporte (mm)|Ranuras alrededor del orificio (cantidad)|Anillos|Arco liso|Arco con panal|Redondo con ranuras|Cuadrado con ondas|Hexágono con anillos|Termómetro XF001: marco Ø45 mm, cuerpo Ø41,9 mm, profundidad 14 mm. Se imprime con la cara frontal hacia abajo, sin soportes. La parte trasera está abierta (cambio de pila). Ajusta el grosor de la placa frontal y el rebaje del marco a tu pieza.|Inclinación del soporte hacia atrás (°)|La inclinación es demasiado grande para esta forma. Redúcela o agranda el soporte.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Boquilla de rendijas Dyson|Boquilla de suelo Dyson|Boquilla de tapicería Dyson|Universal cónico (28–36 mm)|Diámetro mínimo del tubo (mm)|Diámetro máximo del tubo (mm)|Longitud del cono (mm)|Tipo de adaptador|Cono dentro del tubo (se mide el diámetro INTERIOR)|Manguito cónico sobre el tubo (se mide el diámetro EXTERIOR)|Entrada en la punta (mm)|Holgura en los límites del rango (mm)|Se encaja desde la punta: |Se encaja desde la boca: |Universal 28–36 de rendijas|Universal 28–36 de suelo|El diámetro máximo debe ser mayor que el mínimo.|Ángulo del cono (por lado): |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm.|Rubber-band car|View|Assembled|Print layout|Body|Sedan|Sport|Truck|Wheel discs|5-spoke|Mesh|Gear ratio Z1 / Z2: |axis: a = |miter pair Z = |Hook distance: |Recommended band (free length): |Gap big gear to chassis: |Input shaft angle raised to |Chassis widened to |Track widened to |Dish (lightened)|Wheelbase (mm)|Track (mm)|Chassis width (mm)|Tooth module m (mm)|Pinion teeth Z2|Overdrive ratio Z1:Z2|Miter gear teeth (90°)|Tooth backlash (mm)|Input shaft angle (°)|clearance_loose – free rotation (mm)|clearance_snap – snap fit (mm)|clearance_press – press fit (mm)|Rear wheel diameter (mm)|Front wheel diameter (mm)|Wheel width (mm)|Tire thickness (mm)|Tread depth (mm)|Tread blocks|Body wall (mm)|Max. band turns|Wind amount (%)|Animation speed|Explode parts (%)|Hide body|Section (half car)|Wind up|Drive|Reset|Pause|Wound: |turns|Chassis and body|Wheels and gears|Tires, clips, band|Sedan, 5-spoke discs|Sport, mesh discs|Truck, dish discs|Dragster, big rear wheels|Rear wheels enlarged to Ø |Wheelbase increased to ",
+fr: "Boîte|Porte-clés|Largeur (mm)|Profondeur (mm)|Hauteur (mm)|Parois (mm)|Fond (mm)|Couvercle (mm)|Rebord du couvercle (mm)|Jeu (mm)|Charnière print-in-place|Texte|Police|Forme|Taille (mm)|Épaisseur (mm)|Relief du texte (mm)|Taille du texte (%)|Anneau|Diamètre de l’anneau (mm)|Télécharger le STL|Télécharger l’esquisse (PNG)|Espace intérieur|Dimensions trop petites pour le rebord et la charnière.|Cœur|Chauve-souris|Étoile|Cercle|Rectangle|Réglez les dimensions, vérifiez la 3D et téléchargez le STL.|Glisser pour tourner|Insert à compartiments|Colonnes|Rangées|Cloisons (mm)|Jeu de l’insert (mm)|Hauteur de l’insert (mm)|Compartiment|Sans charnière (couvercle séparé)|Une charnière|Deux charnières|Rayon des coins (mm)|Générateur de Boîtes|Générateur d’organiseurs|Cylindre|Cube|Pavé|Diamètre (mm)|Côté (mm)|Chanfrein supérieur (mm)|Couleurs|Corps|Couvercle|Insert|Langue|Unités|Nombre de compartiments|Dimensions trop petites.|Petite boîte|Boîte à bijoux|Grande boîte|Boîte plate|Pot à crayons|Organiseur de bureau|Support cubique|Organiseur rond|Modèles prêts|Modifier|Cannelures|Aucune|Arrondies|Carrées|Direction des cannelures|Verticale|Horizontale|Largeur des cannelures (mm)|Espacement (mm)|Hauteur des cannelures (mm)|Boîte cannelée|Boîte nervurée|Pot cannelé|Organiseur nervuré|Générateur de vases|Générateur de lampes|Diamètre de la base (mm)|Diamètre max (mm)|Forme du corps|Épaisseur de paroi (mm)|Nombre d’ondes/nervures|Profondeur d'onde (mm)|Torsion spirale (°)|Texture de surface|Vase minimaliste|Vase ondulé|Vase spiralé|Vase nervuré|Vase géométrique|Lisse|Ondulé|Nervuré|Diamant|Diamètre de l’abat-jour (mm)|Taille des trous (mm)|Densité du motif|Type de motif géométrique|Motif abat-jour|Lampe géométrique|Lampe ondulée|Lampe nervurée|Lampe organique|Lampe perforée|Grille|Concentrique|Cellules organiques|Avertissement : Cet abat-jour est conçu exclusivement pour des sources lumineuses LED basse température. Ne pas utiliser avec des ampoules à incandescence !|Droit|Bombé|Conique|Sablier|Goutte|Courbe S|Trois charnières|Boîte pour petites pièces|Boîte pour cartes mémoire|Grand pot à crayons|Plateau bas de tiroir|Vase organique en S|Grand bol spiralé|Lampe cylindrique perforée|Lampe d’ambiance en spirale|Ombrage doux dans l’aperçu|Spirale|Perforé|Organique|Zigzag|Organiseur de bureau|Largeur des notes (mm)|Profondeur des notes (mm)|Jeu des notes (mm)|Largeur de la partie droite (mm)|Compartiment enveloppes (mm)|Fente ciseaux (mm)|Nombre de pots à crayons|Hauteur des parois des notes (mm)|Hauteur avant du compartiment enveloppes (mm)|Encoche pour les doigts (mm)|Pour notes de 95 × 95|Compact|Grand poste de travail|Paiements bien visibles|Insert de tiroir|Largeur du tiroir (mm)|Profondeur du tiroir (mm)|Rapport de la première colonne|Hauteur des cloisons (%)|Range-couverts 3 × 2|Tiroir d’atelier 4 × 3|Mallette à grande section|Plateau plat pour petites pièces|Diviser en pièces (plus grand que le plateau)|Largeur du plateau (mm)|Épaisseur de paroi au joint (mm)|Goujons par joint|Diamètre du goujon (mm)|Profondeur de la partie arrière (mm)|Arêtes|Cotes|Clic = ajouter une cloison, glisser = déplacer, double-clic = supprimer|┃ Verticale|━ Horizontale|Disposition irrégulière|Simulation de fermeture|Lecture|Angle du couvercle (°)|Le couvercle se ferme sans collision.|Collision à l’angle |Type d’assemblage|Goujons cachés|Queue d’aronde (insertion par le haut)|Socle pour source lumineuse|Sans socle|Spot puck Ø63 × 27,6|Kit lampe LED Ø61 × 8|Douille E14|Douille E27|Trou pour câble|Position du trou (°)|La hauteur et le diamètre de l’abat-jour ont été ajustés à la source choisie. Vérifiez les dimensions de la douille E14/E27 et n’utilisez que des ampoules LED.|Lampe pour spot puck|Lampe pour kit LED|Lampe avec douille E14|Lampe avec douille E27|Trou de la douille Ø (mm, 0 = auto)|Hauteur du socle (mm, 0 = auto)|Visites|Diamètre du trou pour câble (mm)|Boîtes empilables|Jeu d’empilage (mm)|Hauteur du pied d’empilage (mm)|Type de boîte|Vide|Avec compartiments|Face avant ouverte|Largeur de la fenêtre (mm, 0 = sans fenêtre)|Hauteur de la fenêtre (mm)|Décalage de la fenêtre du fond (mm)|Rayon de la fenêtre (mm)|Texte en façade|Centrer le texte automatiquement|Décalage horizontal du texte (mm)|Décalage vertical du texte (mm)|Bac de rangement bas|Boîte avec fenêtre et étiquette|Boîte à compartiments|Bac ouvert|Pots à vis|Diamètre du pot (mm)|Hauteur du pot (mm)|Pas du filetage (mm)|Profondeur du filetage (mm)|Hauteur du filetage (mm)|Tolérance du filetage (mm)|Épaisseur de paroi du couvercle (mm)|Décoration|Sans décoration|Vagues|Nid d’abeille|Arcs|Décorer|Pot|Couvercle|Pot et couvercle|Taille du motif (mm)|Hauteur du motif (mm)|Texte sur le côté du pot|Hauteur de la bande de texte (mm)|Angle du texte sur le pot (°)|Pot rond lisse|Pot à vagues|Pot en nid d’abeille|Pot à arcs avec étiquette|Petit pot à vis|Adaptateur Dyson|Modèle Dyson|Dyson V7 / V8 / V10 / V11 / V12 / V15 (déverrouillage rapide)|Dyson V6 / DC (goupille à ressort)|Tube lisse / aspirateur à main|Dimensions personnalisées|Diamètre extérieur de l’embout Dyson (mm)|Diamètre intérieur de l’embout Dyson (mm)|Longueur de l’embout Dyson (mm)|Verrou|Sans verrou (ajustement par friction)|Fenêtre d’accrochage|Trou de goupille|Ergot (loquet)|Position du verrou depuis le bord (mm)|Largeur du verrou / diamètre de la goupille (mm)|Hauteur du verrou (mm)|Angle du verrou (°)|Deuxième verrou côté opposé|Tolérance d’ajustement (mm)|Autre extrémité|Mâle (entre dans la buse)|Femelle (se glisse sur la buse)|Diamètre de l’autre extrémité (mm)|Épaisseur de paroi de l’autre extrémité (mm)|Longueur de l’autre extrémité (mm)|Type de transition|Transition conique|Chanfrein 45° (le plus court sans supports)|Transition courbe|Longueur de la transition (mm)|Nombre de rainures de blocage|Profondeur des rainures (mm)|Dyson vers buse Ø32|Dyson vers buse Ø35|Dyson vers tuyau Ø38 (femelle)|Dyson V6 vers universel 32|Tube Dyson vers femelle Ø40|Seul le diamètre 35/31 mm de l’embout Dyson V7+ est confirmé par des sources publiques ; les autres valeurs sont des estimations. Mesurez votre pièce et ajustez les curseurs.|Support pour thermomètre|Trou pour le corps du thermomètre (mm)|Diamètre du cadre du thermomètre (mm)|Profondeur du thermomètre (mm)|Fraisure du cadre (mm)|Épaisseur de la plaque avant (mm)|Tolérance du trou (mm)|Forme du support|Arche|Rond à base plate|Rectangle arrondi|Hexagone|Profondeur du support (mm)|Rainures autour du trou (nombre)|Anneaux|Arche lisse|Arche en nid d’abeille|Rond à rainures|Carré à vagues|Hexagone à anneaux|Thermomètre XF001 : cadre Ø45 mm, corps Ø41,9 mm, profondeur 14 mm. S’imprime face avant vers le bas, sans supports. L’arrière est ouvert (changement de pile). Ajustez l’épaisseur de la plaque avant et la fraisure du cadre selon votre pièce.|Inclinaison du support vers l’arrière (°)|L’inclinaison est trop grande pour cette forme. Réduisez-la ou agrandissez le support.|Vacuum nozzles|Connection category|Universal nozzles|Dyson nozzles|Universal tube diameter|32 mm|35 mm|36 mm|38 mm|Custom size|Connection type|Insert into the tube (enter the tube INNER diameter)|Slide over the tube (enter the tube OUTER diameter)|Tapered insert (enter the tube INNER diameter)|Tube size (mm)|Connection clearance (mm)|Insertion length (mm)|Wall thickness (mm)|Cone taper (mm)|Nozzle type|Crevice|Floor|Upholstery|Curved|Corner (L)|Under furniture|Round|Brush|Suction opening width (mm)|Suction opening height (mm)|Transition length (mm)|Body length (mm)|Bend angle (°)|Bend radius (mm)|Length after bend (mm)|Edge rounding (2 = oval, 10 = square)|Bend plane|Across the narrow dimension|Across the wide dimension|Dyson model|V7 / V8 / V10 / V11 / V12 (adapter by S. Mackie)|V6 / DC (older type)|V12 Detect Slim|Gen5detect|V16|Custom dimensions|Bristle hole diameter (mm)|Holes per ring|Number of rings|Suction opening (ratio)|Thinnest wall|The wall is thinner than 1.2 mm. Increase the wall thickness or the opening height.|The suction channel is too narrow (min. 3 mm).|Crevice, short|Crevice, extra narrow and long|Wide floor|Upholstery|Curved 45°|Corner L 90°|Flat under furniture|Brush|Dyson quick-release tool interface with a pressable button and flexible tab. According to Dyson compatibility lists it is the same on the V7, V8, V10, V11, V12 Detect Slim, V15, Gen5detect and Outsize. Not suitable for the V6/DC or the V16 Piston (different system). Geometry based on Stuart Mackie's design (Thingiverse, V7–V12) from his OpenSCAD file; not printed or verified on a vacuum. Needs a physical test.|UNVERIFIED: no reliable source for this profile. Measure your part and enter the dimensions manually.|Transition extended to 45° (no supports): |Adapter wall thickness (mm)|Extension diameter (mm)|Extension length (mm)|Extension end reduction (mm)|Source licence: CC BY-NC-SA 4.0 (non-commercial, share-alike). For commercial use, check with the author, Stuart Mackie.|Suceur plat Dyson|Brosse sol Dyson|Brosse meubles Dyson|Universel conique (28–36 mm)|Diamètre minimal du tube (mm)|Diamètre maximal du tube (mm)|Longueur du cône (mm)|Type d’adaptateur|Cône dans le tube (le diamètre INTÉRIEUR est mesuré)|Manchon conique sur le tube (le diamètre EXTÉRIEUR est mesuré)|Chanfrein d’entrée à la pointe (mm)|Jeu aux limites de la plage (mm)|Se coince à partir de la pointe : |Se coince à partir de l’ouverture : |Universel 28–36 suceur plat|Universel 28–36 sol|Le diamètre maximal doit être supérieur au minimal.|Angle du cône (par côté) : |Fidgets|Fidget type|Planetary gear spinner|Articulated gear track|Concentric gyro rings|Gear roller|Pocket gear train|Hand size|Kids|Adult|Custom|Custom scale (%)|Number of planets|Number of gears (loop)|Number of rings|Number of gears|Teeth per gear|Sun gear teeth (min.)|Tooth type|Herringbone (Z lock)|Spur with V-lock|Herringbone + knurled grip|V-groove depth (mm)|Model height (mm)|Edge chamfer (mm)|Print clearance (mm)|Outline style|Smooth round|Hexagon|Ergonomic finger recesses|Outer wall thickness (mm)|Center grip cap|Outer diameter (mm)|Layout|Row|V 120°|V 90°|Gear protrusion (mm)|Transparent model|Section cut|Cut height (%)|Test mechanism|Stop test|Frame|Gears|Center|Teeth (sun / planets / ring): |Teeth: |Size: |Wall too thin for finger recesses, recesses omitted.|Center too small, raise teeth or module.|Module increased so teeth are at least 1.2 mm.|Rings adjusted to keep walls at least 1.2 mm.|Sun teeth adjusted so planets mesh exactly and do not collide.|Height too small for the V-lock, raise the height.|Rings: |Spur teeth are held in Z by a V-lock on the tooth flanks.|Tooth module (mm)|Smooth surface|Knurled grip|Planetary spinner|Kids planetary spinner|Planetary, spur teeth|Gear track 12 gears|Gyro rings 4|Gear roller 8|Pocket train V 120°|Pocket train row 4|Teeth increased so the center hub fits.|Chamfer, knurling or recesses were limited so the wall stays at least 1.2 mm.|Rubber-band car|View|Assembled|Print layout|Body|Sedan|Sport|Truck|Wheel discs|5-spoke|Mesh|Gear ratio Z1 / Z2: |axis: a = |miter pair Z = |Hook distance: |Recommended band (free length): |Gap big gear to chassis: |Input shaft angle raised to |Chassis widened to |Track widened to |Dish (lightened)|Wheelbase (mm)|Track (mm)|Chassis width (mm)|Tooth module m (mm)|Pinion teeth Z2|Overdrive ratio Z1:Z2|Miter gear teeth (90°)|Tooth backlash (mm)|Input shaft angle (°)|clearance_loose – free rotation (mm)|clearance_snap – snap fit (mm)|clearance_press – press fit (mm)|Rear wheel diameter (mm)|Front wheel diameter (mm)|Wheel width (mm)|Tire thickness (mm)|Tread depth (mm)|Tread blocks|Body wall (mm)|Max. band turns|Wind amount (%)|Animation speed|Explode parts (%)|Hide body|Section (half car)|Wind up|Drive|Reset|Pause|Wound: |turns|Chassis and body|Wheels and gears|Tires, clips, band|Sedan, 5-spoke discs|Sport, mesh discs|Truck, dish discs|Dragster, big rear wheels|Rear wheels enlarged to Ø |Wheelbase increased to "
 };
 
 var lang = (navigator.language || "cs").slice(0, 2);
@@ -1150,7 +1028,7 @@ function layEditor(c) {
   wrap.appendChild(tb); wrap.appendChild(cv); wrap.appendChild(hint); c.appendChild(wrap);
   function dims() { var W = v.xw - 2 * v.xcl, D = v.xd - 2 * v.xcl; s = Math.min(300 / W, 300 / D); cv.width = Math.max(40, Math.round(W * s)); cv.height = Math.max(40, Math.round(D * s)); return [W, D]; }
   function redraw() {
-    var d = dims(), t = v.xt, ac = css("--acc") || "#0a5fd6"; hits = [];
+    var d = dims(), t = v.xt, ac = css("--acc") || "#0b7a75"; hits = [];
     ctx.fillStyle = css("--panel") || "#fff"; ctx.fillRect(0, 0, cv.width, cv.height);
     ctx.font = "11px sans-serif"; ctx.textAlign = "center";
     walkT(getLay(), t, t, d[0] - t, d[1] - t, t, function(nd, x0, y0, x1, y1, p) {
@@ -1945,6 +1823,19 @@ function fzl(H, ex) {
   if (H - o[o.length - 1] < .07) o[o.length - 1] = H; else o.push(H);
   return o;
 }
+/* zámek proti vyvlečení: uprostřed výšky přejde ozubení v hladký válec (pas) s kuželovými náběhy.
+   Kolo, které by se posunulo v ose Z, narazí plnými zuby do pasu soukolí. */
+function fkz(m, ded, w1, H, ze) {
+  var need = Math.max(m + w1, ded - w1), room = Math.max(.6, H / 2 - ze - 1.2);
+  return Math.min(2, Math.max(1 / FSL, need / room));
+}
+function fwst(P, Rm, h, kz) {
+  var lo = Rm - h * kz, hi = Rm + h * kz;
+  return P.map(function(p) {
+    var r = Math.hypot(p[0], p[1]), q = Math.min(Math.max(r, lo), hi);
+    return (q === r || r < 1e-9) ? p : [p[0] * q / r, p[1] * q / r];
+  });
+}
 function fknob(base, z0, rootR, Rcap, gz, tc) {
   var g = 1 / FSL, zk = z0 + gz, L = [{ z: zk, o: base }], ze = zk + Math.max(0, Rcap - rootR) / g, s, z, Rf, n = 8, top = Rcap - 1;
   function scl(R, lim) { return base.map(function(p) { var r = Math.hypot(p[0], p[1]), r2 = Math.min(Math.max(r, R), lim); return [p[0] * r2 / r, p[1] * r2 / r]; }); }
@@ -1961,7 +1852,9 @@ function fgear(g, Z, cx, cy) {
     var t = 1 - Math.abs(2 * z / H - 1), ell = FTB * Math.abs(z - H / 2), s = sN + (g.lock ? g.sg * g.dl * t : 0), rc = ra, off = g.psi + (g.hx ? g.dir * ell / rp : 0);
     if (g.cb > 0) rc = Math.min(rc, ra - fsh(z, H, g.cb));
     if (g.gd > 0) rc = Math.min(rc, ra - frd(z, g.zg, g.gd));
-    return { z: z, o: extPts(g.zt, g.m, s, ra, rf, off, rc) };
+    var o = extPts(g.zt, g.m, s, ra, rf, off, rc);
+    if (g.kz) o = fwst(o, rp - g.wl, Math.abs(z - H / 2), g.kz);
+    return { z: z, o: o };
   });
   if (g.knob) L = L.concat(fknob(L[L.length - 1].o, H, rf, g.knob.R, g.knob.gz, g.knob.tc));
   A = psolid(L);
@@ -2026,13 +1919,14 @@ function fPlanet(x) {
   if (zs !== Math.max(14, Math.round(v.fxy))) x.w.push(T(444));
   rps = m * zs / 2; rpp = m * zp / 2; rpr = m * zr / 2; a = rps + rpp;
   rfr = rpr + x.ded; rat = rpr - m; Rb = rfr + x.wall;
-  Z = fzl(H, [zc, H - zc, zb, H - zb]);
+  var w1 = Math.max(.3, c + .05), kz = fkz(m, x.ded, w1, H, Math.max(zc, zb)), hT = (m + w1) / kz, hR = (x.ded - w1) / kz;
+  Z = fzl(H, [zc, H - zc, zb, H - zb, H / 2 - hT, H / 2 + hT, H / 2 - hR, H / 2 + hR]);
   dm = fdim(x, Rb, 5);
   var fl = ffl(x);
   var radO = fbase({ k: "c", R: Rb }, x.sty, 0, true);
   ring = psolid(Z.map(function(z) {
     var t = 1 - Math.abs(2 * z / H - 1), ell = FTB * Math.abs(z - H / 2), sT = Math.PI * m / 2 + (x.lock ? x.dl * t : 0), off = Math.PI * (zp - 1) / zr + (x.hx ? ell / rpr : 0), rc = rat + fsh(z, H, x.cb),
-        inn = intPts(zr, m, sT, rat, rfr, off, rc);
+        inn = fwst(intPts(zr, m, sT, rat, rfr, off, rc), rpr + w1, Math.abs(z - H / 2), kz);
     return { z: z, o: fout(fbaseAng(radO, inn.map(function(p) { return Math.atan2(p[1], p[0]); })), fsh(z, H, x.ch), dm.c, dm.dd, dm.dw, fl), i: inn };
   }));
   P.push({ a: ring, k: 0 });
@@ -2041,12 +1935,12 @@ function fPlanet(x) {
     var Rcap = Math.min(a + .5 * rpp, rat - 1, rps + m + 4);
     knob = { R: Rcap, gz: Math.max(c + .4, .8), tc: 2.4 };
   }
-  sun = fgear({ zt: zs, m: m, thin: 0, lock: x.lock, sg: 1, dl: x.dl, hx: x.hx, dir: -1, psi: 0, H: H, cb: x.cb, gd: 0, zg: 0, ded: x.ded, knob: knob }, Z, 0, 0);
+  sun = fgear({ zt: zs, m: m, thin: 0, lock: x.lock, sg: 1, dl: x.dl, hx: x.hx, dir: -1, psi: 0, H: H, cb: x.cb, gd: 0, zg: 0, ded: x.ded, knob: knob, kz: kz, wl: w1 }, Z, 0, 0);
   wc = zs / (zs + zr); ωc = wc; ωp = wc - (zs / zp) * (1 - wc);
   P.push({ a: sun, k: 2, an: [[0, 0, 1]] });
   for (i = 0; i < n; i++) {
     ph = PI2 * i / n;
-    g0 = fgear({ zt: zp, m: m, thin: 2 * c * FGT, lock: x.lock, sg: -1, dl: x.dl, hx: x.hx, dir: 1, psi: (ph * (zs + zp) + Math.PI * (zp - 1)) / zp, H: H, cb: x.cb, gd: 0, zg: 0, ded: x.ded }, Z, a * Math.cos(ph), a * Math.sin(ph));
+    g0 = fgear({ zt: zp, m: m, thin: 2 * c * FGT, lock: x.lock, sg: -1, dl: x.dl, hx: x.hx, dir: 1, psi: (ph * (zs + zp) + Math.PI * (zp - 1)) / zp, H: H, cb: x.cb, gd: 0, zg: 0, ded: x.ded, kz: kz, wl: w1 }, Z, a * Math.cos(ph), a * Math.sin(ph));
     P.push({ a: g0, k: 1, an: [[a * Math.cos(ph), a * Math.sin(ph), ωp - ωc], [0, 0, ωc]] });
   }
   info = T(437) + zs + " / " + zp + " / " + zr + " · " + T(439) + F(2 * Rb) + " " + unit;
@@ -2266,7 +2160,7 @@ function drawDims() {
   dimC.width = w * dp; dimC.height = hh * dp; dctx.setTransform(dp, 0, 0, dp, 0, 0); dctx.clearRect(0, 0, w, hh);
   if (!showDims || !bb) return;
   function P3(x, y, z) { var q = new THREE.Vector3(x, y, z).project(C); return [(q.x + 1) / 2 * w, (1 - q.y) / 2 * hh]; }
-  var a = bb.mn, b = bb.mx, ac = css("--acc") || "#0a5fd6", pn = css("--panel") || "#fff";
+  var a = bb.mn, b = bb.mx, ac = css("--acc") || "#0b7a75", pn = css("--panel") || "#fff";
   dctx.strokeStyle = ac; dctx.lineWidth = 1.5; dctx.font = "12px sans-serif";
   [[[a[0], a[1], a[2]], [b[0], a[1], a[2]], b[0] - a[0]], [[b[0], a[1], a[2]], [b[0], b[1], a[2]], b[1] - a[1]], [[a[0], a[1], a[2]], [a[0], a[1], b[2]], b[2] - a[2]]].forEach(function(l) {
     var p = P3(l[0][0], l[0][1], l[0][2]), q = P3(l[1][0], l[1][1], l[1][2]);
@@ -2309,9 +2203,9 @@ function update(fit) {
     geo.computeVertexNormals();
     var m = new THREE.Mesh(geo, p.k == 2 ? mIns : p.k ? mLid : mBox);
     S.add(m);
-    m.userData.lid = !!(g.sim && p.k == 1); m.userData.an = p.an || null;
+    m.userData.lid = !!(g.sim && p.k == 1); m.userData.an = p.an || null; m.userData.cm = p.cm || null; m.userData.ex = p.ex || null; m.userData.gen = p.gen || null; m.userData.deco = p.deco || 0;
     meshes.push(m);
-    if (showEdges) { var le = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 28), edgeMat); le.userData.lid = m.userData.lid; le.userData.an = m.userData.an; S.add(le); meshes.push(le); }
+    if (showEdges) { var le = new THREE.LineSegments(new THREE.EdgesGeometry(geo, 28), edgeMat); le.userData = m.userData; S.add(le); meshes.push(le); }
     for (var i = 0; i < p.a.length; i++) {
       var j = i % 3;
       if (p.a[i] < mn[j]) mn[j] = p.a[i];
@@ -2348,6 +2242,7 @@ function orgItems() {
   return A.concat(ribItems(), surfItems());
 }
 
+function upd(k) { update(); }
 function hex(x) { return /^#[0-9a-f]{6}$/i.test(x) ? x : "#888888"; }
 
 function ui() {
@@ -2360,7 +2255,7 @@ function ui() {
     r.className = "row";
     if (ty == "chk") {
       r.innerHTML = '<label><input type="checkbox" id="' + id + '"' + (v[k] ? " checked" : "") + "> " + lab + "</label>";
-      r.firstChild.firstChild.onchange = function(ev) { v[k] = ev.target.checked ? 1 : 0; if (k == "fxx") ui(); update(); };
+      r.firstChild.firstChild.onchange = function(ev) { v[k] = ev.target.checked ? 1 : 0; if (k == "fxx") ui(); upd(k); };
     } else if (ty == "txt") {
       r.innerHTML = '<label for="' + id + '">' + lab + '</label><input type="text" id="' + id + '" maxlength="28">';
       e = r.children[1]; e.value = v[k]; e.style.gridColumn = "1/3"; e.style.width = "100%";
@@ -2376,8 +2271,8 @@ function ui() {
       var at = 'min="' + d[2] / K + '" max="' + d[3] / K + '" step="' + (+(d[4] / K).toFixed(4)) + '" value="' + (+(v[k] / K).toFixed(3)) + '"';
       r.innerHTML = '<label for="n_' + k + '">' + lab + '</label><input type="range" ' + at + '><input type="number" id="n_' + k + '" ' + at + '>';
       var a = r.children[1], b = r.children[2];
-      a.oninput = function() { b.value = a.value; v[k] = +a.value * K; update(); };
-      b.oninput = function() { if (b.value !== "" && !isNaN(+b.value)) { a.value = b.value; v[k] = +b.value * K; update(); } };
+      a.oninput = function() { b.value = a.value; v[k] = +a.value * K; upd(k); };
+      b.oninput = function() { if (b.value !== "" && !isNaN(+b.value)) { a.value = b.value; v[k] = +b.value * K; upd(k); } };
     }
     c.appendChild(r);
   });
@@ -2450,7 +2345,7 @@ function fidView(mn, mxx) {
     mt.userData.k = key; mt.transparent = !!tr; mt.opacity = tr ? .5 : 1; mt.depthWrite = !tr;
     mt.clippingPlanes = cl ? [cutPl] : []; mt.needsUpdate = true;
   });
-  cutPl.constant = cl ? mn[2] + (mxx[2] - mn[2]) * v.fxq / 100 : 1e6;
+  cutPl.constant = f && v.fxx ? mn[2] + (mxx[2] - mn[2]) * v.fxq / 100 : 1e6;
 }
 function rotAbout(cx, cy, a) {
   return new THREE.Matrix4().makeTranslation(cx, cy, 0).multiply(new THREE.Matrix4().makeRotationZ(a)).multiply(new THREE.Matrix4().makeTranslation(-cx, -cy, 0));
@@ -2760,7 +2655,7 @@ window.addEventListener("resize", draw);
 
 /* EXPORT BINÁRNÍHO STL */
 function stl() {
-  var A = cur().P.map(function(p) { return p.a; }), n = 0, o = 84;
+  var A = cur().P.filter(function(p) { return !p.nostl; }).map(function(p) { return p.a; }), n = 0, o = 84;
   A.forEach(function(a) { n += a.length / 9; });
   var buf = new ArrayBuffer(84 + n * 50), dv = new DataView(buf);
   dv.setUint32(80, n, true);
@@ -2857,6 +2752,20 @@ $("bPng").onclick = function() {
 lbl();
 setMode("box");
 
+})();
+</script>
+<script>
+(function(){
+var D={
+cs:{tag:"Reklama",title:"Tady může být vaše reklama",cta:"Pronajmout místo →",follow:"Sledujte tvůrce",rent:"Pronájem reklamy",renttext:"Oslovte tvůrce 3D tisku. Banner pod hlavičkou, nad editorem nebo v patičce – vyberte si místo."},
+en:{tag:"Ad",title:"Your ad could be here",cta:"Rent this spot →",follow:"Follow the creator",rent:"Advertise",renttext:"Reach 3D-printing makers. Banner under the header, above the editor or in the footer – pick your spot."},
+de:{tag:"Anzeige",title:"Hier könnte Ihre Werbung stehen",cta:"Platz mieten →",follow:"Dem Ersteller folgen",rent:"Werben",renttext:"Erreichen Sie 3D-Druck-Macher. Banner unter der Kopfzeile, über dem Editor oder in der Fußzeile – wählen Sie Ihren Platz."},
+es:{tag:"Anuncio",title:"Tu anuncio puede estar aquí",cta:"Alquilar espacio →",follow:"Sigue al creador",rent:"Anúnciate",renttext:"Llega a makers del 3D. Banner bajo la cabecera, sobre el editor o en el pie de página: elige tu espacio."},
+fr:{tag:"Publicité",title:"Votre publicité peut être ici",cta:"Louer l’emplacement →",follow:"Suivre le créateur",rent:"Annoncer",renttext:"Touchez les makers 3D. Bannière sous l’en-tête, au-dessus de l’éditeur ou en pied de page : choisissez votre emplacement."}
+};
+function ap(){var l=document.getElementById("lg").value,d=D[l]||D.cs;
+Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=d[e.getAttribute("data-i")]||"";});}
+document.getElementById("lg").addEventListener("change",ap);ap();
 })();
 </script>
 </body>
