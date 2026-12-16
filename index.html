@@ -257,6 +257,20 @@ footer p { margin: 0 0 10px; color: #c9d3e0; max-width: 42ch; }
   .ad-leader, .ad-wide { width: calc(100% - 28px); }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+/* ---------- poptávkový formulář ---------- */
+.adm { position: fixed; inset: 0; z-index: 1000; display: grid; place-items: center; padding: max(16px, env(safe-area-inset-top, 0px)) 16px max(16px, env(safe-area-inset-bottom, 0px)); background: rgba(15,27,45,.62); }
+.adm-box { width: 100%; max-width: 460px; max-height: 100%; overflow: auto; background: var(--panel); color: var(--ink); border: 3px solid var(--edge); border-radius: 16px; box-shadow: 6px 6px 0 var(--edge); padding: 20px; }
+.adm-box h2 { margin: 0 0 6px; font: 700 20px/1.2 "Unbounded", system-ui, sans-serif; }
+.adm-box label { display: block; margin: 12px 0 4px; font-size: 13px; font-weight: 600; color: var(--mute); }
+.adm-box input[type=text], .adm-box input[type=email], .adm-box textarea { width: 100%; padding: 8px 10px; background: var(--panel-sub); color: var(--ink); border: 2px solid var(--edge); border-radius: 10px; font: 500 14px "DM Sans", system-ui, sans-serif; }
+.adm-box textarea { min-height: 90px; resize: vertical; }
+.adm-box .adm-chk { display: flex; gap: 8px; align-items: flex-start; font-weight: 400; color: var(--ink); }
+.adm-box .adm-chk input { margin-top: 3px; flex: none; }
+.adm-btns { display: flex; gap: 10px; margin-top: 16px; flex-wrap: wrap; }
+.adm-btns button { flex: 1; }
+.adm-st { margin-top: 12px; font-size: 13.5px; font-weight: 600; }
+.adm-st a { color: var(--acc); }
+.adm-hp { position: absolute; left: -9999px; width: 1px; height: 1px; opacity: 0; }
 </style>
 </head>
 <body>
@@ -299,7 +313,7 @@ footer p { margin: 0 0 10px; color: #c9d3e0; max-width: 42ch; }
   <div class="ad-body">
     <b data-i="title"></b>
     <span class="ad-size">970 × 90</span>
-    <a class="ad-cta" href="mailto:reklama@example.com?subject=ShapeMy3D%20ad%20-%20leaderboard%20970x90" data-i="cta"></a>
+    <a class="ad-cta" href="mailto:3dkoutek@seznam.cz?subject=ShapeMy3D%20ad%20-%20leaderboard%20970x90" data-i="cta"></a>
   </div>
 </div>
 
@@ -335,7 +349,7 @@ footer p { margin: 0 0 10px; color: #c9d3e0; max-width: 42ch; }
   <div class="ad-body">
     <b data-i="title"></b>
     <span class="ad-size">970 × 90</span>
-    <a class="ad-cta" href="mailto:reklama@example.com?subject=ShapeMy3D%20ad%20-%20wide%20970x90" data-i="cta"></a>
+    <a class="ad-cta" href="mailto:3dkoutek@seznam.cz?subject=ShapeMy3D%20ad%20-%20wide%20970x90" data-i="cta"></a>
   </div>
 </div>
 
@@ -372,7 +386,7 @@ footer p { margin: 0 0 10px; color: #c9d3e0; max-width: 42ch; }
     <div>
       <h3 data-i="rent"></h3>
       <p data-i="renttext"></p>
-      <a class="ad-cta" href="mailto:reklama@example.com?subject=ShapeMy3D%20ad%20-%20inquiry" data-i="cta"></a>
+      <a class="ad-cta" href="mailto:3dkoutek@seznam.cz?subject=ShapeMy3D%20ad%20-%20inquiry" data-i="cta"></a>
     </div>
   </div>
 
@@ -382,7 +396,7 @@ footer p { margin: 0 0 10px; color: #c9d3e0; max-width: 42ch; }
     <div class="ad-body">
       <b data-i="title"></b>
       <span class="ad-size">728 × 90</span>
-      <a class="ad-cta" href="mailto:reklama@example.com?subject=ShapeMy3D%20ad%20-%20footer%20728x90" data-i="cta"></a>
+      <a class="ad-cta" href="mailto:3dkoutek@seznam.cz?subject=ShapeMy3D%20ad%20-%20footer%20728x90" data-i="cta"></a>
     </div>
   </div>
 
@@ -2766,6 +2780,58 @@ fr:{tag:"Publicité",title:"Votre publicité peut être ici",cta:"Louer l’empl
 function ap(){var l=document.getElementById("lg").value,d=D[l]||D.cs;
 Array.prototype.forEach.call(document.querySelectorAll("[data-i]"),function(e){e.textContent=d[e.getAttribute("data-i")]||"";});}
 document.getElementById("lg").addEventListener("change",ap);ap();
+})();
+</script>
+
+<div class="adm" id="adm" hidden role="dialog" aria-modal="true" aria-labelledby="adm-t">
+  <div class="adm-box">
+    <h2 id="adm-t" data-k="0"></h2>
+    <form id="admf" novalidate>
+      <label for="adm-n" data-k="1"></label><input type="text" id="adm-n" name="name" required autocomplete="name" maxlength="80">
+      <label for="adm-e" data-k="2"></label><input type="email" id="adm-e" name="email" required autocomplete="email" maxlength="120">
+      <label for="adm-p" data-k="3"></label><input type="text" id="adm-p" name="phone" autocomplete="tel" maxlength="40">
+      <label for="adm-m" data-k="4"></label><textarea id="adm-m" name="message" maxlength="1500"></textarea>
+      <label class="adm-chk"><input type="checkbox" id="adm-c" required><span data-k="5"></span></label>
+      <input class="adm-hp" type="text" name="_honey" tabindex="-1" autocomplete="off" aria-hidden="true">
+      <div class="adm-btns"><button type="submit" id="adm-s" data-k="6"></button><button type="button" class="alt" id="adm-x" data-k="7"></button></div>
+      <div class="adm-st" id="adm-st" role="status" aria-live="polite"></div>
+    </form>
+  </div>
+</div>
+<script>
+(function(){
+var M="3dkoutek@seznam.cz",
+L={cs:"Pronajmout reklamní místo|Jméno|E-mail|Telefon (nepovinné)|Zpráva (nepovinné)|Souhlasím, že mě můžete na uvedený kontakt oslovit s odpovědí na tuto poptávku.|Odeslat poptávku|Zavřít|Děkujeme! Ozveme se vám co nejdřív.|Odeslání se nepovedlo. Napište nám prosím na|Odesílám…|Vyplňte jméno, platný e-mail a souhlas.",
+en:"Rent an ad spot|Name|E-mail|Phone (optional)|Message (optional)|I agree that you may contact me with a reply to this inquiry.|Send inquiry|Close|Thank you! We will get back to you soon.|Sending failed. Please write to us at|Sending…|Enter your name, a valid e-mail and consent.",
+de:"Werbeplatz mieten|Name|E-Mail|Telefon (optional)|Nachricht (optional)|Ich bin einverstanden, dass Sie mich zur Beantwortung dieser Anfrage kontaktieren.|Anfrage senden|Schließen|Danke! Wir melden uns bald.|Senden fehlgeschlagen. Bitte schreiben Sie uns an|Wird gesendet…|Name, gültige E-Mail und Einwilligung angeben.",
+es:"Alquilar espacio publicitario|Nombre|Correo electrónico|Teléfono (opcional)|Mensaje (opcional)|Acepto que me contacten para responder a esta consulta.|Enviar consulta|Cerrar|¡Gracias! Te responderemos pronto.|El envío falló. Escríbenos a|Enviando…|Indica nombre, un correo válido y tu consentimiento.",
+fr:"Louer un emplacement publicitaire|Nom|E-mail|Téléphone (facultatif)|Message (facultatif)|J’accepte d’être contacté(e) pour la réponse à cette demande.|Envoyer la demande|Fermer|Merci ! Nous vous répondrons rapidement.|L’envoi a échoué. Écrivez-nous à|Envoi…|Indiquez nom, e-mail valide et consentement."},
+$=function(i){return document.getElementById(i)},box=$("adm"),f=$("admf"),st=$("adm-st"),slot="",last=null;
+function t(i){var l=$("lg").value;return (L[l]||L.en).split("|")[i]}
+function tx(){Array.prototype.forEach.call(box.querySelectorAll("[data-k]"),function(e){e.textContent=t(+e.getAttribute("data-k"))})}
+function open(a){last=a;try{slot=decodeURIComponent((a.getAttribute("href").match(/subject=([^&]+)/)||[])[1]||"")}catch(x){slot=""}
+  f.reset();st.textContent="";$("adm-s").disabled=false;tx();box.hidden=false;$("adm-n").focus()}
+function close(){box.hidden=true;if(last)last.focus()}
+document.addEventListener("click",function(e){var a=e.target.closest&&e.target.closest("a.ad-cta");if(a){e.preventDefault();open(a)}});
+$("adm-x").onclick=close;
+box.addEventListener("click",function(e){if(e.target===box)close()});
+document.addEventListener("keydown",function(e){if(e.key==="Escape"&&!box.hidden)close()});
+f.onsubmit=function(e){
+  e.preventDefault();
+  var n=$("adm-n").value.trim(),m=$("adm-e").value.trim();
+  if(f.elements._honey.value)return;
+  if(!n||!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)||!$("adm-c").checked){st.textContent=t(11);return}
+  $("adm-s").disabled=true;st.textContent=t(10);
+  var d={name:n,email:m,phone:$("adm-p").value.trim(),message:$("adm-m").value.trim(),slot:slot,_subject:slot||"ShapeMy3D ad",_captcha:"false",_template:"table"};
+  fetch("https://formsubmit.co/ajax/"+M,{method:"POST",headers:{"Content-Type":"application/json",Accept:"application/json"},body:JSON.stringify(d)})
+  .then(function(r){if(!r.ok)throw 0;return r.json()})
+  .then(function(){f.innerHTML='<div class="adm-st">'+t(8)+'</div><div class="adm-btns"><button type="button" id="adm-ok">'+t(7)+'</button></div>';$("adm-ok").onclick=close})
+  .catch(function(){
+    $("adm-s").disabled=false;st.textContent=t(9)+" ";
+    var a=document.createElement("a");a.href="mailto:"+M+"?subject="+encodeURIComponent(slot)+"&body="+encodeURIComponent(n+" ("+m+")\n"+d.phone+"\n\n"+d.message);a.textContent=M;st.appendChild(a);
+  });
+};
+$("lg").addEventListener("change",function(){if(!box.hidden)tx()});
 })();
 </script>
 </body>
