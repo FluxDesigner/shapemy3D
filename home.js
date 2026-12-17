@@ -75,7 +75,6 @@ let models =
     ]);
 el("title").innerHTML = texts[0];
 el("subtitle").textContent = texts[1];
-el("go").textContent = texts[2] + "  →";
 el("heading").textContent = texts[3];
 el("query").placeholder = texts[4];
 el("mine").textContent = el("library").textContent = texts[5];
@@ -179,7 +178,6 @@ document.querySelectorAll('.art a').forEach((a,i)=>{
  const [mode,p,col]=featured[i]
  a.href='editor.html?'+mode+'&example=1#'+encodeURIComponent(JSON.stringify({rev:2,mode,p,col}))
  a.querySelector('img').alt=models.find(m=>m[0]===mode)[2]
- if(i===0)el('go').href=a.href
 })
 
 let designs = read("saved", []);
