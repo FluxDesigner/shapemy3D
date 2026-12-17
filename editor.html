@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="cs">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>ShapeMy3D – Online 3D Model Generator</title>
+    <link rel="stylesheet" href="base.css" />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body class="edit">
+    <div id="startup" role="alert">Načítám editor… Pokud tato zpráva zůstane, otevři stažený soubor v Chromu. U ZIPu nejdřív rozbal celou složku. <a href="index.html">← Galerie</a></div>
+<header>
+      <a class="brand" href="index.html">
+        <div class="logo-icon">3D</div>
+        <h1>ShapeMy3D</h1></a
+      >
+      <span class="sp"></span>
+      <div class="header-controls">
+        <label for="lg" id="lgl"></label>
+        <select id="lg" aria-label="Jazyk">
+          <option value="cs">Čeština</option>
+          <option value="en">English</option>
+          <option value="de">Deutsch</option>
+          <option value="es">Español</option>
+          <option value="fr">Français</option>
+        </select>
+        <label for="un" id="unl"></label>
+        <select id="un">
+          <option value="mm">mm</option>
+          <option value="in">inch</option>
+        </select>
+        <button id="th" class="alt" aria-label="Téma">◐</button>
+      </div>
+    </header>
+    <div hidden>
+      <section class="hero">
+        <p id="sub"></p>
+        <i class="s1" aria-hidden="true"></i
+        ><i class="s2" aria-hidden="true"></i>
+      </section>
+
+      <div class="tabs-wrapper">
+        <div class="tabs">
+          <button id="tbox"></button>
+          <button id="torg"></button>
+          <button id="tdesk"></button>
+          <button id="tvase"></button>
+          <button id="tlamp"></button>
+          <button id="tdrw"></button>
+          <button id="tstk"></button>
+          <button id="tjar"></button>
+          <button id="tthm"></button>
+          <button id="tvac"></button>
+        </div>
+      </div>
+    </div>
+    <section id="presec">
+      <h2 id="preh"></h2>
+      <div id="pre"></div>
+    </section>
+    <main>
+      <div id="view">
+        <canvas id="dim"></canvas>
+        <div id="vtools">
+          <button id="bEdge" class="alt"></button
+          ><button id="bDim" class="alt"></button>
+        </div>
+        <span id="hint"></span>
+      </div>
+      <aside class="panel">
+        <div class="section-title" id="secTitle"></div>
+        <div id="ctl"></div>
+        <div id="noticeArea"></div>
+        <div class="info" id="info"></div>
+        <div id="print"></div>
+        <div class="btns">
+          <button id="bStl"></button>
+          <button id="bPng" class="alt"></button>
+        </div>
+        <div
+          class="info"
+          id="dlmsg"
+          hidden
+          role="status"
+          aria-live="polite"
+        ></div>
+      </aside>
+    </main>
+    <script src="three.js"></script>
+    <script src="zip.js"></script>
+    <script src="core.js"></script>
+    <script src="generators/box.js"></script>
+    <script src="generators/org.js"></script>
+    <script src="generators/vase.js"></script>
+    <script src="generators/lamp.js"></script>
+    <script src="generators/desk.js"></script>
+    <script src="generators/drw.js"></script>
+    <script src="generators/stk.js"></script>
+    <script src="generators/jar.js"></script>
+    <script src="generators/thm.js"></script>
+    <script src="generators/vac.js"></script>
+    <script src="labs.js"></script>
+    <script src="generators/spacer.js"></script>
+    <script src="generators/plug.js"></script>
+    <script src="generators/flange.js"></script>
+    <script src="generators/gear.js"></script>
+    <script src="generators/car.js"></script>
+    <script src="generators/tag.js"></script>
+    <script src="generators/tile.js"></script>
+    <script src="generators/fit.js"></script>
+    <script src="generators/knob.js"></script>
+<script src="generators/handle.js"></script>
+<script src="generators/clock.js"></script>
+<script src="generators/reducer.js"></script>
+<script src="generators/pair.js"></script>
+<script src="generators/bushing.js"></script><script src="generators/plate.js"></script><script src="generators/seal.js"></script><script src="editor.js"></script>
+    <script src="manifold.js"></script>
+    <script src="mesh.js"></script><script src="studio.js"></script>
+    <script src="export.js"></script>
+    <script src="check.js"></script>
+    <script src="view.js"></script>
+  <script src="jobs.js"></script><script src="placement.js"></script><script src="batch.js"></script><script src="slicer.js"></script><script src="workshop.js"></script><script src="compensation.js"></script><script src="laser.js"></script><script src="sections.js"></script><script src="compare.js"></script><script src="log.js"></script><script src="project.js"></script><script src="coupon.js"></script><script src="orientation.js"></script><script src="advice.js"></script></body>
+</html>
