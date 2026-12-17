@@ -172,7 +172,7 @@ render();
 el("query").oninput = render;
 const featured=[
   ['vase',{vh:128,vb:54,vm:81,vw:24,vd:3,vtws:66,vs:1,vtex:0},{b:'#66e5e2'}],
-  ['jar',examples.jar.p,{b:'#f6f7ff',l:'#ff9546'}],
+  ['vac',{"vcat": 1, "vdw": 1.6, "vde": 35, "vdx": 10, "vdr": 0.5, "nzty": 1, "nzw": 180, "nzh": 14, "nzlt": 70, "nzlb": 20, "nzba": 0, "nzsn": 5},{b:'#e3edff'}],
   ['box',examples.box.p,{b:'#ff842e',l:'#ff9c40',i:'#fff3d4'}]
 ]
 document.querySelectorAll('.art a').forEach((a,i)=>{
