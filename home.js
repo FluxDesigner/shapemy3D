@@ -170,11 +170,16 @@ function render() {
 }
 render();
 el("query").oninput = render;
-const featured=[{"vh": 128, "vb": 54, "vm": 81, "vw": 24, "vd": 3, "vtws": 66, "vs": 1, "vtex": 0, "color": "#66e5e2"}, {"vh": 160, "vb": 69, "vm": 95, "vw": 18, "vd": 5, "vtws": -95, "vs": 3, "vtex": 0, "color": "#f6f7ff"}, {"vh": 96, "vb": 52, "vm": 86, "vw": 15, "vd": 4, "vtws": 38, "vs": 4, "vtex": 0, "color": "#ff9745"}]
+const featured=[
+  ['vase',{vh:128,vb:54,vm:81,vw:24,vd:3,vtws:66,vs:1,vtex:0},{b:'#66e5e2'}],
+  ['jar',examples.jar.p,{b:'#f6f7ff',l:'#ff9546'}],
+  ['box',examples.box.p,{b:'#ff842e',l:'#ff9c40',i:'#fff3d4'}]
+]
 document.querySelectorAll('.art a').forEach((a,i)=>{
- let {color,...p}=featured[i]
- a.href='editor.html?vase#'+encodeURIComponent(JSON.stringify({rev:2,mode:'vase',p,col:{b:color}}))
- if(i===1)el('go').href=a.href
+ const [mode,p,col]=featured[i]
+ a.href='editor.html?'+mode+'&example=1#'+encodeURIComponent(JSON.stringify({rev:2,mode,p,col}))
+ a.querySelector('img').alt=models.find(m=>m[0]===mode)[2]
+ if(i===0)el('go').href=a.href
 })
 
 let designs = read("saved", []);

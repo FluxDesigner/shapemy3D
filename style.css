@@ -841,3 +841,23 @@ header{gap:7px;padding:10px 3%}
 #showcase aside{font-size:12px;line-height:1.55;color:var(--mute);margin-top:16px}
 #showcase .cta{margin:0;padding:12px 16px}
 .item section:after{content:"";width:8px;height:8px;border-top:2px solid #5689ff;border-right:2px solid #5689ff;transform:rotate(45deg);margin-right:2px}
+/* Each banner link covers only its own model. */
+.banner .art a{height:100%;width:32%;left:0;bottom:11%;display:flex;align-items:flex-end;justify-content:center}
+.banner .art a:nth-child(2){left:30%;width:34%;bottom:14%}
+.banner .art a:nth-child(3){left:64%;width:38%;bottom:7%}
+.banner .art a img{position:static;transform:none;width:100%;height:auto;max-height:100%;object-fit:contain;object-position:center bottom;flex:none}
+.banner .art a:first-child img{width:178%}
+.banner .art a:focus-visible{outline:2px solid white;outline-offset:3px;border-radius:12px}
+.banner .art a:first-child{left:3%;bottom:12%}
+.banner .art a:nth-child(2){left:31%;width:35%;bottom:14%}
+.banner .art a:nth-child(3){left:63%;width:36%;bottom:10%}
+.banner .art:before,.banner .art:after{width:100%;left:0}
+@media(max-width:600px){
+ .banner{grid-template-columns:1fr;gap:12px;padding:22px 18px 12px}
+ .banner .art{height:48vw;max-height:242px}
+ .banner h1{font-size:clamp(29px,8.5vw,41px)}
+ .banner p{max-width:none;margin-bottom:0}
+ .banner .cta{position:static;font-size:12px;padding:9px 13px;margin-top:12px}.banner .art{margin-top:-14px;pointer-events:none}.banner .art a{pointer-events:auto}
+ .banner .art a:nth-child(3){bottom:11%}
+}
+@media(max-width:365px){.banner h1{font-size:25px}.banner .cta{font-size:11px;padding:9px 7px}}

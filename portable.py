@@ -45,4 +45,4 @@ for(const file of files){
 out+='<script>if(!window.editing){(function(){\n'+code('zip.js')+';\n'+code('prints.js')+'\n'+code('home.js')+'\n})();}</script>'
 notes='\n'.join(x.read_text() for x in sorted(base.rglob('*LICENSE')))
 out+='<!--'+notes.replace('--','—')+'--></body></html>'
-(base.parent/'ShapeMy3D_4.8.html').write_text(out)
+(base.parent/'ShapeMy3D_4.9.html').write_text(out)

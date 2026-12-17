@@ -1,4 +1,8 @@
-# ShapeMy3D 4.8 beta · Flux Designer
+# ShapeMy3D 4.9 beta · Flux Designer
+
+## Verze 4.9
+
+Úvodní banner má tři klikací ukázky. Tyrkysová váza, dóza s víčkem a krabička s pantem a vložkou otevírají editor s odpovídajícími parametry. Ukázky nepřepíšou rozpracovaný návrh. V editoru jsou díly rozložené pro tisk.
 
 ## Verze 4.8
 
@@ -94,7 +98,7 @@ V Tisk a export otevři Umístění na podložce. Na telefonu klepni přímo na 
 
 ## Verze 2.3
 
-Rozbal celý ZIP a ve složce otevři index.html v Google Chrome. Neotvírej editor přímo v náhledu archivu. Na macOS ve Finderu klikni pravým tlačítkem na index.html a zvol Otevřít v aplikaci → Google Chrome. Pokud máš jediný přenosný soubor ShapeMy3D_4.8.html, otevři přímo ten. Server není pro editor nutný.
+Rozbal celý ZIP a ve složce otevři index.html v Google Chrome. Neotvírej editor přímo v náhledu archivu. Na macOS ve Finderu klikni pravým tlačítkem na index.html a zvol Otevřít v aplikaci → Google Chrome. Pokud máš jediný přenosný soubor ShapeMy3D_4.9.html, otevři přímo ten. Server není pro editor nutný.
 
 Galerie je součástí HTML. I v náhledu bez JavaScriptu uvidíš karty, ale editor vyžaduje spuštěné skripty. Při blokování Workeru běží export na hlavním vlákně, kde může dočasně pozastavit ovládání. Původní zálohy JSON lze importovat z galerie.
 
