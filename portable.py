@@ -15,7 +15,7 @@ def code(n):
   s=re.sub(r'src="img/\x27\s*\+\s*k\s*\+\s*\x27\.webp',"""src="'+pictures[k]+'""",s)
  return s
 home=paths(read('index.html')).split('<script src="prints.js">')[0]
-home=home.replace('<link rel="stylesheet" href="style.css" />',css('style.css')+'</head><body>').replace('<html lang="cs">','<html lang="cs"><head>')
+home=home.replace('<link rel="stylesheet" href="style.css?v=4.9" />',css('style.css')+'</head><body>').replace('<html lang="cs">','<html lang="cs"><head>')
 home=re.sub('src="(img/[^"]+)"',lambda m:'src="'+data(m[1],'image/webp' if m[1].endswith('.webp') else 'image/png')+'"',home)
 editor=read('editor.html').split('<body class="edit">')[1]
 markup=paths(editor.split('<script')[0])
